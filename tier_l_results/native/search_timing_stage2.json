@@ -1,0 +1,124 @@
+{
+ "machine": "LAPTOP-2J5RNOFP",
+ "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+ "python": "3.13.0",
+ "backend": "python",
+ "date": "2026-11-30T14:43:38",
+ "inputs": {
+  "tier_l_results\\native\\positions_laptop_ids.npz": "fca2351117555fbf16ec3d9c75fdb378ef6e9381961493416d0de70322eea93d",
+  "tier_l_results\\native\\pos_laptop_unseen_ids.npz": "c0ecb880b8a4ec960dbb11d2d5d833fc75c0a5726483078a17b93a255bf34ac7",
+  "tier_l_results\\fast_engine\\graph_ms_laptop.json": "9191da451a9eb07dd54fee402b202e8295df9a3218f937ccd58a7b244eca28cc"
+ },
+ "profile_1split_wall_s": 107.58,
+ "profile_1split_self_time_s": {
+  "lookup (ngram.py)": 0.0,
+  "simulate_hybrid body": 4.852,
+  "simulate body": 30.527,
+  "_window": 4.556,
+  "controller should_continue": 6.188,
+  "controller observe": 0.134,
+  "Calibrator.prob": 1.533,
+  "Calibrator.fit": 0.137,
+  "DraftView construction": 5.988,
+  "cost summing (_cost, step_cost)": 2.872,
+  "other": 34.71,
+  "total self time": 91.496
+ },
+ "profile_1split_top15": [
+  {
+   "func": "policy_sim.py:29(simulate)",
+   "calls": 60980,
+   "self_s": 30.527,
+   "cum_s": 61.798
+  },
+  {
+   "func": "ngram.py:44(extend)",
+   "calls": 1481469,
+   "self_s": 11.806,
+   "cum_s": 14.878
+  },
+  {
+   "func": "<string>:2(__init__)",
+   "calls": 4234809,
+   "self_s": 5.312,
+   "cum_s": 5.312
+  },
+  {
+   "func": "policy_sim.py:72(simulate_hybrid)",
+   "calls": 27860,
+   "self_s": 4.852,
+   "cum_s": 35.65
+  },
+  {
+   "func": "policy_sim.py:59(_window)",
+   "calls": 996176,
+   "self_s": 4.556,
+   "cum_s": 9.658
+  },
+  {
+   "func": "ngram.py:54(propose)",
+   "calls": 1453609,
+   "self_s": 2.936,
+   "cum_s": 4.138
+  },
+  {
+   "func": "controller.py:111(should_continue)",
+   "calls": 2508327,
+   "self_s": 2.4,
+   "cum_s": 3.131
+  },
+  {
+   "func": "~:0(<method 'append' of 'list' objects>)",
+   "calls": 11817947,
+   "self_s": 2.354,
+   "cum_s": 2.354
+  },
+  {
+   "func": "~:0(<method 'get' of 'dict' objects>)",
+   "calls": 7295875,
+   "self_s": 2.351,
+   "cum_s": 2.351
+  },
+  {
+   "func": "policy_search.py:135(should_continue)",
+   "calls": 3205300,
+   "self_s": 2.255,
+   "cum_s": 7.833
+  },
+  {
+   "func": "~:0(<built-in method builtins.min>)",
+   "calls": 9465931,
+   "self_s": 1.913,
+   "cum_s": 1.913
+  },
+  {
+   "func": "policy_search.py:161(_cost)",
+   "calls": 4234809,
+   "self_s": 1.86,
+   "cum_s": 2.872
+  },
+  {
+   "func": "~:0(<built-in method builtins.sum>)",
+   "calls": 177692,
+   "self_s": 1.825,
+   "cum_s": 6.832
+  },
+  {
+   "func": "~:0(<built-in method builtins.getattr>)",
+   "calls": 6249316,
+   "self_s": 1.7,
+   "cum_s": 1.7
+  },
+  {
+   "func": "policy_search.py:202(<genexpr>)",
+   "calls": 4323649,
+   "self_s": 1.582,
+   "cum_s": 4.454
+  }
+ ],
+ "full_run": {
+  "splits": 10,
+  "wall_s": 77.18,
+  "matches_laptop_search_json": true
+ }
+}

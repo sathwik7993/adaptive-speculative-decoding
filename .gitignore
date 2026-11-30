@@ -29,3 +29,7 @@ venv/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Rust extension build output (rebuild with scripts/build_native.py)
+rust/specaudit_rs/target/
+*.pyd

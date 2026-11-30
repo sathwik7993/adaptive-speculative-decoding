@@ -1,0 +1,54 @@
+380 prompts, 58528 positions; draft 3.63 ms, target AR 7.32 ms, c = 0.496
+split  0  fixed fixed k=2 171.2  ConfidenceStop 182.8  SVIP 183.1  AdaEDL 183.1  CumulativeStop 181.2  CostAware (ours) 183.2  PLD alone 170.0  copy + fixed k 187.1  copy + ConfidenceStop 194.2  copy + CostAware (ours) 194.2
+
+HELD-OUT tokens/sec (mean over 1 splits), gain vs best fixed-k chosen on train
+  AR                                 136.6 tok/s  -20.22%
+  best fixed (train-chosen)          171.2 tok/s   +0.00%
+  best fixed (hindsight on test)     171.2 tok/s   +0.00%
+  ConfidenceStop                     182.8 tok/s   +6.80%  CI [+6.29%, +7.33%]  choices: tau=0.8 kmax=8 (1)
+  SVIP                               183.1 tok/s   +6.96%  CI [+6.44%, +7.49%]  choices: h=0.7 kmax=8 (1)
+  AdaEDL                             183.1 tok/s   +6.96%  CI [+6.46%, +7.47%]  choices: lam0=0.7 kmax=10 (1)
+  CumulativeStop                     181.2 tok/s   +5.81%  CI [+5.37%, +6.27%]  choices: theta=0.6 kmax=4 (1)
+  CostAware (ours)                   183.2 tok/s   +7.01%  CI [+6.54%, +7.50%]  choices: slack=1.00 kmax=8 (1)
+  PLD alone                          170.0 tok/s   -0.70%  CI [-2.20%, +0.90%]  choices: copy<=4 (1)
+  copy + fixed k                     187.1 tok/s   +9.28%  CI [+7.71%, +10.97%]  choices: k=2 (1)
+  copy + ConfidenceStop              194.2 tok/s  +13.40%  CI [+11.88%, +15.11%]  choices: tau=0.8 kmax=4 (1)
+  copy + CostAware (ours)            194.2 tok/s  +13.45%  CI [+11.84%, +15.17%]  choices: slack=0.75 kmax=4 (1)
+  fixed-k chosen on train: fixed k=2 (1)
+
+OUT-OF-DOMAIN (C:\Productivity\major project ideas\tier_l_results\native\pos_laptop_unseen_ids.npz, 30 prompts): tuned on all 380 training prompts
+  AR                                 136.6 tok/s  -11.74%
+  best fixed (train-chosen)          154.8 tok/s  (fixed k=2)
+  ConfidenceStop                     164.8 tok/s   +6.47%  CI [+4.98%, +7.87%]  faster on 27/30  (tau=0.8 kmax=8)
+  SVIP                               164.6 tok/s   +6.32%  CI [+4.93%, +7.70%]  faster on 27/30  (h=0.7 kmax=10)
+  AdaEDL                             164.0 tok/s   +5.99%  CI [+4.52%, +7.39%]  faster on 26/30  (lam0=0.7 kmax=10)
+  CumulativeStop                     163.9 tok/s   +5.88%  CI [+4.35%, +7.42%]  faster on 28/30  (theta=0.6 kmax=4)
+  CostAware (ours)                   165.7 tok/s   +7.05%  CI [+5.57%, +8.55%]  faster on 28/30  (slack=1.00 kmax=8)
+  PLD alone                          155.6 tok/s   +0.55%  CI [-4.65%, +7.37%]  faster on 13/30  (copy<=4)
+  copy + fixed k                     165.6 tok/s   +7.03%  CI [+2.42%, +13.89%]  faster on 23/30  (k=2)
+  copy + ConfidenceStop              174.0 tok/s  +12.43%  CI [+7.41%, +19.29%]  faster on 25/30  (tau=0.8 kmax=4)
+  copy + CostAware (ours)            173.1 tok/s  +11.83%  CI [+6.84%, +18.52%]  faster on 25/30  (slack=0.75 kmax=4)
+summary JSON identical to 22 Oct laptop_search.json: True
+wrote tier_l_results\native\search_timing.json
+{
+ "profile_1split_wall_s": 265.78,
+ "full_run": {
+  "splits": 10,
+  "wall_s": 633.39,
+  "matches_laptop_search_json": true
+ },
+ "profile_1split_self_time_s": {
+  "lookup (ngram.py)": 78.25,
+  "simulate_hybrid body": 8.406,
+  "simulate body": 32.427,
+  "_window": 6.371,
+  "controller should_continue": 7.488,
+  "controller observe": 0.248,
+  "Calibrator.prob": 10.482,
+  "Calibrator.fit": 0.184,
+  "DraftView construction": 6.598,
+  "cost summing (_cost, step_cost)": 3.526,
+  "other": 93.343,
+  "total self time": 247.324
+ }
+}

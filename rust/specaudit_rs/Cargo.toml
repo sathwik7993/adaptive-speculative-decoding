@@ -1,0 +1,21 @@
+[package]
+name = "specaudit_rs"
+version = "0.1.0"
+edition = "2021"
+description = "Optional Rust speed-ups for specaudit (prompt-lookup index). Python stays the reference."
+publish = false
+
+[lib]
+name = "specaudit_rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+# abi3: one wheel for every CPython >= 3.9, including the demo's 3.13.
+pyo3 = { version = "0.27", features = ["extension-module", "abi3-py39"] }
+
+[build-dependencies]
+sha2 = "0.10"
+
+[profile.release]
+lto = true
+codegen-units = 1

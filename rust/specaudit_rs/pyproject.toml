@@ -1,0 +1,12 @@
+[build-system]
+requires = ["maturin>=1.5,<2"]
+build-backend = "maturin"
+
+[project]
+name = "specaudit_rs"
+version = "0.1.0"
+requires-python = ">=3.9"
+description = "Optional Rust speed-ups for specaudit. Build with: python scripts/build_native.py"
+
+[tool.maturin]
+module-name = "specaudit_rs"

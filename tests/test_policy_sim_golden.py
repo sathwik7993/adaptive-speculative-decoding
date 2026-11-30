@@ -1,0 +1,38 @@
+"""`simulate_hybrid` against a recording of its own output made before it was optimized.
+
+`[OURS]` Kept out of tests/test_policy_sim.py on purpose: this replays 16 configurations
+over all 410 corpus prompts (about 30 s), and the dashboard runs test_policy_sim live in
+front of the jury. Skips when the golden or the frozen corpus is absent.
+"""
+import unittest
+
+import numpy as np
+
+
+class TestHybridGolden(unittest.TestCase):
+    """`simulate_hybrid` must return the same steps, on every corpus prompt, as the
+    version recorded before it was changed (scripts/bench_native.py golden, 30 Nov)."""
+
+    def test_every_step_matches_the_recorded_golden(self):
+        import sys
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[1]
+        golden = root / "tier_l_results" / "native" / "hybrid_golden.npz"
+        if not golden.exists():
+            self.skipTest("golden not recorded (scripts/bench_native.py golden)")
+        sys.path.insert(0, str(root / "scripts"))
+        import bench_native
+        ref = np.load(golden)
+        for key in ("positions", "holdout"):
+            data = np.load(bench_native.FROZEN[key], allow_pickle=True)
+            for label, make, nk in bench_native.hybrid_configs():
+                want = ref["%s|%s|steps" % (key, label)]
+                off = ref["%s|%s|offsets" % (key, label)]
+                for i in range(len(data["match"])):
+                    got = bench_native.hybrid_steps(data, i, make, nk)
+                    self.assertEqual([list(s) for s in got], want[off[i]:off[i + 1]].tolist(),
+                                     "%s %s prompt %d" % (key, label, i))
+
+
+if __name__ == "__main__":
+    unittest.main()
