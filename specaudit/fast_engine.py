@@ -374,7 +374,7 @@ def _catch_up(draft, seq, valid):
 
 @torch.no_grad()
 def fast_generate(draft, target, input_ids, controller, max_new_tokens,
-                  eos_token_id=None, copy_k=0):
+                  eos_token_id=None, copy_k=0, copy_index=False):
     """Greedy speculative decoding on graphs. Output equals `fast_autoregressive`.
 
     Positions. `seq` is the committed sequence; its newest token `pending` sits at
@@ -388,6 +388,12 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
     from a free prompt-lookup copy of up to copy_k tokens (specaudit.ngram) whenever the
     context offers one. The draft cache is then behind; `draft_valid` records how much of
     `seq` it holds, and the next model step feeds it the rest (`_catch_up`).
+
+    `copy_index=True` takes those copies from one incremental index (`specaudit._native`:
+    Rust if built, else Python) fed the tokens `seq` gains, instead of rescanning `seq`
+    with `lookup` every step: same proposals, constant cost per step however long the
+    context. Off by default (concepts_brief.md, stage 6). With SPECAUDIT_CHECK_INDEX=1
+    every step also compares the index with `lookup` and raises on a difference.
     """
     from specaudit.ngram import lookup
     from specaudit.policy_sim import SimStep
@@ -403,10 +409,24 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
     target_calls, draft_calls = 1, 0
     _, stop = _commit(out, [first], eos, max_new_tokens)
     seq.append(first)
+    index = None
+    if copy_k and copy_index:
+        import os
+        from specaudit import _native
+        index = _native.ngram_index(seq)
+        check = os.environ.get("SPECAUDIT_CHECK_INDEX") == "1"
 
     while not stop:
         pos = len(seq) - 1
-        drafts = lookup(seq, k=copy_k) if copy_k else []
+        if not copy_k:
+            drafts = []
+        elif index is None:
+            drafts = lookup(seq, k=copy_k)
+        else:
+            drafts = list(index.propose(copy_k))
+            if check and drafts != lookup(seq, k=copy_k):
+                raise AssertionError("NgramIndex %s disagrees with lookup at position %d"
+                                     % (_native.backend(), pos))
         source = "copy" if drafts else "draft"
         if not drafts:
             out_d, calls = _catch_up(draft, seq, draft_valid)
@@ -442,6 +462,8 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
                              emitted=emitted, source=source))
         proposals.append(drafts)
         seq.extend(new[:emitted])
+        if index is not None:
+            index.extend(new[:emitted])
 
     return FastResult(tokens=out, steps=steps, target_calls=target_calls,
                       draft_calls=draft_calls, seconds=_sync_clock() - t0,

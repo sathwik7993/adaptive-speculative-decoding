@@ -217,6 +217,43 @@ class TestFastDecoding(unittest.TestCase):
         self.assertTrue(any(s.source == "copy" for s in res.steps), "no copy step ran")
         self.assertTrue(any(s.source == "draft" for s in res.steps), "no draft step ran")
 
+    def test_the_incremental_index_proposes_exactly_what_lookup_does(self):
+        # copy_index=True swaps the per-step `lookup(seq)` rescan for one NgramIndex fed
+        # the same tokens (concepts_brief.md, stage 6). Tokens AND every step's proposal
+        # must be unchanged; SPECAUDIT_CHECK_INDEX=1 also compares the two on every step.
+        import os
+        from unittest import mock
+        from app.demo_core import encode
+        from specaudit.controller import ConfidenceStop
+        from specaudit.fast_engine import fast_generate
+        ids = encode(self.tok, "Repeat this sentence exactly three times: the quick brown "
+                               "fox jumps over the lazy dog.")
+        from specaudit import _native
+
+        def run(**kw):
+            with mock.patch.dict(os.environ, {"SPECAUDIT_CHECK_INDEX": "1"}):
+                return fast_generate(CorruptDraft(self.draft), self.target, ids,
+                                     ConfidenceStop(tau=0.5, k_max=6), 48,
+                                     eos_token_id=self.eos, copy_k=6, **kw)
+
+        base = run(copy_index=False)
+        self.assertTrue(any(s.source == "copy" for s in base.steps), "no copy step ran")
+        # Each backend explicitly, not whichever one `auto` happens to pick here.
+        backends = {"python": (None, "python (test)")}
+        try:
+            native, why = _native.select_backend({}, _native._import, _native._hash_on_disk)
+        except Exception as e:      # noqa: BLE001 - report, do not hide
+            native, why = None, str(e)
+        if native is not None:
+            backends["native"] = (native, why)
+        for name, chosen in backends.items():
+            with self.subTest(backend=name), mock.patch.object(_native, "_SELECTED", chosen):
+                res = run(copy_index=True)
+                self.assertEqual(res.tokens, base.tokens, chosen[1])
+                self.assertEqual(res.proposals, base.proposals, chosen[1])
+        if native is None:
+            self.skipTest("Rust index not exercised in the engine: " + why)
+
     def test_graphs_that_reduce_their_output_decode_the_same(self):
         # The demo's configuration: the target graph returns only its argmax tokens and
         # the draft graph only its four signals.

@@ -14,7 +14,7 @@ scored is the code that ships.
 from dataclasses import dataclass
 
 from specaudit.controller import DraftView
-from specaudit.ngram import lookup
+from specaudit.ngram import NgramIndex
 
 
 @dataclass(frozen=True)
@@ -78,14 +78,17 @@ def simulate_hybrid(controller, match, confidence, entropy, margin, prompt, toke
     accepted for as long as it equals the target's tokens; no draft model call is made.
     Otherwise the step is an ordinary draft-model step under `controller` - or, with
     `controller=None` (prompt lookup alone), a plain target step: k = 0, one token.
-    Exact at T = 0 for the same reason `simulate` is.
+    Exact at T = 0 for the same reason `simulate` is. Requires n_min >= 1 (NgramIndex
+    refuses 0, where `lookup` would degenerate to copying from the last token).
     """
     n = len(match)
     tokens = [int(t) for t in tokens]
-    context = [int(t) for t in prompt]
+    # The committed context prompt + tokens[:p], kept as an index that is fed only the
+    # tokens each step emits; it proposes exactly what `lookup` would on that context.
+    index = NgramIndex(prompt, n_max=n_max, n_min=n_min)
     steps, p = [], 0
     while p < n:
-        copy = lookup(context + tokens[:p], k=ngram_k, n_max=n_max, n_min=n_min)[:n - p]
+        copy = index.propose(ngram_k)[:n - p]
         if copy:
             k = len(copy)
             accepted = 0
@@ -106,6 +109,7 @@ def simulate_hybrid(controller, match, confidence, entropy, margin, prompt, toke
         emitted = min(accepted + 1, n - p)
         steps.append(SimStep(start=p, k=k, accepted=accepted, emitted=emitted,
                              source=source))
+        index.extend(tokens[p:p + emitted])
         p += emitted
     return steps
 

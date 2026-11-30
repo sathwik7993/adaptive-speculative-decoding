@@ -1,0 +1,3 @@
+# Rust extension sources: fixed LF bytes on every checkout, so the source hash that
+# specaudit/_native.py compares with the build stays the same on Windows (autocrlf).
+rust/** text eol=lf

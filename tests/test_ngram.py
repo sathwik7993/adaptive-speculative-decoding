@@ -6,7 +6,7 @@ nothing pays whenever it is right at all. Expected values below are worked by ha
 """
 import unittest
 
-from specaudit.ngram import lookup
+from specaudit.ngram import NgramIndex, lookup
 
 
 class TestLookup(unittest.TestCase):
@@ -37,6 +37,18 @@ class TestLookup(unittest.TestCase):
     def test_a_single_token_match_is_not_used_below_n_min(self):
         self.assertEqual(lookup([1, 9, 1], k=2, n_min=2), [])
         self.assertEqual(lookup([1, 9, 1], k=2, n_min=1), [9, 1])
+
+
+class TestNgramIndex(unittest.TestCase):
+    """The incremental index must propose exactly what `lookup` returns on the same
+    sequence; `lookup` stays the reference definition of the rule. The full parity
+    suite, run against every backend, is tests/test_native_parity.py."""
+
+    def test_proposes_the_worked_example_after_tokens_arrive_one_by_one(self):
+        index = NgramIndex()
+        for t in [5, 6, 7, 8, 9, 1, 2, 5, 6]:
+            index.extend([t])
+        self.assertEqual(index.propose(3), [7, 8, 9])
 
 
 if __name__ == "__main__":

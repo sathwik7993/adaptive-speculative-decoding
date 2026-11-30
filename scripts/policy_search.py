@@ -84,7 +84,7 @@ class Calibrator:
     """P(draft token accepted | draft signals), a 3-feature logistic fit by Newton steps."""
 
     def __init__(self, w=None):
-        self.w = w
+        self.w, self._memo = w, {}
 
     @staticmethod
     def features(conf, ent, mar):
@@ -100,12 +100,22 @@ class Calibrator:
             g = X.T @ (p - y) + l2 * w
             H = (X * (p * (1 - p))[:, None]).T @ X + l2 * np.eye(len(w))
             w -= np.linalg.solve(H, g)
-        self.w = w
+        self.w, self._memo = w, {}
         return self
 
     def prob(self, conf, ent, mar):
-        x = self.features([conf], [ent], [mar])[0]
-        return float(1 / (1 + math.exp(-x @ self.w)))
+        # Memoized: the search asks about the same corpus position once per policy
+        # setting. The answer is computed by the same code the first time, so it is
+        # bit-identical; `fit` clears the memo when it changes `w`.
+        key = (conf, ent, mar)
+        memo = self._memo
+        a = memo.get(key)
+        if a is None:
+            x = self.features([conf], [ent], [mar])[0]
+            a = float(1 / (1 + math.exp(-x @ self.w)))
+            if not any(v != v for v in key):   # a NaN key never matches itself again,
+                memo[key] = a                  # so storing it would only grow the memo
+        return a
 
 
 class CostAwareStop:
@@ -164,11 +174,22 @@ def _cost(s, table):
     return step_cost(s.k, table=table, draft_calls=0 if s.source == "copy" else None)
 
 
-def score(make, data, idx, table):
-    """(total tokens, total ms) for a fresh policy per prompt over prompts `idx`."""
+def score(make, data, idx, table, cache=None):
+    """(total tokens, total ms) for a fresh policy per prompt over prompts `idx`.
+
+    `cache`, if given, maps prompt index -> (tokens, ms) for THIS policy on THIS data and
+    is filled as prompts are replayed. A policy with no fitted parameters replays a prompt
+    the same way in every split, so the search keeps one cache per such policy. Totals are
+    still summed in `idx` order, so they are bit-identical to an uncached call.
+    """
     tok = ms = 0.0
     per = []
     for i in idx:
+        if cache is not None and i in cache:
+            e, m = cache[i]
+            per.append((e, m))
+            tok += e; ms += m
+            continue
         pol = make()
         if isinstance(pol, Hybrid):
             inner = pol.make() if pol.make is not None else None
@@ -181,6 +202,8 @@ def score(make, data, idx, table):
                              data["entropy"][i], data["margin"][i])
         e = sum(s.emitted for s in steps)
         m = sum(_cost(s, table) for s in steps)
+        if cache is not None:
+            cache[i] = (e, m)
         per.append((e, m))
         tok += e; ms += m
     return tok, ms, per
@@ -232,6 +255,8 @@ def main():
     ap.add_argument("--k-max", type=int, nargs="+", default=[4, 6, 8, 10, 12])
     ap.add_argument("--splits", type=int, default=20)
     ap.add_argument("--json", default=None)
+    ap.add_argument("--no-cache", action="store_true",
+                    help="replay every policy in every split (slow; for checking the cache)")
     ap.add_argument("--holdout", default=None,
                     help="a second corpus (e.g. the unseen questions): every family is "
                          "tuned on ALL of --positions and scored once on this")
@@ -301,25 +326,38 @@ def main():
     by_w = {w: np.flatnonzero(workloads == w) for w in np.unique(workloads)}
     results = {}
     MS_TOK = [None]
+    # Per-prompt replays of the TRAINING corpus, kept across splits for every policy whose
+    # replay cannot depend on the split. FITTED lists the families that can: they read
+    # the calibrator and MS_TOK, both fitted on each split's training half.
+    replays = {}
+
+    def cache(name, lab):
+        if args.no_cache or name in FITTED:
+            return None
+        return replays.setdefault((name, lab), {})
+
     for split in range(args.splits):
         train, test = [], []
         for w, ix in by_w.items():
             perm = rng.permutation(ix)
             train += list(perm[: len(ix) // 2]); test += list(perm[len(ix) // 2:])
         fixed = fixed_fam()
-        tr_fixed = {lab: speed(*score(f, data, train, table)[:2]) for lab, f in fixed.items()}
+        tr_fixed = {lab: speed(*score(f, data, train, table, cache("fixed", lab))[:2])
+                    for lab, f in fixed.items()}
         best_lab = max(tr_fixed, key=tr_fixed.get)
         MS_TOK[0] = 1000.0 / tr_fixed[best_lab]
-        te_fixed = {lab: score(f, data, test, table) for lab, f in fixed.items()}
+        te_fixed = {lab: score(f, data, test, table, cache("fixed", lab))
+                    for lab, f in fixed.items()}
         hind_lab = max(te_fixed, key=lambda l: speed(*te_fixed[l][:2]))
         row = {"AR": ar_speed(test), "best fixed (train-chosen)": speed(*te_fixed[best_lab][:2]),
                "best fixed (hindsight on test)": speed(*te_fixed[hind_lab][:2]),
                "_fixed_choice": best_lab, "_hind_choice": hind_lab}
         per_base = te_fixed[best_lab][2]
         for name, fam in families(train).items():
-            tr = {lab: speed(*score(f, data, train, table)[:2]) for lab, f in fam.items()}
+            tr = {lab: speed(*score(f, data, train, table, cache(name, lab))[:2])
+                  for lab, f in fam.items()}
             lab = max(tr, key=tr.get)
-            tok, ms, per = score(fam[lab], data, test, table)
+            tok, ms, per = score(fam[lab], data, test, table, cache(name, lab))
             row[name] = speed(tok, ms)
             row["_" + name] = lab
             row["_per_" + name] = per
@@ -351,7 +389,8 @@ def main():
         allidx = list(range(n))
         hidx = list(range(len(hold["match"])))
         fixed = fixed_fam()
-        tr_fixed = {lab: speed(*score(f, data, allidx, table)[:2]) for lab, f in fixed.items()}
+        tr_fixed = {lab: speed(*score(f, data, allidx, table, cache("fixed", lab))[:2])
+                    for lab, f in fixed.items()}
         best_lab = max(tr_fixed, key=tr_fixed.get)
         MS_TOK[0] = 1000.0 / tr_fixed[best_lab]
         base_tok, base_ms, base_per = score(fixed[best_lab], hold, hidx, table)
@@ -364,7 +403,8 @@ def main():
         print("  %-32s %7.1f tok/s  (%s)" % ("best fixed (train-chosen)", base, best_lab))
         summary["holdout"] = {"best_fixed": best_lab, "best_fixed_tok_s": base}
         for name, fam in families(allidx).items():
-            tr = {lab: speed(*score(f, data, allidx, table)[:2]) for lab, f in fam.items()}
+            tr = {lab: speed(*score(f, data, allidx, table, cache(name, lab))[:2])
+                  for lab, f in fam.items()}
             lab = max(tr, key=tr.get)
             tok, ms, per = score(fam[lab], hold, hidx, table)
             lo, hi = boot([per], [base_per])
@@ -381,6 +421,11 @@ def main():
 
 FAMILIES = ("ConfidenceStop", "SVIP", "AdaEDL", "CumulativeStop", "CostAware (ours)",
             "PLD alone", "copy + fixed k", "copy + ConfidenceStop", "copy + CostAware (ours)")
+# Families whose policies are fitted on each split's training half (they read the
+# calibrator or MS_TOK). Their replays are never reused across splits. A new family that
+# reads anything fitted MUST be listed here; tests/test_policy_search.py compares a
+# cached search with a --no-cache one byte for byte.
+FITTED = ("CostAware (ours)", "copy + CostAware (ours)")
 
 
 def boot(per_policy, per_base, n=2000, seed=1):

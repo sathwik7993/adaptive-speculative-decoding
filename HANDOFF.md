@@ -581,10 +581,11 @@ live correctness hazard, and the third one did not even raise an error.
 `docs/audits/` holds findings too long for this file and too load-bearing for a chat log — start at [`docs/audits/README.md`](docs/audits/README.md), which indexes them with a status per finding. `tier_l_results/<timestamp>/` holds machine-readable verdicts for the Tier L gates, written by `scripts/run_tier_l_gates.py`. `[OURS]` Both directories exist because of the same 28 Aug finding: a claim whose evidence is a scrolled-away terminal is a claim nobody can check.
 
 ```
-CONTEXT.md                       glossary (26 terms, with _Avoid_ lists)
+CONTEXT.md                       glossary (25 terms, with _Avoid_ lists)
 HANDOFF.md                       this file
-docs/adr/0001..0005              scope / trace schema / delivery split /
-                                 pure target decoding / G1 tolerance
+docs/adr/0001..0007              scope / trace schema / delivery split /
+                                 pure target decoding / G1 tolerance /
+                                 int4 graph engine / optional Rust extension
 plan/00-INDEX.md                 navigation + decision log
 plan/12-revised-plan-january.md  CURRENT scope and schedule (supersedes plan/10)
 plan/13-e0-results.md            E0.1 + E0.2 write-ups
@@ -626,6 +627,29 @@ expectations encode a real property of the engine — including that one mutant 
 future change makes mutant C start failing, the recompute path has changed and the self-healing
 guarantee in §2 no longer holds. Re-run it after any edit to `_crop`, `speculate_step`, or the
 verification-window indices.
+
+### Optional Rust extension (30 Nov 2026, ADR-0007)
+
+`[OURS]` Not needed by anything; everything falls back to Python. It holds one component,
+the Rust twin of `specaudit.ngram.NgramIndex` (prompt lookup).
+
+```
+python scripts/build_native.py            # build (release) + install into THIS python
+python scripts/build_native.py --remove   # uninstall
+python -c "from specaudit import _native; print(_native.backend())"
+SPECAUDIT_BACKEND=auto|python|native      # default auto: Rust if built AND fresh
+SPECAUDIT_REQUIRE_NATIVE=1                # fallback becomes an error (use when timing)
+SPECAUDIT_CHECK_INDEX=1                   # engine compares index vs lookup every step
+python scripts/bench_native.py index      # old lookup vs Python index vs Rust index
+```
+
+- Needs rustup (stable, MSVC) and maturin. Close Streamlit before rebuilding: Windows
+  locks the loaded `.pyd`.
+- A build is **stale** when its compiled-in source hash differs from the crate on disk;
+  stale builds are never used (`auto` falls back, `native` raises).
+- `fast_generate(..., copy_index=True)` uses the index in the engine; no caller sets it.
+- Results and the CPU-only timing rules: `tier_l_results/native/RESULT.md`. Design and
+  rejected options: `concepts_brief.md`, `egm_lite_alternatives.md`.
 
 ### How to re-verify everything, in order
 
