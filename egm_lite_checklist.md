@@ -72,8 +72,10 @@ reasons are in [`egm_lite_alternatives.md`](egm_lite_alternatives.md).
   estimated, not measured. It does not gate this task, because stage 5 is excluded either
   way.
 * Resolved in `7fec408`: `.gitattributes` pins `rust/**` to LF, so the source hash does
-  not depend on `core.autocrlf`. Still to check after the push: a temporary clone gives
-  the same source hash.
+  not depend on `core.autocrlf`. Checked after the push: a fresh clone gives the same
+  source hash (`35211b49f584`) once local files written with CRLF by an editor were
+  normalized to LF. An editor that writes CRLF into `rust/` makes the build look stale
+  (Python fallback), never wrong.
 * No end-to-end demo speed claim is made for stage 6. At 768 tokens it is under 2% and
   within run-to-run noise.
 
