@@ -70,16 +70,23 @@ the 4 GB GPU (`specaudit.loading.cap_gpu_memory`), so the laptop stays responsiv
   be a bug, never a tie.
 - **The laptop target is an int4 model**, not the NF4 one used on the T4 (ADR-0006). Its
   reference answer is its own greedy output.
+- **The demo never needs Rust.** The optional Rust extension (ADR-0007) only speeds up
+  prompt lookup, and that only matters on long prompts, which the demo does not use; the
+  demo runs the same with or without it. The policy-search speed-up (633 s to 77 s) came
+  from plain-Python fixes, not from Rust. Why Rust is not in the engine: the engine is GPU-bound
+  (`tier_l_results/native/RESULT.md`).
 
 ## Code
 
 - `specaudit/fast_engine.py`: the CUDA-graph engine (static cache, bucketed attention,
-  draft catch-up, copy drafting). `tests/test_fast_engine.py`, 12 tests.
+  draft catch-up, copy drafting). `tests/test_fast_engine.py`, 13 tests.
 - `specaudit/int4.py`: int4 weights on PyTorch's tinygemm kernel, fused projections, fused
   RMSNorm. `tests/test_int4.py`, 9 tests.
 - `specaudit/ngram.py` and `specaudit/policy_sim.py`: copy drafting and the exact T = 0
   simulator. `tests/test_ngram.py`, `tests/test_policy_sim.py`.
 - `app/demo_core.py` (`FastDemo`): the logic; `app/dashboard.py`: the UI only.
+- `rust/specaudit_rs` + `specaudit/_native.py`: optional Rust `NgramIndex` (ADR-0007).
+  `tests/test_native_parity.py`, `tests/test_native_dispatch.py`.
 - Scripts that produced every number above: `scripts/measure_graph_ms.py`,
   `scripts/position_corpus.py`, `scripts/policy_search.py`, `scripts/validate_sim.py`,
   `scripts/measure_fast_noise.py`, `scripts/fast_bench.py`.

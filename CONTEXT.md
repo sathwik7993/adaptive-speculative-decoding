@@ -32,6 +32,10 @@ _Avoid_: verification rule, acceptance criterion
 One cycle of draft proposal, target verification, and rollback. The unit a trace record describes.
 _Avoid_: iteration, round, decode step
 
+**Prompt-lookup drafting**:
+Proposing, at no model cost, the tokens that followed the most recent earlier occurrence of the context's last n tokens (n from 4 down to 2). Defined by `specaudit.ngram.lookup`; `NgramIndex` is its incremental form (same proposals, constant work per token). The target verifies every copied token, so a wrong copy costs time, never correctness.
+_Avoid_: copy drafting, PLD (both survive in code and result labels as `copy` / `PLD alone`)
+
 ## Signals
 
 **Signal**:
@@ -107,3 +111,7 @@ _Avoid_: local, laptop, dev machine
 **Tier C**:
 Kaggle T4 (16 GB, sm_75). The source of every wall-clock number. Kernel availability differs from Tier L, so the tiers are not comparable.
 _Avoid_: cloud, Kaggle, remote
+
+**Backend**:
+Which implementation of a component ran: `python` (the reference, always available) or `native` (the optional Rust extension `specaudit_rs`, ADR-0007). Named by `specaudit._native.backend()`, which every timing of a backend records.
+_Avoid_: Rust mode, fast path, accelerated

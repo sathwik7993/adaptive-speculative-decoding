@@ -18,6 +18,16 @@ resolve here. Sections 3 onward stayed in `HANDOFF.md` under their original numb
 
 ---
 
+> **30 Nov 2026 - CPU SPEED-UPS AND AN OPTIONAL RUST EXTENSION; NO ENGINE CLAIM.**
+> `[FACT]` Policy search: **633 s -> 77 s** (10 splits + holdout), summary JSON
+> byte-identical to `tier_l_results/policy_search/laptop_search.json`. Prompt lookup per
+> step: old `lookup` 59 us at 256 tokens to **9.6 ms at 32k**; Python `NgramIndex` ~1.8 us;
+> Rust `NgramIndex` ~0.6 us, flat at every length. CPU-only timings, no GPU job running.
+> `[OURS]` The gains came from algorithms (an incremental index, caching), not from the
+> language; Rust adds ~3x on top for lookup only. The engine is GPU-bound and unchanged by
+> default. Details: [`../tier_l_results/native/RESULT.md`](../tier_l_results/native/RESULT.md),
+> decision: [`adr/0007-python-is-the-reference-rust-is-an-optional-speed-up.md`](adr/0007-python-is-the-reference-rust-is-an-optional-speed-up.md).
+
 > **Last updated: 9 Sep 2026 (oracle-k) - G3 PASSES, AND THE CONTROLLER'S CEILING IS
 > FIVE TIMES WHAT ANY LEGAL POLICY REACHED.**
 > `[FACT]` The per-step **oracle-k gap over best-fixed-k is +18.48%** [+16.87, +20.13] on
