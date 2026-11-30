@@ -1,0 +1,38 @@
+{
+  "tier": "C",
+  "platform": "Kaggle",
+  "kernel": "sathwikchappala/major-project-runs",
+  "version": 11,
+  "device": "Tesla T4 x2 (measured on cuda:0 only)",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.16.1 (upgraded from the image's 5.0.0; pin verified held)",
+  "bitsandbytes": "0.49.2 (functional probe ran a real int8 kernel)",
+  "session_args": [
+    "--steps",
+    "0.5",
+    "2",
+    "--context",
+    "128",
+    "512",
+    "--k",
+    "2",
+    "4",
+    "8",
+    "--repeats",
+    "25",
+    "--warmup",
+    "5"
+  ],
+  "steps": {
+    "0.5 G1 exact-match": "PASSED 100% (8/8) exact and tie-adjusted, 46 s",
+    "2 measure c headline int8": "exit 0, 245 s"
+  },
+  "note": "context 128 is NOT TRUSTWORTHY (baseline drift -6.8%); only context 512 counts.",
+  "file_hashes": {
+    "scripts/kaggle_m2_session.py": "70640856dd45",
+    "scripts/measure_c.py": "67151d7a5e4c",
+    "specaudit/engine.py": "655096cd3a06",
+    "specaudit/loading.py": "6e960e8c8c78",
+    "specaudit/trust.py": "a05aa8cf66a9"
+  }
+}

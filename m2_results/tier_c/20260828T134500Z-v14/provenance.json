@@ -1,0 +1,29 @@
+{
+  "tier": "C",
+  "platform": "Kaggle",
+  "version": 14,
+  "device": "Tesla T4",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.16.1",
+  "bitsandbytes": "0.49.2",
+  "session_args": [
+    "--steps",
+    "0.5",
+    "2.6",
+    "--step-timeout",
+    "2100"
+  ],
+  "measurement": "plan/06 workloads: gsm8k, math, mt_bench, humaneval; 24 prompts each (seeded sample, seed 0, indices recorded), 40 new tokens, k in {2,4,6}, greedy. Prompt-set digest 5350891e88557e59.",
+  "steps": {
+    "0.5 G1": "PASSED",
+    "2.6 E[L] on plan/06 workloads": "exit 0"
+  },
+  "headline": "Pooled over all four, k=4: IF = 1.697, one-sided 95% lower bound 1.626, two-sided CI [1.612, 1.784], P(IF>1.5) = 100%. NFR-3 MET decisively. Primary only (gsm8k+math): IF = 1.771. MT-Bench alone FAILS: 1.398, CI [1.242, 1.575], P(IF>1.5) = 13.5%.",
+  "note": "Raw per-step counts retained under raw_by_prompt, grouped by prompt with the source dataset row index; every verdict is recomputable offline with scripts/measure_alpha.py --reanalyse.",
+  "file_hashes": {
+    "scripts/kaggle_m2_session.py": "360850fcbfda",
+    "scripts/measure_alpha.py": "b461e33863f9",
+    "specaudit/workloads.py": "587d2d23ebae",
+    "specaudit/engine.py": "655096cd3a06"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "prompt_digest": "058d05aa7db563aa",
+  "n_prompts": 8,
+  "workloads": [
+    "gsm8k"
+  ],
+  "k": 4,
+  "pair": "tier_l",
+  "max_new_tokens": 48,
+  "seconds": 42.3,
+  "tokens_emitted": 384
+}

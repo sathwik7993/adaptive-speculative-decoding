@@ -1,0 +1,98 @@
+{
+  "run_dir": "tier_l_results\\20260909T135121Z",
+  "gates": [
+    {
+      "gate": "unit_suite",
+      "command": [
+        "C:\\Users\\SATHWIK.CH\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-t",
+        "."
+      ],
+      "status": "PASSED",
+      "reason": null,
+      "exit_code": 0,
+      "started_at_utc": "2026-09-09T13:51:21.299310+00:00",
+      "finished_at_utc": "2026-09-09T13:57:16.388252+00:00",
+      "duration_seconds": 355.1,
+      "console_log_file": "unit_suite.log",
+      "environment": {
+        "timestamp_utc": "2026-09-09T13:57:24.358287+00:00",
+        "torch_version": "2.13.0+cu126",
+        "transformers_version": "5.16.1",
+        "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "python_version": "3.13.0",
+        "platform": "Windows-11-10.0.26200-SP0"
+      },
+      "specaudit_file_hashes": {
+        "specaudit/corpus.py": "19635f151b61",
+        "specaudit/draft.py": "c0db7f93f66e",
+        "specaudit/engine.py": "e838ad34d2f6",
+        "specaudit/equivalence.py": "8a185e3a3849",
+        "specaudit/sampling.py": "fa0930a1ecd9",
+        "specaudit/trust.py": "a05aa8cf66a9"
+      }
+    },
+    {
+      "gate": "g1_exact_match",
+      "command": [
+        "C:\\Users\\SATHWIK.CH\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/g1_exact_match.py",
+        "--pair",
+        "tier-l"
+      ],
+      "status": "PASSED",
+      "reason": null,
+      "exit_code": 0,
+      "started_at_utc": "2026-09-09T13:57:24.416753+00:00",
+      "finished_at_utc": "2026-09-09T14:01:07.533516+00:00",
+      "duration_seconds": 223.1,
+      "console_log_file": "g1_exact_match.log",
+      "environment": {
+        "timestamp_utc": "2026-09-09T14:01:07.535546+00:00",
+        "torch_version": "2.13.0+cu126",
+        "transformers_version": "5.16.1",
+        "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "python_version": "3.13.0",
+        "platform": "Windows-11-10.0.26200-SP0"
+      },
+      "specaudit_file_hashes": {
+        "specaudit/draft.py": "c0db7f93f66e",
+        "specaudit/engine.py": "e838ad34d2f6",
+        "specaudit/equivalence.py": "8a185e3a3849",
+        "specaudit/loading.py": "6e960e8c8c78"
+      }
+    },
+    {
+      "gate": "mutation_harness",
+      "command": [
+        "C:\\Users\\SATHWIK.CH\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+        "scripts/mutate_rollback.py"
+      ],
+      "status": "PASSED",
+      "reason": null,
+      "exit_code": 0,
+      "started_at_utc": "2026-09-09T14:01:07.539767+00:00",
+      "finished_at_utc": "2026-09-09T14:05:41.272966+00:00",
+      "duration_seconds": 273.7,
+      "console_log_file": "mutation_harness.log",
+      "environment": {
+        "timestamp_utc": "2026-09-09T14:05:41.274911+00:00",
+        "torch_version": "2.13.0+cu126",
+        "transformers_version": "5.16.1",
+        "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "python_version": "3.13.0",
+        "platform": "Windows-11-10.0.26200-SP0"
+      },
+      "specaudit_file_hashes": {
+        "specaudit/draft.py": "c0db7f93f66e",
+        "specaudit/engine.py": "e838ad34d2f6",
+        "specaudit/equivalence.py": "8a185e3a3849"
+      }
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "pair": "headline",
+  "quantisation": "int8",
+  "c": 0.201,
+  "c_source": "v11, headline INT8, T4, context 512",
+  "b_measured": {
+    "2": 1.2115,
+    "4": 1.2005,
+    "8": 1.4386
+  },
+  "device": "Tesla T4",
+  "max_new_tokens": 40,
+  "prompts": [
+    {
+      "domain": "math",
+      "text": "Q: If a train travels 60 km in 45 minutes, what is its speed in km/h? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: A shop sells pens at 3 for 12 rupees. How much do 10 pens cost? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: What is 17 times 24? A: Let's think step by step."
+    },
+    {
+      "domain": "math",
+      "text": "Q: The sum of three consecutive integers is 72. What are they? A:"
+    },
+    {
+      "domain": "code",
+      "text": "def fibonacci(n):"
+    },
+    {
+      "domain": "code",
+      "text": "import numpy as np\ndef softmax(x):"
+    },
+    {
+      "domain": "code",
+      "text": "class Stack:\n    def __init__(self):"
+    },
+    {
+      "domain": "code",
+      "text": "# Return the longest common prefix of a list of strings.\ndef lcp(words):"
+    },
+    {
+      "domain": "chat",
+      "text": "Explain why the sky appears blue:"
+    },
+    {
+      "domain": "chat",
+      "text": "Write a haiku about winter:"
+    },
+    {
+      "domain": "chat",
+      "text": "Summarise the causes of the French Revolution in three sentences:"
+    },
+    {
+      "domain": "chat",
+      "text": "What advice would you give someone learning to cook for the first time?"
+    },
+    {
+      "domain": "fact",
+      "text": "The three laws of thermodynamics are"
+    },
+    {
+      "domain": "fact",
+      "text": "The capital of France is"
+    },
+    {
+      "domain": "fact",
+      "text": "The main differences between TCP and UDP are"
+    },
+    {
+      "domain": "fact",
+      "text": "Photosynthesis converts"
+    }
+  ],
+  "per_k": [
+    {
+      "k": 2,
+      "steps": 272,
+      "accepted": 381,
+      "evaluated": 485,
+      "E_L": 2.4007352941176467,
+      "alpha_hat": 0.7855670103092783,
+      "alpha_naive": 0.7003676470588235,
+      "E_L_geometric": 2.402682537995536,
+      "alpha_implied": 0.7848094388342757,
+      "mean_accepted": 1.400735294117647,
+      "seconds": 75.66172289848328,
+      "b": 1.2115,
+      "b_extrapolated": false,
+      "IF": 1.4879053573707137,
+      "IF_lit": 1.7123646890996052
+    },
+    {
+      "k": 4,
+      "steps": 214,
+      "accepted": 454,
+      "evaluated": 582,
+      "E_L": 3.121495327102804,
+      "alpha_hat": 0.7800687285223368,
+      "alpha_naive": 0.530373831775701,
+      "E_L_geometric": 3.2335344423683385,
+      "alpha_implied": 0.7618762438508586,
+      "mean_accepted": 2.121495327102804,
+      "seconds": 73.87907361984253,
+      "b": 1.2005,
+      "b_extrapolated": false,
+      "IF": 1.557243864855477,
+      "IF_lit": 1.7303189174627516
+    },
+    {
+      "k": 6,
+      "steps": 184,
+      "accepted": 487,
+      "evaluated": 624,
+      "E_L": 3.6467391304347827,
+      "alpha_hat": 0.780448717948718,
+      "alpha_naive": 0.4411231884057971,
+      "E_L_geometric": 3.751450340345345,
+      "alpha_implied": 0.7696507538833883,
+      "mean_accepted": 2.6467391304347827,
+      "seconds": 77.50313782691956,
+      "b": 1.31955,
+      "b_extrapolated": false,
+      "IF": 1.443938599685131,
+      "IF_lit": 1.653100240450944
+    },
+    {
+      "k": 8,
+      "steps": 168,
+      "accepted": 520,
+      "evaluated": 659,
+      "E_L": 4.095238095238095,
+      "alpha_hat": 0.7890743550834598,
+      "alpha_naive": 0.3869047619047619,
+      "E_L_geometric": 4.178753942647184,
+      "alpha_implied": 0.7827495217172387,
+      "mean_accepted": 3.0952380952380953,
+      "seconds": 86.27903246879578,
+      "b": 1.4386,
+      "b_extrapolated": false,
+      "IF": 1.3441994666966766,
+      "IF_lit": 1.5702600058428278
+    }
+  ],
+  "per_domain": {
+    "2": {
+      "chat": {
+        "k": 2,
+        "steps": 77,
+        "accepted": 88,
+        "evaluated": 130,
+        "E_L": 2.142857142857143,
+        "alpha_hat": 0.676923076923077,
+        "alpha_naive": 0.5714285714285714,
+        "E_L_geometric": 2.135147928994083,
+        "alpha_implied": 0.6801936887041646,
+        "mean_accepted": 1.1428571428571428
+      },
+      "code": {
+        "k": 2,
+        "steps": 59,
+        "accepted": 105,
+        "evaluated": 114,
+        "E_L": 2.7796610169491522,
+        "alpha_hat": 0.9210526315789473,
+        "alpha_naive": 0.8898305084745762,
+        "E_L_geometric": 2.769390581717452,
+        "alpha_implied": 0.9246617201810232,
+        "mean_accepted": 1.7796610169491525
+      },
+      "fact": {
+        "k": 2,
+        "steps": 73,
+        "accepted": 89,
+        "evaluated": 124,
+        "E_L": 2.219178082191781,
+        "alpha_hat": 0.717741935483871,
+        "alpha_naive": 0.6095890410958904,
+        "E_L_geometric": 2.2328954214360044,
+        "alpha_implied": 0.712096564714124,
+        "mean_accepted": 1.2191780821917808
+      },
+      "math": {
+        "k": 2,
+        "steps": 63,
+        "accepted": 99,
+        "evaluated": 117,
+        "E_L": 2.571428571428571,
+        "alpha_hat": 0.8461538461538461,
+        "alpha_naive": 0.7857142857142857,
+        "E_L_geometric": 2.5621301775147924,
+        "alpha_implied": 0.8496031162636559,
+        "mean_accepted": 1.5714285714285714
+      }
+    },
+    "4": {
+      "chat": {
+        "k": 4,
+        "steps": 73,
+        "accepted": 88,
+        "evaluated": 149,
+        "E_L": 2.2054794520547945,
+        "alpha_hat": 0.5906040268456376,
+        "alpha_naive": 0.3013698630136986,
+        "E_L_geometric": 2.2670981648696977,
+        "alpha_implied": 0.5751107365655255,
+        "mean_accepted": 1.2054794520547945
+      },
+      "code": {
+        "k": 4,
+        "steps": 43,
+        "accepted": 127,
+        "evaluated": 143,
+        "E_L": 3.953488372093023,
+        "alpha_hat": 0.8881118881118881,
+        "alpha_naive": 0.7383720930232558,
+        "E_L_geometric": 3.999461492878683,
+        "alpha_implied": 0.8822893235154641,
+        "mean_accepted": 2.953488372093023
+      },
+      "fact": {
+        "k": 4,
+        "steps": 49,
+        "accepted": 122,
+        "evaluated": 148,
+        "E_L": 3.489795918367347,
+        "alpha_hat": 0.8243243243243243,
+        "alpha_naive": 0.6224489795918368,
+        "E_L_geometric": 3.525706669544399,
+        "alpha_implied": 0.819111168453754,
+        "mean_accepted": 2.489795918367347
+      },
+      "math": {
+        "k": 4,
+        "steps": 49,
+        "accepted": 117,
+        "evaluated": 142,
+        "E_L": 3.3877551020408165,
+        "alpha_hat": 0.823943661971831,
+        "alpha_naive": 0.5969387755102041,
+        "E_L_geometric": 3.5230706377708745,
+        "alpha_implied": 0.8039648337238614,
+        "mean_accepted": 2.3877551020408165
+      }
+    },
+    "6": {
+      "chat": {
+        "k": 6,
+        "steps": 57,
+        "accepted": 112,
+        "evaluated": 160,
+        "E_L": 2.9649122807017543,
+        "alpha_hat": 0.7,
+        "alpha_naive": 0.32748538011695905,
+        "E_L_geometric": 3.0588189999999997,
+        "alpha_implied": 0.6871095481197778,
+        "mean_accepted": 1.9649122807017543
+      },
+      "code": {
+        "k": 6,
+        "steps": 31,
+        "accepted": 137,
+        "evaluated": 149,
+        "E_L": 5.419354838709677,
+        "alpha_hat": 0.9194630872483222,
+        "alpha_naive": 0.7365591397849462,
+        "E_L_geometric": 5.518318441170885,
+        "alpha_implied": 0.9132119689022336,
+        "mean_accepted": 4.419354838709677
+      },
+      "fact": {
+        "k": 6,
+        "steps": 55,
+        "accepted": 109,
+        "evaluated": 160,
+        "E_L": 2.981818181818182,
+        "alpha_hat": 0.68125,
+        "alpha_naive": 0.3303030303030303,
+        "E_L_geometric": 2.9236085834670664,
+        "alpha_implied": 0.6894736224644971,
+        "mean_accepted": 1.981818181818182
+      },
+      "math": {
+        "k": 6,
+        "steps": 41,
+        "accepted": 129,
+        "evaluated": 155,
+        "E_L": 4.146341463414634,
+        "alpha_hat": 0.832258064516129,
+        "alpha_naive": 0.524390243902439,
+        "E_L_geometric": 4.312751915031014,
+        "alpha_implied": 0.8178510233801124,
+        "mean_accepted": 3.1463414634146343
+      }
+    },
+    "8": {
+      "chat": {
+        "k": 8,
+        "steps": 58,
+        "accepted": 111,
+        "evaluated": 166,
+        "E_L": 2.913793103448276,
+        "alpha_hat": 0.6686746987951807,
+        "alpha_naive": 0.23922413793103448,
+        "E_L_geometric": 2.9375178811305744,
+        "alpha_implied": 0.665604877118041,
+        "mean_accepted": 1.9137931034482758
+      },
+      "code": {
+        "k": 8,
+        "steps": 27,
+        "accepted": 150,
+        "evaluated": 164,
+        "E_L": 6.555555555555555,
+        "alpha_hat": 0.9146341463414634,
+        "alpha_naive": 0.6944444444444444,
+        "E_L_geometric": 6.466905765507077,
+        "alpha_implied": 0.9182779497336964,
+        "mean_accepted": 5.555555555555555
+      },
+      "fact": {
+        "k": 8,
+        "steps": 45,
+        "accepted": 125,
+        "evaluated": 165,
+        "E_L": 3.7777777777777777,
+        "alpha_hat": 0.7575757575757576,
+        "alpha_naive": 0.3472222222222222,
+        "E_L_geometric": 3.7859540413656543,
+        "alpha_implied": 0.7568691079350112,
+        "mean_accepted": 2.7777777777777777
+      },
+      "math": {
+        "k": 8,
+        "steps": 38,
+        "accepted": 134,
+        "evaluated": 164,
+        "E_L": 4.526315789473684,
+        "alpha_hat": 0.8170731707317073,
+        "alpha_naive": 0.4407894736842105,
+        "E_L_geometric": 4.579365308703283,
+        "alpha_implied": 0.8135683889590288,
+        "mean_accepted": 3.526315789473684
+      }
+    }
+  }
+}

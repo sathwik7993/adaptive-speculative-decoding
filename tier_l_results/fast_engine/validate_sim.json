@@ -1,0 +1,26 @@
+{
+ "fixed k=4": {
+  "prompts": 30,
+  "identical_step_sequence": 8,
+  "steps_agreeing_before_first_difference": 0.719195305951383,
+  "identical_text": 30,
+  "target_calls_live": 1194,
+  "target_calls_sim": 1193,
+  "drafted_live": 4776,
+  "drafted_sim": 4737,
+  "accepted_live": 3451,
+  "accepted_sim": 3432
+ },
+ "conf tau=0.5 k<=8": {
+  "prompts": 30,
+  "identical_step_sequence": 0,
+  "steps_agreeing_before_first_difference": 0.19148936170212766,
+  "identical_text": 30,
+  "target_calls_live": 937,
+  "target_calls_sim": 940,
+  "drafted_live": 5088,
+  "drafted_sim": 5023,
+  "accepted_live": 3761,
+  "accepted_sim": 3688
+ }
+}

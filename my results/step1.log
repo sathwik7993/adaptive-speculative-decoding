@@ -1,0 +1,80 @@
+==============================================================================
+MEASURING c  -  self  (harness self-check - NOT A RESULT, fp16)
+==============================================================================
+
+>> HARNESS SELF-CHECK. One model against itself, so the only correct answer
+>> is c_raw ~ 1.0. Anything else means the timing code is wrong.
+
+device            : Tesla T4
+VRAM total        : 15.64 GB
+used before load  : 0.22 GB   (platform baseline allowed: 0.00 GB)
+draft             : Qwen/Qwen2.5-0.5B-Instruct               on cuda:0
+target            : Qwen/Qwen2.5-0.5B-Instruct               on cuda:0
+
+weights resident  : 1.99 GB
+after warm caches : 2.01 GB   (context 128)
+
+------------------------------------------------------------------------------
+context 128 tokens
+------------------------------------------------------------------------------
+draft, 1 token                       39.092 ms  (IQR   4.4% of median)
+target, 1 token  [AR baseline]       35.565 ms  (IQR  15.6% of median)
+c_raw = t_draft / t_target_1          1.099      estimate was 1.00-1.00
+
+
+target, 1 token  [re-measured]       35.834 ms  (IQR  28.0% of median)
+baseline drift over the sweep          -0.8%   clocks steady
+
+   k    verify ms        b(k)    propose/tok   c_engine
+                     lit. = 1             ms           
+   2       33.078       0.930         37.739      1.061
+   4       32.669       0.919         40.932      1.151
+   8       40.576       1.141         39.299      1.105
+
+!! b(k) < 1 at k = 2, 4: verifying k+1 tokens measured CHEAPER than decoding
+!! one token, which cannot be true of the work done.
+!! The baseline held to -0.8%, so drift does NOT explain it.
+!! Candidate real cause: a 1-token forward takes a GEMV path while k+1
+!! tokens takes a small GEMM, and the GEMM is better occupied. If that
+!! holds, the literature's `+1` term is CONSERVATIVE, not optimistic -
+!! a finding in its own right. Confirm before reporting either way.
+
+!! TIMINGS NOT TRUSTWORTHY AT THIS CONTEXT.
+!! Repeat spread above 5% of the median in: target, verify k=2, verify k=8.
+!! An idle T4 repeats a decode step to within ~1-2%.
+!! Likely cause is the MACHINE, not the code: contention (trap #9),
+!! thermal throttling, or a shared GPU. Clear the GPU and re-run before
+!! reading anything below as a result.
+
+b(k) reaches 1.141, but see the warning above - do not report it.
+
+E0.2 recomputed with the MEASURED c   (plan/13 section 4.2 assumed 0.33-0.39)
+                            lit. form     honest     delta
+fixed gamma=4                   0.691      0.702      1.5%
+SpecKV-fast (k_bar=7.87)        0.603      0.594     -1.4%
+
+SpecKV-fast vs fixed gamma=4 on measured c: -15.3%
+E0.2 reported -2.6% to +1.4% across the ESTIMATED range.
+
+allocator peak    : cuda:0 2.05 GB   (trap #13: this, never mem_get_info)
+
+==============================================================================
+c_raw across contexts [128]: 1.099
+HARNESS SELF-CHECK: worst deviation from c = 1.0 is 0.099
+  INCONCLUSIVE - the timings at this context were flagged unstable
+  above, so this says nothing about the harness. Re-run on an idle GPU.
+REMINDER: --pair self. Nothing above may be reported.
+==============================================================================
+
+[stderr]
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:32,  3.13it/s]
+Loading weights:  80%|███████▉  | 231/290 [00:00<00:00, 696.52it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 584.90it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:43,  2.78it/s]
+Loading weights:  92%|█████████▏| 267/290 [00:00<00:00, 743.77it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 602.20it/s]

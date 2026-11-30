@@ -1,0 +1,27 @@
+{
+  "tier": "C",
+  "platform": "Kaggle",
+  "version": 13,
+  "device": "Tesla T4",
+  "torch": "2.10.0+cu128",
+  "transformers": "5.16.1",
+  "bitsandbytes": "0.49.2",
+  "session_args": [
+    "--steps",
+    "0.5",
+    "2.5"
+  ],
+  "measurement": "32 prompts (8 per domain) x 40 tokens, k in {2,4,6}, greedy, seed 0",
+  "steps": {
+    "0.5 G1": "PASSED 100% (8/8)",
+    "2.5 measure E[L]/alpha": "exit 0"
+  },
+  "reproducibility": "v13's FIRST 16 PROMPTS reproduce v12's E[L] EXACTLY at every k (2.4007 / 3.1215 / 3.6467) in a different Kaggle session - the run is deterministic and cross-session reproducible.",
+  "verdict_note": "The verdict printed by THIS run's console says NOT DECIDED, on the grounds that 1.5 falls inside the two-sided 95% interval. That was a methodological error: NFR-3 is a ONE-SIDED requirement ('>= 1.5x'), so the correct test is the one-sided lower bound. Corrected verdict, recomputed from this file's raw_by_prompt with 'python scripts/measure_alpha.py --reanalyse <this file>': MET at the one-sided 95% level, MARGINALLY - IF = 1.643 at k=4, one-sided 95% lower bound 1.517, P(IF > 1.5) = 97.0%, two-sided 95% CI [1.494, 1.794]. The correction was noticed AFTER the numbers were in hand and it favours the result, so both tests are reported side by side and the two-sided interval is never dropped.",
+  "file_hashes": {
+    "scripts/kaggle_m2_session.py": "53126b04352a",
+    "scripts/measure_alpha.py": "cebf6d1dc241",
+    "specaudit/engine.py": "655096cd3a06",
+    "specaudit/loading.py": "6e960e8c8c78"
+  }
+}

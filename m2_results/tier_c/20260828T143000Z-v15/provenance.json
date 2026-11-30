@@ -1,0 +1,25 @@
+{
+  "tier": "C",
+  "platform": "Kaggle",
+  "version": 15,
+  "device": "Tesla T4",
+  "transformers": "5.16.1",
+  "bitsandbytes": "0.49.2",
+  "session_args": [
+    "--steps",
+    "0.5",
+    "2.7",
+    "2.8",
+    "--step-timeout",
+    "2100"
+  ],
+  "design": "PAIRED, same session. Step 2.7 applies the tokenizer chat template to all four plan/06 workloads (k in {2,4,6}); step 2.8 re-runs the RAW condition at k=4 as the paired control. Same 24 prompts per workload, digest 5350891e88557e59, in both arms.",
+  "regression_check": "Step 2.8's per-prompt step sequences are IDENTICAL to v14's at k=4 across all 96 prompts, so the templating change did not perturb the baseline. Third exact cross-session reproduction on Tier C.",
+  "headline": "The template does NOT rescue MT-Bench: 1.398 -> 1.509, paired delta +0.111 with 95% CI [-0.024, +0.266] (not established), and P(IF>1.5) = 56% even templated. It DOES significantly help GSM8K (+0.190) and MATH (+0.244) and significantly HURT HumanEval (-0.236). Opposite signs, so the pooled delta (+0.077, CI [-0.006, +0.162]) washes out. Templated pooled IF = 1.774.",
+  "file_hashes": {
+    "scripts/kaggle_m2_session.py": "b24bbff07529",
+    "scripts/measure_alpha.py": "6e53f7c5e1bc",
+    "specaudit/workloads.py": "587d2d23ebae",
+    "specaudit/engine.py": "655096cd3a06"
+  }
+}

@@ -1,0 +1,45 @@
+==============================================================================
+MEASURING c  -  acceptance  (Acceptance Dynamics reproduction, gptq)
+==============================================================================
+device            : Tesla T4
+VRAM total        : 15.64 GB
+used before load  : 0.22 GB   (platform baseline allowed: 0.00 GB)
+
+[stderr]
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+
+Loading weights:   0%|          | 0/201 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/201 [00:00<00:29,  6.70it/s]
+Loading weights:  19%|█▉        | 39/201 [00:00<00:00, 189.28it/s]
+Loading weights:  31%|███       | 62/201 [00:00<00:00, 176.90it/s]
+Loading weights:  41%|████      | 82/201 [00:00<00:00, 174.17it/s]
+Loading weights:  51%|█████     | 103/201 [00:00<00:00, 172.77it/s]
+Loading weights:  61%|██████    | 122/201 [00:00<00:00, 171.46it/s]
+Loading weights:  74%|███████▎  | 148/201 [00:00<00:00, 177.86it/s]
+Loading weights:  84%|████████▎ | 168/201 [00:00<00:00, 182.07it/s]
+Loading weights:  93%|█████████▎| 187/201 [00:01<00:00, 182.61it/s]
+Loading weights: 100%|██████████| 201/201 [00:01<00:00, 177.50it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/scripts/measure_c.py", line 576, in <module>
+    main()
+  File "/kaggle/working/scripts/measure_c.py", line 498, in main
+    pair = load_pair(draft_name, target_name, quantisation=quant, **places)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/specaudit/loading.py", line 144, in load_pair
+    model = AutoModelForCausalLM.from_pretrained(name, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4270, in from_pretrained
+    hf_quantizer, config, device_map = get_hf_quantizer(
+                                       ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/auto.py", line 350, in get_hf_quantizer
+    hf_quantizer = AutoHfQuantizer.from_config(
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/auto.py", line 224, in from_config
+    return target_cls(quantization_config, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/quantizer_gptq.py", line 53, in __init__
+    raise ImportError("Loading a GPTQ quantized model requires optimum (`pip install optimum`)")
+ImportError: Loading a GPTQ quantized model requires optimum (`pip install optimum`)

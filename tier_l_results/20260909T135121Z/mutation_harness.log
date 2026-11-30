@@ -1,0 +1,17 @@
+mutant                        expected   result
+A  no rollback at all         killed     KILLED   ok
+B  crops one token too few    killed     KILLED   ok
+C  crops one token too many   survives   survived ok
+D  one emitted token wrong    killed     KILLED   ok
+
+VERDICT: the test is a real gate.
+
+[stderr]
+W0909 19:31:30.888000 27408 site-packages\torch\utils\_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0909 19:31:31.041000 27408 site-packages\torch\utils\_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:  22%|##2       | 65/290 [00:00<00:00, 610.39it/s]
+Loading weights:  54%|#####3    | 156/290 [00:00<00:00, 773.99it/s]
+Loading weights:  87%|########6 | 251/290 [00:00<00:00, 851.54it/s]
+Loading weights: 100%|##########| 290/290 [00:00<00:00, 835.95it/s]

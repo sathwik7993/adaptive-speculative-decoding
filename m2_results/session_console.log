@@ -1,0 +1,73 @@
+==============================================================================
+0a. BUILD STAMP
+==============================================================================
+  scripts/kaggle_m2_session.py       73275108049d
+  scripts/measure_c.py               81cf216db2d5
+  scripts/probe_step_cost.py         1677c7e2104f
+  scripts/g1_exact_match.py          cf1bebbd70d2
+  specaudit/loading.py               6e960e8c8c78
+  specaudit/trust.py                 a05aa8cf66a9
+  specaudit/engine.py                655096cd3a06
+  specaudit/equivalence.py           d640d4059871
+  specaudit/draft.py                 4575c560f991
+
+  Compare these against the repo before believing any result. If a fix seems
+  not to have worked, check the hash CHANGED before debugging the fix.
+
+==============================================================================
+0. ENVIRONMENT
+==============================================================================
+GPU        : NVIDIA GeForce RTX 3050 Laptop GPU
+torch      : 2.13.0+cu126
+
+!! NOT A T4. Trap #2: the API does not persist the accelerator choice, and
+!! Tier C timings are specified on a T4. Restart the session and pick T4
+!! in the notebook UI before running anything below.
+transformers: 5.16.1
+GPUs visible : 1
+  cuda:0      NVIDIA GeForce RTX 3050 Laptop GPU 3.5 GB free of 4.3 GB
+
+!! Steps 4 and 5 need TWO GPUs and will abort cleanly without them.
+!! Pick the T4 x2 accelerator in the notebook UI to run them.
+
+               here (Tier C)          Tier L reference
+torch          2.13.0+cu126           2.13.0+cu126
+transformers   5.16.1                 5.16.1
+
+dependency health (scoped to what this project imports)
+  no conflicts among the packages this project imports
+  1 further conflicts in the base image, none involving our stack -
+  pre-existing Kaggle packaging, deliberately not reported line by line.
+
+  import smoke test (what trap #3 would actually have caught):
+    torch          OK
+    transformers   OK
+    numpy          OK
+    scipy          OK
+
+==============================================================================
+0b. QUANTISATION BACKENDS
+==============================================================================
+  bitsandbytes   OK        OK 0.50.1
+  gptq           OK        OK 2.3.0
+
+  final state, every backend re-verified after all installs
+  bitsandbytes   OK        OK 0.50.1
+                 KERNEL    int8 kernel ran, weight dtype torch.int8
+  gptq           OK        OK 2.3.0
+                 KERNEL    optimum 2.3.0 + gptqmodel 7.3.5 import cleanly
+  (pin)          OK        transformers held at 5.16.1
+  model import   OK        every modelling module imports
+
+==============================================================================
+0c. HUGGING FACE AUTH
+==============================================================================
+authenticated as: sathwik7993
+
+==============================================================================
+--env-only: DIAGNOSTICS COMPLETE, NOTHING MEASURED
+==============================================================================
+backends importable : True
+backends available  : {'bitsandbytes': True, 'gptq': True}
+HF auth             : yes
+on a T4             : False

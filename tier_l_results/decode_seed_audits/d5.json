@@ -1,0 +1,662 @@
+{
+  "rows": [
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": -0.42532639547233286,
+      "ci_lo": -0.4592532010472367,
+      "ci_hi": -0.3900570007195245,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": -0.4265977889287444,
+      "ci_lo": -0.4514001101656044,
+      "ci_hi": -0.39858313864121514,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": -0.4647311868448884,
+      "ci_lo": -0.5185010570374681,
+      "ci_hi": -0.40878932421675107,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": -0.4967262894083725,
+      "ci_lo": -0.5464905435805646,
+      "ci_hi": -0.4413033532493756,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": -0.4287826208532651,
+      "ci_lo": -0.4813207733797685,
+      "ci_hi": -0.37613089414625894,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": -0.4516136599316106,
+      "ci_lo": -0.5058935790962508,
+      "ci_hi": -0.3942048046660573,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": 0.4457384261785647,
+      "ci_lo": 0.41340673291898306,
+      "ci_hi": 0.477378664923814,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": 0.4352174398516831,
+      "ci_lo": 0.40912475610056237,
+      "ci_hi": 0.4593128333724099,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": 0.4885741143140449,
+      "ci_lo": 0.43607760689937586,
+      "ci_hi": 0.5386313746654551,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": 0.5006972779713,
+      "ci_lo": 0.44691790524398595,
+      "ci_hi": 0.5502100487909565,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": 0.44877400040347976,
+      "ci_lo": 0.39978578042906066,
+      "ci_hi": 0.49588720111864903,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": 0.44326700377044176,
+      "ci_lo": 0.389534708690538,
+      "ci_hi": 0.49577254424970807,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": 0.44045257685471145,
+      "ci_lo": 0.4089055960691498,
+      "ci_hi": 0.47135833100905433,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": 0.42936044809924506,
+      "ci_lo": 0.4032990696604313,
+      "ci_hi": 0.453812471880711,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": 0.4887685639437369,
+      "ci_lo": 0.4369804553897112,
+      "ci_hi": 0.5375026749029009,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": 0.49249883389877996,
+      "ci_lo": 0.43770300496105885,
+      "ci_hi": 0.5427637021682676,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": 0.42204727555118604,
+      "ci_lo": 0.3774817648637119,
+      "ci_hi": 0.4647755987002715,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "draft",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": 0.40100543796944643,
+      "ci_lo": 0.35051119229210337,
+      "ci_hi": 0.4508000569367281,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": -0.395293891086522,
+      "ci_lo": -0.43197000889531556,
+      "ci_hi": -0.3587671169561517,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": -0.4088309908925777,
+      "ci_lo": -0.4332961923581145,
+      "ci_hi": -0.38220547225885526,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": -0.47647076953464723,
+      "ci_lo": -0.5298318325858175,
+      "ci_hi": -0.4199281043113681,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": -0.5239693826409663,
+      "ci_lo": -0.5716618846212811,
+      "ci_hi": -0.47118117439922275,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": -0.4403250301499538,
+      "ci_lo": -0.49419712585248354,
+      "ci_hi": -0.38600146190080126,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": -0.48590193020574235,
+      "ci_lo": -0.5366281379250679,
+      "ci_hi": -0.42954113545631517,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": 0.40494600115200186,
+      "ci_lo": 0.36946263673407403,
+      "ci_hi": 0.43873514369057426,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": 0.40667430448392106,
+      "ci_lo": 0.378962632040366,
+      "ci_hi": 0.4317481197610042,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": 0.4942420673565687,
+      "ci_lo": 0.4440970887660889,
+      "ci_hi": 0.5409351496603558,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": 0.5125730580968629,
+      "ci_lo": 0.4621638035458588,
+      "ci_hi": 0.558291189099882,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": 0.46424819270222645,
+      "ci_lo": 0.4138860337959897,
+      "ci_hi": 0.5111833211313712,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": 0.46434917542452914,
+      "ci_lo": 0.4111907661587631,
+      "ci_hi": 0.5134863080543572,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "rho": 0.397608370402123,
+      "ci_lo": 0.3628709294087947,
+      "ci_hi": 0.4308503057290931,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "rho": 0.39699383864504084,
+      "ci_lo": 0.3689790616969895,
+      "ci_hi": 0.42253319813321677,
+      "n_observations": 3438,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "rho": 0.49376295335242554,
+      "ci_lo": 0.4449563310863745,
+      "ci_hi": 0.5391582711678279,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "rho": 0.5035806658008071,
+      "ci_lo": 0.45383031692307385,
+      "ci_hi": 0.5475400850370142,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "rho": 0.4378525986627898,
+      "ci_lo": 0.38948413654006103,
+      "ci_hi": 0.48235901880538706,
+      "n_observations": 1176,
+      "n_prompts": 80
+    },
+    {
+      "side": "target",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "rho": 0.41991716172381977,
+      "ci_lo": 0.3647958927802467,
+      "ci_hi": 0.4687065803163834,
+      "n_observations": 1176,
+      "n_prompts": 80
+    }
+  ],
+  "paired": [
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "diff": -0.030032504385810843,
+      "ci_lo": -0.053555338882169866,
+      "ci_hi": -0.0051129057924109225,
+      "p_gt_0": 0.009
+    },
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "diff": -0.01776679803616671,
+      "ci_lo": -0.03644744507151162,
+      "ci_hi": 0.003418751379842637,
+      "p_gt_0": 0.05
+    },
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "diff": 0.011739582689758832,
+      "ci_lo": -0.011067339263760054,
+      "ci_hi": 0.035777697374875156,
+      "p_gt_0": 0.847
+    },
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "diff": 0.027243093232593774,
+      "ci_lo": 0.006696550195122026,
+      "ci_hi": 0.05004430728696365,
+      "p_gt_0": 0.9915
+    },
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "diff": 0.011542409296688705,
+      "ci_lo": -0.022320350073590758,
+      "ci_hi": 0.04528191035115981,
+      "p_gt_0": 0.7525
+    },
+    {
+      "comparison": "side",
+      "signal": "entropy",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "diff": 0.03428827027413173,
+      "ci_lo": 0.0033977152226507047,
+      "ci_hi": 0.06569851287581294,
+      "p_gt_0": 0.9845
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "diff": -0.04079242502656283,
+      "ci_lo": -0.0699575092136346,
+      "ci_hi": -0.012360977647527902,
+      "p_gt_0": 0.0045
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "diff": -0.02854313536776204,
+      "ci_lo": -0.05000746588584776,
+      "ci_hi": -0.006074359916013946,
+      "p_gt_0": 0.007
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "diff": 0.005667953042523821,
+      "ci_lo": -0.019406463667397424,
+      "ci_hi": 0.02986699582734228,
+      "p_gt_0": 0.678
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "diff": 0.011875780125562896,
+      "ci_lo": -0.01199297190540435,
+      "ci_hi": 0.03564912078693973,
+      "p_gt_0": 0.8335
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "diff": 0.015474192298746692,
+      "ci_lo": -0.0175789585238924,
+      "ci_hi": 0.04925675914565181,
+      "p_gt_0": 0.8155
+    },
+    {
+      "comparison": "side",
+      "signal": "confidence",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "diff": 0.021082171654087378,
+      "ci_lo": -0.013918225796459145,
+      "ci_hi": 0.05459188476616296,
+      "p_gt_0": 0.8805
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "pearson",
+      "diff": -0.04284420645258846,
+      "ci_lo": -0.07423161671250306,
+      "ci_hi": -0.009847223800023031,
+      "p_gt_0": 0.0055
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "per_token",
+      "statistic": "spearman",
+      "diff": -0.03236660945420422,
+      "ci_lo": -0.05487686980470409,
+      "ci_hi": -0.008653411261926125,
+      "p_gt_0": 0.004
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "pearson",
+      "diff": 0.0049943894086886265,
+      "ci_lo": -0.02206837234955449,
+      "ci_hi": 0.032321876955600445,
+      "p_gt_0": 0.648
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "step_mean",
+      "statistic": "spearman",
+      "diff": 0.011081831902027106,
+      "ci_lo": -0.015902581158130782,
+      "ci_hi": 0.037896329528866485,
+      "p_gt_0": 0.786
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "pearson",
+      "diff": 0.015805323111603764,
+      "ci_lo": -0.023642574110278466,
+      "ci_hi": 0.053557745335932445,
+      "p_gt_0": 0.785
+    },
+    {
+      "comparison": "side",
+      "signal": "margin",
+      "aggregation": "step_extremal",
+      "statistic": "spearman",
+      "diff": 0.018911723754373333,
+      "ci_lo": -0.028619511757612594,
+      "ci_hi": 0.06247792647602284,
+      "p_gt_0": 0.7825
+    },
+    {
+      "comparison": "aggregation",
+      "side": "draft",
+      "signal": "entropy",
+      "statistic": "spearman",
+      "diff": 0.04511262947676187,
+      "ci_lo": 0.019093683042219287,
+      "ci_hi": 0.06997880412215274,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "aggregation",
+      "side": "draft",
+      "signal": "confidence",
+      "statistic": "spearman",
+      "diff": 0.05743027420085828,
+      "ci_lo": 0.03147538371668947,
+      "ci_hi": 0.08314946825922698,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "aggregation",
+      "side": "draft",
+      "signal": "margin",
+      "statistic": "spearman",
+      "diff": 0.09149339592933353,
+      "ci_lo": 0.0628991167500766,
+      "ci_hi": 0.121009431046907,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "aggregation",
+      "side": "target",
+      "signal": "entropy",
+      "statistic": "spearman",
+      "diff": 0.038067452435223914,
+      "ci_lo": 0.018487605737674814,
+      "ci_hi": 0.057736503994787504,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "aggregation",
+      "side": "target",
+      "signal": "confidence",
+      "statistic": "spearman",
+      "diff": 0.048223882672333795,
+      "ci_lo": 0.024947968207448157,
+      "ci_hi": 0.07240102802872704,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "aggregation",
+      "side": "target",
+      "signal": "margin",
+      "statistic": "spearman",
+      "diff": 0.0836635040769873,
+      "ci_lo": 0.053393305683227386,
+      "ci_hi": 0.11513531735426659,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "a5",
+      "ratio": "raw",
+      "vs": "confidence",
+      "diff": 0.223146694038108,
+      "ci_lo": 0.19508184952350116,
+      "ci_hi": 0.252163745268992,
+      "p_gt_0": 1.0
+    },
+    {
+      "comparison": "a5",
+      "ratio": "sampling",
+      "vs": "confidence",
+      "diff": 0.22520886496959464,
+      "ci_lo": 0.19783094703728546,
+      "ci_hi": 0.2535709727773426,
+      "p_gt_0": 1.0
+    }
+  ],
+  "corpus": "corpora/gsm8k-n80-nf4-d5",
+  "n_prompts": 80
+}

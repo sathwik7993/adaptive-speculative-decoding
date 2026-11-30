@@ -1,0 +1,870 @@
+{
+ "pair": "laptop",
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "tokens": 128,
+ "repeats": 2,
+ "summary": {
+  "fixed k=2": {
+   "geo_mean_speedup": 1.0870693006834218,
+   "same": 30,
+   "wins_vs_plain": 23
+  },
+  "fixed k=2 +copy": {
+   "geo_mean_speedup": 1.1075793378200927,
+   "same": 30,
+   "wins_vs_plain": 22
+  },
+  "adaptive tau=0.80 k<=4": {
+   "geo_mean_speedup": 1.1350818078040876,
+   "same": 30,
+   "wins_vs_plain": 28
+  },
+  "adaptive tau=0.80 k<=4 +copy": {
+   "geo_mean_speedup": 1.1521149947088396,
+   "same": 30,
+   "wins_vs_plain": 27
+  }
+ },
+ "rows": [
+  {
+   "kind": "fact",
+   "question": "Who was the first person to walk on the moon?",
+   "n_tokens": 42,
+   "plain_tps": 135.213030545656,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1967783558699554,
+     "tps": 161.82002838862425,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1707939773510305,
+     "tps": 158.30660182223497,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.2227941244408147,
+     "tps": 165.33769929906458,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.2082640699968104,
+     "tps": 163.37304660369736,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "fact",
+   "question": "What is the capital of Australia, and why is it not Sydney?",
+   "n_tokens": 49,
+   "plain_tps": 135.9659485759865,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0407753882324626,
+     "tps": 141.5100129155674,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.995436647332708,
+     "tps": 135.34548800189137,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0038049592581868,
+     "tps": 136.48329347081884,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 0.9989587260404109,
+     "tps": 135.8243707743435,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain how a vaccine trains the immune system, in simple words.",
+   "n_tokens": 128,
+   "plain_tps": 143.43776162749532,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.991641578543552,
+     "tps": 142.2388483630432,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.9801841734147545,
+     "tps": 140.5954238173091,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0458677952230913,
+     "tps": 150.01693550508386,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0243943260964112,
+     "tps": 146.93682915917572,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Why do we have seasons on Earth?",
+   "n_tokens": 128,
+   "plain_tps": 143.86613256399536,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0797457442856189,
+     "tps": 155.33884438280467,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0522232532343438,
+     "tps": 151.37929003673057,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1689602681539861,
+     "tps": 168.17379290028492,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.152832269545992,
+     "tps": 165.85352011455532,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "What is the difference between machine learning and deep learning?",
+   "n_tokens": 128,
+   "plain_tps": 142.63551655440673,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9958159608778275,
+     "tps": 142.03872397293182,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.972519475360405,
+     "tps": 138.715817727252,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.088612347470693,
+     "tps": 155.2747845089876,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0997384023934682,
+     "tps": 156.86175510011034,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "How does a refrigerator keep food cold?",
+   "n_tokens": 128,
+   "plain_tps": 143.55553412159762,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.014057055042089,
+     "tps": 145.57350216634143,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0340563605570012,
+     "tps": 148.44451315159566,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0761060823429798,
+     "tps": 154.4809834222464,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0610785922513237,
+     "tps": 152.32370405563168,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain blockchain to a ten year old.",
+   "n_tokens": 128,
+   "plain_tps": 142.61396694460626,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9701404346850425,
+     "tps": 138.3555758837986,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.9850894995960731,
+     "tps": 140.4875213328731,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0324427759591481,
+     "tps": 147.24075992283545,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0191126818030616,
+     "tps": 145.33970231549085,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a short poem about the monsoon rain.",
+   "n_tokens": 128,
+   "plain_tps": 142.23372735037543,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0028884967983853,
+     "tps": 142.64456901644942,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0516741582151667,
+     "tps": 149.58353548101164,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.032310964556742,
+     "tps": 146.82943627356676,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0980167176868518,
+     "tps": 156.17501044962583,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a two-paragraph story about a robot who learns to cook.",
+   "n_tokens": 128,
+   "plain_tps": 141.74353854325986,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9364036493056278,
+     "tps": 132.72916675740143,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.9063773157411259,
+     "tps": 128.4731279884887,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0750568874391382,
+     "tps": 152.38236736092648,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0281076114076333,
+     "tps": 145.7276108441767,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Tell me a joke about computers.",
+   "n_tokens": 31,
+   "plain_tps": 129.34699793746094,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9530271131228256,
+     "tps": 123.27119603544249,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.9681962025655827,
+     "tps": 125.23327221630795,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 0.9019919700965024,
+     "tps": 116.66995349567863,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 0.8934327869956196,
+     "tps": 115.5628488567824,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a motivational message for students before their exams.",
+   "n_tokens": 128,
+   "plain_tps": 141.9894778030862,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9518921712588757,
+     "tps": 135.15867232189365,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.8993986285051527,
+     "tps": 127.70514159825855,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.0638315260047422,
+     "tps": 151.05288284787363,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0022786761430516,
+     "tps": 142.31302583872042,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "Write a short essay on the importance of clean energy.",
+   "n_tokens": 128,
+   "plain_tps": 141.45614290420676,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.112622055790668,
+     "tps": 157.38722452229703,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0805031307573854,
+     "tps": 152.8438052728595,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1713488845799913,
+     "tps": 165.69449520783044,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1545824608522217,
+     "tps": 163.3227815770026,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "What are the advantages and disadvantages of social media?",
+   "n_tokens": 128,
+   "plain_tps": 142.23779726094793,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1354413849514753,
+     "tps": 161.5026815144179,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.147807056230136,
+     "tps": 163.26154735874752,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1328883154580764,
+     "tps": 161.13953853342272,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1480353401356638,
+     "tps": 163.29401795861995,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "Give me five tips to improve my sleep.",
+   "n_tokens": 105,
+   "plain_tps": 142.4928555106266,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1051287138797763,
+     "tps": 157.47294614751556,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1268225178681597,
+     "tps": 160.56415822470814,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.092214890679957,
+     "tps": 155.63281860421392,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.070491602634488,
+     "tps": 152.5374052595352,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "How should I prepare for a job interview?",
+   "n_tokens": 128,
+   "plain_tps": 141.67389701548598,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1298039281932744,
+     "tps": 160.06372537054548,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.124280108342362,
+     "tps": 159.2811442858552,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1886113013970225,
+     "tps": 168.39519510556454,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1971637229489773,
+     "tps": 169.6068499957492,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "List the planets of the solar system in order from the sun.",
+   "n_tokens": 19,
+   "plain_tps": 117.53727246024151,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0624984390142642,
+     "tps": 124.88316851500088,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0947437676385725,
+     "tps": 128.67319649108623,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.082716710450353,
+     "tps": 127.25956899345957,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0449149463126066,
+     "tps": 122.8164527425235,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "Name ten common fruits and their colours.",
+   "n_tokens": 110,
+   "plain_tps": 141.40974070064647,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1335191199069896,
+     "tps": 160.2906448252724,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0625639659056412,
+     "tps": 150.25689489656727,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.13240577872511,
+     "tps": 160.13320753743145,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.0825881923895868,
+     "tps": 153.08851557139303,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a Python function that reverses a string.",
+   "n_tokens": 128,
+   "plain_tps": 141.77142846055366,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1576079695600971,
+     "tps": 164.11573544185612,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.20167116432266,
+     "tps": 170.36263750588026,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.2535398311558206,
+     "tps": 177.71613249516193,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.216378504952306,
+     "tps": 172.44771819580106,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a SQL query to find the second highest salary from an Employee table.",
+   "n_tokens": 128,
+   "plain_tps": 141.26384903141377,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.189308200114734,
+     "tps": 168.0062540328302,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1762055071187472,
+     "tps": 166.1553171875402,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.2175055365760932,
+     "tps": 171.98951831379566,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.2332549731708657,
+     "tps": 174.2143443472494,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Explain what a for loop does in Python with an example.",
+   "n_tokens": 128,
+   "plain_tps": 141.19412504549277,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0642891465347954,
+     "tps": 150.27137484039469,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0673821140475013,
+     "tps": 150.70808368214534,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1329728904156222,
+     "tps": 159.96911596249674,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1122079452563476,
+     "tps": 157.03722769911533,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a JavaScript function to check whether a word is a palindrome.",
+   "n_tokens": 128,
+   "plain_tps": 140.83940616289067,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.221215385608751,
+     "tps": 171.99524970612202,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1807476112952882,
+     "tps": 166.29579240308004,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.2918204177395722,
+     "tps": 181.9392205035387,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.2384955908837991,
+     "tps": 174.42898355543267,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "What is the time complexity of binary search and why?",
+   "n_tokens": 128,
+   "plain_tps": 141.1262358735126,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1367356718511985,
+     "tps": 160.42322655150804,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.051242163779039,
+     "tps": 148.3578495656624,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1832815625331685,
+     "tps": 166.99207289883446,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.123134083475883,
+     "tps": 158.50368558219884,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "If a train travels 300 km in 4 hours, what is its average speed?",
+   "n_tokens": 127,
+   "plain_tps": 139.11717554791215,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.3195921158781243,
+     "tps": 183.57792803625784,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.2588323603013654,
+     "tps": 175.12520245343762,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.369702975800858,
+     "tps": 190.5492093329856,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.3876904237247119,
+     "tps": 193.05157228346732,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "A shop gives a 20% discount on a 2500 rupee shirt. What is the final price?",
+   "n_tokens": 128,
+   "plain_tps": 138.84041677081117,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.3217885661191426,
+     "tps": 183.51767540287463,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.2966591666547287,
+     "tps": 180.02869910803523,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.3519978894115148,
+     "tps": 187.71195043915176,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.4304504672287937,
+     "tps": 198.60433904004728,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "What is 17 multiplied by 23? Show your steps.",
+   "n_tokens": 128,
+   "plain_tps": 140.79286954368635,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1055350263345352,
+     "tps": 155.65144873869406,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1891266238975884,
+     "tps": 167.42054962933733,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1540189669970384,
+     "tps": 162.4776418713537,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.2544219128169432,
+     "tps": 176.61366072397735,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "reason",
+   "question": "If all cats are animals and some animals are black, are all cats black?",
+   "n_tokens": 56,
+   "plain_tps": 135.0630569626054,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.111301366445957,
+     "tps": 150.0957597589115,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.0586406174933563,
+     "tps": 142.98323802343293,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.192236280759899,
+     "tps": 161.02707670115902,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1451710619108284,
+     "tps": 154.67030436678954,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "translate",
+   "question": "Translate 'Good morning, how are you?' into Hindi and French.",
+   "n_tokens": 48,
+   "plain_tps": 133.6405023153167,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.8733188482352132,
+     "tps": 116.7107695595877,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 0.8741090621918136,
+     "tps": 116.81637414968436,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 0.9643150651691293,
+     "tps": 128.8715496994298,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 0.9175886472043348,
+     "tps": 122.6270077312192,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "telugu",
+   "question": "తెలంగాణ రాజధాని ఏది? దాని గురించి కొంచెం చెప్పండి.",
+   "n_tokens": 128,
+   "plain_tps": 130.74702773938535,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.208011967220346,
+     "tps": 157.94397418766806,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 2.0654739958926007,
+     "tps": 270.05458583594896,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.253171684007441,
+     "tps": 163.8484729311331,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.997311150347513,
+     "tps": 261.14249637866993,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "hindi",
+   "question": "भारत का राष्ट्रीय पशु कौन सा है?",
+   "n_tokens": 128,
+   "plain_tps": 138.74528089850088,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1024011702859897,
+     "tps": 152.95296003416578,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.5426239294346171,
+     "tps": 214.0317904101552,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1966288815542692,
+     "tps": 166.02661030250601,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.5646044236999708,
+     "tps": 217.08148026128956,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "chat",
+   "question": "Hi! What can you help me with today?",
+   "n_tokens": 37,
+   "plain_tps": 130.59954367950394,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1416751476896072,
+     "tps": 149.10225331849296,
+     "level": "identical"
+    },
+    "fixed k=2 +copy": {
+     "speedup": 1.1075279262849467,
+     "tps": 144.6426417851213,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4": {
+     "speedup": 1.1256413979882984,
+     "tps": 147.00825292403064,
+     "level": "identical"
+    },
+    "adaptive tau=0.80 k<=4 +copy": {
+     "speedup": 1.1197020333585646,
+     "tps": 146.23257461364122,
+     "level": "identical"
+    }
+   }
+  }
+ ]
+}

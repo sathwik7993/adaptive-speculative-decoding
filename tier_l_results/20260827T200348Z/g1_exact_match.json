@@ -1,0 +1,30 @@
+{
+  "gate": "g1_exact_match",
+  "command": [
+    "C:\\Users\\SATHWIK.CH\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "scripts/g1_exact_match.py",
+    "--pair",
+    "tier-l"
+  ],
+  "status": "PASSED",
+  "reason": null,
+  "exit_code": 0,
+  "started_at_utc": "2026-08-27T20:05:09.625431+00:00",
+  "finished_at_utc": "2026-08-27T20:09:25.796474+00:00",
+  "duration_seconds": 256.2,
+  "console_log_file": "g1_exact_match.log",
+  "environment": {
+    "timestamp_utc": "2026-08-27T20:09:25.821177+00:00",
+    "torch_version": "2.13.0+cu126",
+    "transformers_version": "5.16.1",
+    "gpu_name": "NVIDIA GeForce RTX 3050 Laptop GPU",
+    "python_version": "3.13.0",
+    "platform": "Windows-11-10.0.26200-SP0"
+  },
+  "specaudit_file_hashes": {
+    "specaudit/draft.py": "4575c560f991",
+    "specaudit/engine.py": "655096cd3a06",
+    "specaudit/equivalence.py": "d640d4059871",
+    "specaudit/loading.py": "9d89b05341a8"
+  }
+}

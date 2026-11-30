@@ -1,0 +1,33 @@
+{
+  "n_steps": 1110,
+  "sha256": "33ecfb088043a2acfed1cd94445ea32c808defbc858eb635be6fdad203d45bbd",
+  "content_sha256": "48ed1cfe84a266f3a8108b995579930ad4cbcaefa4af3ddd33717b618d46df2a",
+  "columns": [
+    "run_id",
+    "step",
+    "k",
+    "model_pair",
+    "target_quant",
+    "draft_quant",
+    "temperature",
+    "structure",
+    "tier",
+    "workload",
+    "seed",
+    "context_len",
+    "prompt_id",
+    "prompt_len",
+    "step_start_pos",
+    "draft_entropy",
+    "draft_confidence",
+    "draft_margin",
+    "target_entropy",
+    "target_confidence",
+    "target_margin",
+    "accept_vector",
+    "proposed_tokens",
+    "p_target_over_draft",
+    "p_target_over_draft_sampling"
+  ],
+  "bytes": 336070
+}

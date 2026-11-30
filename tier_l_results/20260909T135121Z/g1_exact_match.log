@@ -1,0 +1,139 @@
+G1 exact-match gate
+  draft  : meta-llama/Llama-3.2-1B-Instruct
+  target : meta-llama/Llama-3.2-3B-Instruct
+  quant  : nf4   k=6   max_new_tokens=48
+
+tokenizer identity : VERIFIED (FR-15)
+generation_config  : neutralised (ADR-0004)
+load time          : 40.1s
+VRAM after load    : 4.29 GB used of 4.29 GB (weights ~3.47 GB)
+
+  stop ids: [128001, 128008, 128009] (tokenizer alone says 128009)
+noise floor        : 0.290 (measured, ADR-0005)
+
+PROMPT                                       TOKENS    MATCH   TIE-GAP  ACCEPT
+--------------------------------------------------------------------------------
+The capital of France is                         48    EXACT            100.0%
+def fibonacci(n):                                48    EXACT             70.0%
+Q: What is 17 times 24? A: Let's think ste       48    EXACT             79.6%
+Explain why the sky appears blue:                48    EXACT             65.2%
+Write a haiku about winter:                      48    EXACT             68.3%
+The three laws of thermodynamics are             48    EXACT             55.6%
+import numpy as np def softmax(x):               48      TIE   0.06250   59.1%
+Q: If a train travels 60 km in 45 minutes,       48    EXACT             58.3%
+
+================================================================================
+EXACT-MATCH      : 87.5% (7/8 prompts)
+TIE-ADJUSTED     : 100.0% (8/8)  <- the gate (ADR-0005)
+  divergences at tie-breakable positions: 1 (not defects)
+ACCEPTANCE RATE  : 67.5% (332 of 492 proposed)
+MEAN ACCEPTED    : 4.05 tokens/step over 82 steps
+PEAK VRAM        : 4.22 GB of 4.29 GB
+================================================================================
+
+G1 PASSED.
+
+[stderr]
+W0909 19:27:45.083000 28516 site-packages\torch\utils\_pytree.py:630] <enum 'KernelPreference'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0909 19:27:45.202000 28516 site-packages\torch\utils\_pytree.py:630] <enum 'ScaleCalculationMode'> is an Enum subclass and is now natively supported by torch.compile as an opaque value type. Calling register_constant() on Enum subclasses is deprecated and will be an error in a future release.
+W0909 19:27:45.695000 28516 site-packages\torch\utils\flop_counter.py:29] triton not found; flop counting will not work for triton kernels
+
+Loading weights:   0%|          | 0/146 [00:00<?, ?it/s]
+Loading weights:   1%|          | 1/146 [00:00<02:20,  1.03it/s]
+Loading weights:   2%|2         | 3/146 [00:01<00:42,  3.34it/s]
+Loading weights:   5%|5         | 8/146 [00:01<00:13, 10.22it/s]
+Loading weights:   9%|8         | 13/146 [00:01<00:07, 16.94it/s]
+Loading weights:  14%|#4        | 21/146 [00:01<00:04, 26.75it/s]
+Loading weights:  18%|#7        | 26/146 [00:01<00:04, 29.95it/s]
+Loading weights:  21%|##1       | 31/146 [00:01<00:03, 32.10it/s]
+Loading weights:  25%|##5       | 37/146 [00:01<00:02, 38.32it/s]
+Loading weights:  29%|##8       | 42/146 [00:01<00:02, 34.88it/s]
+Loading weights:  33%|###2      | 48/146 [00:02<00:02, 40.53it/s]
+Loading weights:  36%|###6      | 53/146 [00:02<00:02, 38.89it/s]
+Loading weights:  40%|###9      | 58/146 [00:02<00:02, 38.29it/s]
+Loading weights:  43%|####3     | 63/146 [00:02<00:02, 39.85it/s]
+Loading weights:  47%|####6     | 68/146 [00:02<00:02, 33.38it/s]
+Loading weights:  51%|#####1    | 75/146 [00:02<00:01, 39.99it/s]
+Loading weights:  55%|#####4    | 80/146 [00:02<00:01, 38.38it/s]
+Loading weights:  58%|#####8    | 85/146 [00:03<00:01, 37.02it/s]
+Loading weights:  64%|######3   | 93/146 [00:03<00:01, 41.63it/s]
+Loading weights:  67%|######7   | 98/146 [00:03<00:01, 40.56it/s]
+Loading weights:  71%|#######   | 103/146 [00:03<00:01, 38.46it/s]
+Loading weights:  76%|#######6  | 111/146 [00:03<00:00, 41.99it/s]
+Loading weights:  79%|#######9  | 116/146 [00:03<00:00, 38.46it/s]
+Loading weights:  83%|########2 | 121/146 [00:04<00:00, 35.84it/s]
+Loading weights:  86%|########6 | 126/146 [00:04<00:00, 37.39it/s]
+Loading weights:  89%|########9 | 130/146 [00:04<00:00, 33.97it/s]
+Loading weights:  92%|#########1| 134/146 [00:04<00:00, 35.01it/s]
+Loading weights:  95%|#########4| 138/146 [00:04<00:00, 36.20it/s]
+Loading weights:  97%|#########7| 142/146 [00:04<00:00, 32.08it/s]
+Loading weights: 100%|##########| 146/146 [00:04<00:00, 30.97it/s]
+
+Loading weights:   0%|          | 0/254 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/254 [00:01<04:57,  1.17s/it]
+Loading weights:   2%|1         | 4/254 [00:01<01:05,  3.81it/s]
+Loading weights:   3%|3         | 8/254 [00:01<00:29,  8.30it/s]
+Loading weights:   5%|4         | 12/254 [00:01<00:18, 12.92it/s]
+Loading weights:   6%|5         | 15/254 [00:01<00:16, 14.59it/s]
+Loading weights:   8%|8         | 21/254 [00:01<00:11, 20.57it/s]
+Loading weights:   9%|9         | 24/254 [00:02<00:11, 20.51it/s]
+Loading weights:  12%|#1        | 30/254 [00:02<00:09, 24.84it/s]
+Loading weights:  13%|#2        | 33/254 [00:02<00:09, 23.18it/s]
+Loading weights:  15%|#5        | 39/254 [00:02<00:07, 27.09it/s]
+Loading weights:  17%|#6        | 42/254 [00:02<00:08, 25.03it/s]
+Loading weights:  19%|#8        | 48/254 [00:02<00:07, 28.11it/s]
+Loading weights:  20%|##        | 51/254 [00:02<00:07, 25.80it/s]
+Loading weights:  22%|##2       | 57/254 [00:03<00:06, 29.13it/s]
+Loading weights:  24%|##3       | 60/254 [00:03<00:07, 25.84it/s]
+Loading weights:  26%|##5       | 66/254 [00:03<00:06, 28.91it/s]
+Loading weights:  27%|##7       | 69/254 [00:03<00:07, 26.09it/s]
+Loading weights:  30%|##9       | 75/254 [00:03<00:06, 28.43it/s]
+Loading weights:  31%|###       | 78/254 [00:03<00:07, 24.59it/s]
+Loading weights:  33%|###3      | 84/254 [00:04<00:06, 27.50it/s]
+Loading weights:  34%|###4      | 87/254 [00:04<00:06, 24.77it/s]
+Loading weights:  37%|###6      | 93/254 [00:04<00:05, 28.44it/s]
+Loading weights:  38%|###7      | 96/254 [00:04<00:06, 25.44it/s]
+Loading weights:  40%|####      | 102/254 [00:04<00:05, 28.68it/s]
+Loading weights:  41%|####1     | 105/254 [00:04<00:05, 26.30it/s]
+Loading weights:  44%|####3     | 111/254 [00:05<00:04, 29.59it/s]
+Loading weights:  45%|####4     | 114/254 [00:05<00:05, 26.79it/s]
+Loading weights:  47%|####7     | 120/254 [00:05<00:04, 30.06it/s]
+Loading weights:  48%|####8     | 123/254 [00:05<00:04, 26.67it/s]
+Loading weights:  51%|#####     | 129/254 [00:05<00:04, 29.05it/s]
+Loading weights:  52%|#####1    | 132/254 [00:05<00:04, 26.33it/s]
+Loading weights:  54%|#####3    | 136/254 [00:06<00:04, 28.86it/s]
+Loading weights:  55%|#####4    | 139/254 [00:06<00:04, 25.55it/s]
+Loading weights:  56%|#####6    | 143/254 [00:06<00:04, 26.86it/s]
+Loading weights:  58%|#####7    | 147/254 [00:06<00:03, 27.79it/s]
+Loading weights:  59%|#####9    | 150/254 [00:06<00:04, 24.85it/s]
+Loading weights:  60%|######    | 153/254 [00:06<00:04, 24.55it/s]
+Loading weights:  61%|######1   | 156/254 [00:07<00:05, 18.61it/s]
+Loading weights:  63%|######2   | 159/254 [00:08<00:20,  4.55it/s]
+Loading weights:  63%|######3   | 161/254 [00:09<00:17,  5.41it/s]
+Loading weights:  64%|######4   | 163/254 [00:09<00:14,  6.19it/s]
+Loading weights:  65%|######4   | 165/254 [00:09<00:13,  6.83it/s]
+Loading weights:  66%|######5   | 167/254 [00:09<00:11,  7.38it/s]
+Loading weights:  68%|######7   | 172/254 [00:09<00:06, 12.54it/s]
+Loading weights:  69%|######8   | 175/254 [00:09<00:05, 13.32it/s]
+Loading weights:  70%|#######   | 178/254 [00:10<00:04, 15.73it/s]
+Loading weights:  72%|#######1  | 182/254 [00:10<00:03, 20.08it/s]
+Loading weights:  73%|#######2  | 185/254 [00:10<00:04, 16.14it/s]
+Loading weights:  76%|#######5  | 192/254 [00:10<00:02, 23.11it/s]
+Loading weights:  77%|#######6  | 195/254 [00:10<00:02, 21.94it/s]
+Loading weights:  79%|#######9  | 201/254 [00:10<00:02, 26.41it/s]
+Loading weights:  80%|########  | 204/254 [00:12<00:06,  8.11it/s]
+Loading weights:  82%|########1 | 208/254 [00:12<00:04, 10.53it/s]
+Loading weights:  83%|########3 | 211/254 [00:12<00:03, 11.23it/s]
+Loading weights:  84%|########4 | 214/254 [00:12<00:03, 12.97it/s]
+Loading weights:  86%|########6 | 219/254 [00:12<00:02, 16.10it/s]
+Loading weights:  87%|########7 | 222/254 [00:12<00:01, 16.40it/s]
+Loading weights:  89%|########8 | 225/254 [00:14<00:06,  4.72it/s]
+Loading weights:  90%|########9 | 228/254 [00:15<00:04,  5.98it/s]
+Loading weights:  91%|######### | 230/254 [00:15<00:03,  6.50it/s]
+Loading weights:  92%|#########2| 234/254 [00:15<00:02,  9.41it/s]
+Loading weights:  93%|#########3| 237/254 [00:15<00:01, 11.43it/s]
+Loading weights:  94%|#########4| 240/254 [00:15<00:01, 12.46it/s]
+Loading weights:  97%|#########6| 246/254 [00:15<00:00, 17.17it/s]
+Loading weights:  98%|#########8| 249/254 [00:17<00:00,  5.00it/s]
+Loading weights:  99%|#########9| 252/254 [00:17<00:00,  6.26it/s]
+Loading weights: 100%|##########| 254/254 [00:17<00:00, 14.16it/s]

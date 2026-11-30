@@ -1,0 +1,119 @@
+{
+  "baseline": "corpora/gsm8k-n80-decode1",
+  "variant": "corpora/gsm8k-n80-int8-d1",
+  "labels": [
+    "nf4",
+    "int8"
+  ],
+  "n_prompts": 80,
+  "factors_differing": [
+    "target_quant"
+  ],
+  "rows": [
+    {
+      "quantity": "alpha",
+      "diff": 0.05096534232346006,
+      "ci_lo": 0.03262936759363434,
+      "ci_hi": 0.06922527105214485,
+      "p_gt_0": 1.0
+    },
+    {
+      "quantity": "draft entropy per_token",
+      "diff": 0.06003866155189269,
+      "ci_lo": 0.02361696698763954,
+      "ci_hi": 0.09682407713991567,
+      "p_gt_0": 0.9995
+    },
+    {
+      "quantity": "draft entropy step_mean",
+      "diff": 0.062097934469472704,
+      "ci_lo": -0.0034752837004913043,
+      "ci_hi": 0.13192895353167347,
+      "p_gt_0": 0.966
+    },
+    {
+      "quantity": "draft confidence per_token",
+      "diff": -0.053643407464260384,
+      "ci_lo": -0.0903612378089285,
+      "ci_hi": -0.016854296642006883,
+      "p_gt_0": 0.00175
+    },
+    {
+      "quantity": "draft confidence step_mean",
+      "diff": -0.06028560894202872,
+      "ci_lo": -0.12910609863369743,
+      "ci_hi": 0.004204684918485519,
+      "p_gt_0": 0.0355
+    },
+    {
+      "quantity": "draft margin per_token",
+      "diff": -0.04901909611263816,
+      "ci_lo": -0.08513528203361337,
+      "ci_hi": -0.012493857101704673,
+      "p_gt_0": 0.00275
+    },
+    {
+      "quantity": "draft margin step_mean",
+      "diff": -0.062168775840573454,
+      "ci_lo": -0.13100370454892996,
+      "ci_hi": 0.002026588816956082,
+      "p_gt_0": 0.03
+    },
+    {
+      "quantity": "target entropy per_token",
+      "diff": 0.04999271497263119,
+      "ci_lo": 0.018573946675646553,
+      "ci_hi": 0.08233004938043215,
+      "p_gt_0": 0.99925
+    },
+    {
+      "quantity": "target entropy step_mean",
+      "diff": 0.0791601557304561,
+      "ci_lo": 0.020368019763232076,
+      "ci_hi": 0.14245275576237396,
+      "p_gt_0": 0.99675
+    },
+    {
+      "quantity": "target confidence per_token",
+      "diff": -0.050348883088529695,
+      "ci_lo": -0.08188641273619292,
+      "ci_hi": -0.019900967610931516,
+      "p_gt_0": 0.0005
+    },
+    {
+      "quantity": "target confidence step_mean",
+      "diff": -0.080980983996771,
+      "ci_lo": -0.1426352899909707,
+      "ci_hi": -0.02303268004042837,
+      "p_gt_0": 0.0025
+    },
+    {
+      "quantity": "target margin per_token",
+      "diff": -0.05034435962908346,
+      "ci_lo": -0.08208785148013503,
+      "ci_hi": -0.019291756491236108,
+      "p_gt_0": 0.001
+    },
+    {
+      "quantity": "target margin step_mean",
+      "diff": -0.0835096743866422,
+      "ci_lo": -0.14227119254693266,
+      "ci_hi": -0.02737843173354193,
+      "p_gt_0": 0.0025
+    },
+    {
+      "quantity": "leakage raw",
+      "diff": -0.07325624202593317,
+      "ci_lo": -0.10052688497486985,
+      "ci_hi": -0.04684434768576922,
+      "p_gt_0": 0.0
+    },
+    {
+      "quantity": "leakage sampling",
+      "diff": -0.07768141163345277,
+      "ci_lo": -0.10498448086030475,
+      "ci_hi": -0.051582193517188124,
+      "p_gt_0": 0.0
+    }
+  ]
+}

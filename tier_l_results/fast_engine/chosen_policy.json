@@ -1,0 +1,9 @@
+{
+ "fixed_k": 2,
+ "tau": 0.8,
+ "k_max": 4,
+ "copy_k": 8,
+ "source": "scripts/policy_search.py on tier_l_results/policy_search/positions_laptop.npz (380 prompts, 10 splits) with --holdout pos_laptop_unseen.npz; log: tier_l_results/policy_search/laptop_search.log",
+ "chosen": "copy + ConfidenceStop(tau=0.8, k_max=4): +13.9% held-out vs best fixed k (k=2), +12.4% on the 30 unseen questions",
+ "date": "2026-10-22"
+}

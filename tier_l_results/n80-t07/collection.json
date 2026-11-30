@@ -1,0 +1,15 @@
+{
+  "prompt_digest": "715e7ee5b7cd84d5",
+  "n_prompts": 80,
+  "workloads": [
+    "gsm8k",
+    "math",
+    "mt_bench",
+    "humaneval"
+  ],
+  "k": 4,
+  "pair": "tier_l",
+  "max_new_tokens": 48,
+  "seconds": 436.0,
+  "tokens_emitted": 3840
+}

@@ -1,0 +1,32 @@
+==============================================================================
+STEP-COST PROBE  -  headline  (C3 headline pair)
+==============================================================================
+device : Tesla T4
+
+[stderr]
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:09,  4.19it/s]
+Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 737.83it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 613.92it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/scripts/probe_step_cost.py", line 191, in <module>
+    main()
+  File "/kaggle/working/scripts/probe_step_cost.py", line 98, in main
+    pair = load_pair(draft_name, target_name, quantisation=quant)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/specaudit/loading.py", line 144, in load_pair
+    model = AutoModelForCausalLM.from_pretrained(name, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4270, in from_pretrained
+    hf_quantizer, config, device_map = get_hf_quantizer(
+                                       ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/auto.py", line 358, in get_hf_quantizer
+    hf_quantizer.validate_environment(
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py", line 62, in validate_environment
+    raise ImportError(
+ImportError: Using `bitsandbytes` 8-bit quantization requires bitsandbytes: `pip install -U bitsandbytes>=0.46.1`

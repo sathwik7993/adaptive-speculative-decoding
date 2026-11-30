@@ -1,0 +1,278 @@
+{
+  "corpora/gsm8k-n80-t07": {
+    "n_steps": 1235,
+    "n_prompts": 80,
+    "collected_k": 4,
+    "lag1_pairs": 1155,
+    "lag1_corr": 0.15026540082524822,
+    "by_c": {
+      "0.10": {
+        "oracle_gap": 0.1223628691983123,
+        "best_fixed_k": 4,
+        "best_fixed_if": 2.291497975708502,
+        "oracle_if": 2.571892242778319,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "in_sample": 0.0,
+            "share_of_ceiling": 0.0,
+            "held_out_mean": 0.0,
+            "held_out_sd": 0.0,
+            "ceiling_on_lag1_subset": 0.11571103291244045
+          },
+          "early_stop_confidence": {
+            "threshold": 0.3431260001659393,
+            "in_sample": 0.006278518280754097,
+            "share_of_ceiling": 0.05131064939788691,
+            "held_out_mean": 0.00345487555991941,
+            "held_out_sd": 0.0037924916761878894
+          },
+          "early_stop_margin": {
+            "threshold": 0.0,
+            "in_sample": -2.220446049250313e-16,
+            "share_of_ceiling": -1.814640391973531e-15,
+            "held_out_mean": -0.003352974635392124,
+            "held_out_sd": 0.005382067058797591
+          },
+          "early_stop_entropy": {
+            "threshold": 2.580372922019225,
+            "in_sample": 0.008123704080024607,
+            "share_of_ceiling": 0.06639027127468383,
+            "held_out_mean": 0.005211904583848956,
+            "held_out_sd": 0.004059753337492456
+          }
+        }
+      },
+      "0.20": {
+        "oracle_gap": 0.20422535211267623,
+        "best_fixed_k": 4,
+        "best_fixed_if": 1.7822762033288349,
+        "oracle_if": 2.14626218851571,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              3,
+              4,
+              4,
+              4,
+              4
+            ],
+            "in_sample": 0.0006294365269654545,
+            "share_of_ceiling": 0.003272169136603954,
+            "held_out_mean": -0.002568725695383378,
+            "held_out_sd": 0.003485353723324161,
+            "ceiling_on_lag1_subset": 0.1923606331727461
+          },
+          "early_stop_confidence": {
+            "threshold": 0.6687878406047821,
+            "in_sample": 0.04438883790610104,
+            "share_of_ceiling": 0.217352240781598,
+            "held_out_mean": 0.04033526816416264,
+            "held_out_sd": 0.007557067826617062
+          },
+          "early_stop_margin": {
+            "threshold": 0.4276839642226696,
+            "in_sample": 0.04455789887779904,
+            "share_of_ceiling": 0.2181800565740503,
+            "held_out_mean": 0.041701850363725146,
+            "held_out_sd": 0.007135236914963125
+          },
+          "early_stop_entropy": {
+            "threshold": 1.8564275727801374,
+            "in_sample": 0.043772666216572276,
+            "share_of_ceiling": 0.21433512423287096,
+            "held_out_mean": 0.03945955539558867,
+            "held_out_sd": 0.00781589860452803
+          }
+        }
+      },
+      "0.30": {
+        "oracle_gap": 0.2503164512700009,
+        "best_fixed_k": 3,
+        "best_fixed_if": 1.4728318772640103,
+        "oracle_if": 1.841505926098071,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              2,
+              3,
+              4,
+              2,
+              4
+            ],
+            "in_sample": 0.008172153456009967,
+            "share_of_ceiling": 0.03424383222595528,
+            "held_out_mean": 0.0022316272571119857,
+            "held_out_sd": 0.004570053768964255,
+            "ceiling_on_lag1_subset": 0.23864599622164495
+          },
+          "early_stop_confidence": {
+            "threshold": 0.6942583203315735,
+            "in_sample": 0.08612453393210417,
+            "share_of_ceiling": 0.344062619516793,
+            "held_out_mean": 0.0831405283825482,
+            "held_out_sd": 0.006590472334204157
+          },
+          "early_stop_margin": {
+            "threshold": 0.5258979815244678,
+            "in_sample": 0.08595636033639709,
+            "share_of_ceiling": 0.34339077555746134,
+            "held_out_mean": 0.08263307294632373,
+            "held_out_sd": 0.006151640141414953
+          },
+          "early_stop_entropy": {
+            "threshold": 0.6813709943800035,
+            "in_sample": 0.08247516103660901,
+            "share_of_ceiling": 0.32948358215436724,
+            "held_out_mean": 0.07959510855062259,
+            "held_out_sd": 0.006863669444022219
+          }
+        }
+      }
+    }
+  },
+  "corpora/n80-t07": {
+    "n_steps": 1172,
+    "n_prompts": 80,
+    "collected_k": 4,
+    "lag1_pairs": 1092,
+    "lag1_corr": 0.1928358248720317,
+    "by_c": {
+      "0.10": {
+        "oracle_gap": 0.11142721669037448,
+        "best_fixed_k": 4,
+        "best_fixed_if": 2.4110190151145785,
+        "oracle_if": 2.6796721533563637,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              4,
+              4,
+              4,
+              4,
+              4
+            ],
+            "in_sample": -2.220446049250313e-16,
+            "share_of_ceiling": -2.044055475244449e-15,
+            "held_out_mean": -0.0004271598597988324,
+            "held_out_sd": 0.0014354198533606125,
+            "ceiling_on_lag1_subset": 0.10862944162436539
+          },
+          "early_stop_confidence": {
+            "threshold": 0.2799614444375038,
+            "in_sample": 0.0038334264543400387,
+            "share_of_ceiling": 0.03440296337107723,
+            "held_out_mean": 0.0009284732488805936,
+            "held_out_sd": 0.0027143875559145227
+          },
+          "early_stop_margin": {
+            "threshold": 0.0,
+            "in_sample": -2.220446049250313e-16,
+            "share_of_ceiling": -1.992732220369751e-15,
+            "held_out_mean": -0.001019309049733516,
+            "held_out_sd": 0.0028155119853137487
+          },
+          "early_stop_entropy": {
+            "threshold": 3.5016986027235046,
+            "in_sample": 0.006023794538530858,
+            "share_of_ceiling": 0.05406035183728337,
+            "held_out_mean": 0.0038166553325358985,
+            "held_out_sd": 0.00368960958384711
+          }
+        }
+      },
+      "0.20": {
+        "oracle_gap": 0.1847691789284509,
+        "best_fixed_k": 4,
+        "best_fixed_if": 1.8752370117557833,
+        "oracle_if": 2.2217230147141414,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              3,
+              4,
+              3,
+              3,
+              4
+            ],
+            "in_sample": 0.0067815477219812514,
+            "share_of_ceiling": 0.03771047565026957,
+            "held_out_mean": 0.003725838474763753,
+            "held_out_sd": 0.004088324393353929,
+            "ceiling_on_lag1_subset": 0.17983193277310927
+          },
+          "early_stop_confidence": {
+            "threshold": 0.4767382407188416,
+            "in_sample": 0.03134082882963796,
+            "share_of_ceiling": 0.16962151919165167,
+            "held_out_mean": 0.02670812495406732,
+            "held_out_sd": 0.005960931360880706
+          },
+          "early_stop_margin": {
+            "threshold": 0.21859426081180572,
+            "in_sample": 0.028748206765495388,
+            "share_of_ceiling": 0.15558983880438035,
+            "held_out_mean": 0.025722835535277655,
+            "held_out_sd": 0.00692746306474895
+          },
+          "early_stop_entropy": {
+            "threshold": 2.2165777819129877,
+            "in_sample": 0.035976671872403054,
+            "share_of_ceiling": 0.19471143445592992,
+            "held_out_mean": 0.0337309341589647,
+            "held_out_sd": 0.0063976840766650275
+          }
+        }
+      },
+      "0.30": {
+        "oracle_gap": 0.22791298955391293,
+        "best_fixed_k": 3,
+        "best_fixed_if": 1.5452667504939825,
+        "oracle_if": 1.8974531152573264,
+        "policies": {
+          "lag1_map": {
+            "map": [
+              2,
+              3,
+              2,
+              2,
+              4
+            ],
+            "in_sample": 0.02079353258163863,
+            "share_of_ceiling": 0.09338917667788364,
+            "held_out_mean": 0.0175677748624775,
+            "held_out_sd": 0.0058503927518517886,
+            "ceiling_on_lag1_subset": 0.22265463002591113
+          },
+          "early_stop_confidence": {
+            "threshold": 0.6196450442075729,
+            "in_sample": 0.06953813899823924,
+            "share_of_ceiling": 0.30510827458471806,
+            "held_out_mean": 0.06720585340850045,
+            "held_out_sd": 0.006855980984996442
+          },
+          "early_stop_margin": {
+            "threshold": 0.4526750934123993,
+            "in_sample": 0.06450375669080421,
+            "share_of_ceiling": 0.28301922069933544,
+            "held_out_mean": 0.061534855645958515,
+            "held_out_sd": 0.007358267084549464
+          },
+          "early_stop_entropy": {
+            "threshold": 1.2040478924240157,
+            "in_sample": 0.06700034594631155,
+            "share_of_ceiling": 0.29397335394287644,
+            "held_out_mean": 0.06397556203919309,
+            "held_out_sd": 0.007514020106655576
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,2262 @@
+{
+  "pair": "headline",
+  "quantisation": "int8",
+  "c": 0.201,
+  "c_source": "v11, headline INT8, T4, context 512",
+  "b_measured": {
+    "2": 1.2115,
+    "4": 1.2005,
+    "8": 1.4386
+  },
+  "device": "Tesla T4",
+  "max_new_tokens": 40,
+  "prompts": [
+    {
+      "domain": "math",
+      "text": "Q: If a train travels 60 km in 45 minutes, what is its speed in km/h? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: A shop sells pens at 3 for 12 rupees. How much do 10 pens cost? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: What is 17 times 24? A: Let's think step by step."
+    },
+    {
+      "domain": "math",
+      "text": "Q: The sum of three consecutive integers is 72. What are they? A:"
+    },
+    {
+      "domain": "code",
+      "text": "def fibonacci(n):"
+    },
+    {
+      "domain": "code",
+      "text": "import numpy as np\ndef softmax(x):"
+    },
+    {
+      "domain": "code",
+      "text": "class Stack:\n    def __init__(self):"
+    },
+    {
+      "domain": "code",
+      "text": "# Return the longest common prefix of a list of strings.\ndef lcp(words):"
+    },
+    {
+      "domain": "chat",
+      "text": "Explain why the sky appears blue:"
+    },
+    {
+      "domain": "chat",
+      "text": "Write a haiku about winter:"
+    },
+    {
+      "domain": "chat",
+      "text": "Summarise the causes of the French Revolution in three sentences:"
+    },
+    {
+      "domain": "chat",
+      "text": "What advice would you give someone learning to cook for the first time?"
+    },
+    {
+      "domain": "fact",
+      "text": "The three laws of thermodynamics are"
+    },
+    {
+      "domain": "fact",
+      "text": "The capital of France is"
+    },
+    {
+      "domain": "fact",
+      "text": "The main differences between TCP and UDP are"
+    },
+    {
+      "domain": "fact",
+      "text": "Photosynthesis converts"
+    },
+    {
+      "domain": "math",
+      "text": "Q: A rectangle has perimeter 34 cm and width 6 cm. What is its area? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: What is 15% of 240? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: A car uses 7 litres per 100 km. How much for a 350 km trip? A:"
+    },
+    {
+      "domain": "math",
+      "text": "Q: Solve for x: 4x - 7 = 21. A:"
+    },
+    {
+      "domain": "code",
+      "text": "def binary_search(arr, target):"
+    },
+    {
+      "domain": "code",
+      "text": "import json\ndef load_config(path):"
+    },
+    {
+      "domain": "code",
+      "text": "# Reverse the words in a sentence, keeping punctuation attached.\ndef reverse_words(s):"
+    },
+    {
+      "domain": "code",
+      "text": "class LinkedList:\n    def append(self, value):"
+    },
+    {
+      "domain": "chat",
+      "text": "Describe the difference between weather and climate:"
+    },
+    {
+      "domain": "chat",
+      "text": "Write a short thank-you note to a colleague who covered your shift:"
+    },
+    {
+      "domain": "chat",
+      "text": "What are the trade-offs of working from home?"
+    },
+    {
+      "domain": "chat",
+      "text": "Explain recursion to someone who has never programmed:"
+    },
+    {
+      "domain": "fact",
+      "text": "The layers of the Earth's atmosphere are"
+    },
+    {
+      "domain": "fact",
+      "text": "A relational database index speeds up queries because"
+    },
+    {
+      "domain": "fact",
+      "text": "The primary colours of light are"
+    },
+    {
+      "domain": "fact",
+      "text": "HTTP status codes in the 400 range indicate"
+    }
+  ],
+  "per_k": [
+    {
+      "k": 2,
+      "steps": 539,
+      "accepted": 770,
+      "evaluated": 967,
+      "E_L": 2.428571428571429,
+      "alpha_hat": 0.796277145811789,
+      "alpha_naive": 0.7142857142857143,
+      "E_L_geometric": 2.430334438753958,
+      "alpha_implied": 0.7955969390869326,
+      "mean_accepted": 1.4285714285714286,
+      "seconds": 171.29592537879944,
+      "b": 1.2115,
+      "b_extrapolated": false,
+      "IF": 1.5051573774846163,
+      "IF_lit": 1.7322192785816182,
+      "E_L_ci95": [
+        2.311490665749398,
+        2.5456355154336756
+      ],
+      "IF_ci95": [
+        1.432594152928043,
+        1.5777102667701737
+      ]
+    },
+    {
+      "k": 4,
+      "steps": 405,
+      "accepted": 929,
+      "evaluated": 1159,
+      "E_L": 3.293827160493827,
+      "alpha_hat": 0.8015530629853321,
+      "alpha_naive": 0.5734567901234567,
+      "E_L_geometric": 3.371817996340226,
+      "alpha_implied": 0.7895619840575918,
+      "mean_accepted": 2.293827160493827,
+      "seconds": 166.12491583824158,
+      "b": 1.2005,
+      "b_extrapolated": false,
+      "IF": 1.6432163434740967,
+      "IF_lit": 1.8258465412936955,
+      "E_L_ci95": [
+        2.995464594928881,
+        3.596774193548387
+      ],
+      "IF_ci95": [
+        1.4943699650430933,
+        1.7943498097023631
+      ]
+    },
+    {
+      "k": 6,
+      "steps": 362,
+      "accepted": 1002,
+      "evaluated": 1261,
+      "E_L": 3.7679558011049723,
+      "alpha_hat": 0.7946074544012688,
+      "alpha_naive": 0.4613259668508287,
+      "E_L_geometric": 3.894894483368519,
+      "alpha_implied": 0.7821141054900596,
+      "mean_accepted": 2.7679558011049723,
+      "seconds": 181.4729859828949,
+      "b": 1.31955,
+      "b_extrapolated": false,
+      "IF": 1.4919347473243343,
+      "IF_lit": 1.708048867228002,
+      "E_L_ci95": [
+        3.3765505789980494,
+        4.205534950734338
+      ],
+      "IF_ci95": [
+        1.33695653580331,
+        1.6651956804396417
+      ]
+    }
+  ],
+  "per_domain": {
+    "2": {
+      "chat": {
+        "k": 2,
+        "steps": 145,
+        "accepted": 183,
+        "evaluated": 253,
+        "E_L": 2.2620689655172415,
+        "alpha_hat": 0.7233201581027668,
+        "alpha_naive": 0.6310344827586207,
+        "E_L_geometric": 2.2465122092205783,
+        "alpha_implied": 0.7296621347009271,
+        "mean_accepted": 1.2620689655172415
+      },
+      "code": {
+        "k": 2,
+        "steps": 117,
+        "accepted": 211,
+        "evaluated": 227,
+        "E_L": 2.8034188034188032,
+        "alpha_hat": 0.9295154185022027,
+        "alpha_naive": 0.9017094017094017,
+        "E_L_geometric": 2.7935143317355275,
+        "alpha_implied": 0.9329755069151751,
+        "mean_accepted": 1.8034188034188035
+      },
+      "fact": {
+        "k": 2,
+        "steps": 148,
+        "accepted": 178,
+        "evaluated": 250,
+        "E_L": 2.2027027027027026,
+        "alpha_hat": 0.712,
+        "alpha_naive": 0.6013513513513513,
+        "E_L_geometric": 2.218944,
+        "alpha_implied": 0.7052811716370178,
+        "mean_accepted": 1.2027027027027026
+      },
+      "math": {
+        "k": 2,
+        "steps": 129,
+        "accepted": 198,
+        "evaluated": 237,
+        "E_L": 2.5348837209302326,
+        "alpha_hat": 0.8354430379746836,
+        "alpha_naive": 0.7674418604651163,
+        "E_L_geometric": 2.5334081076750525,
+        "alpha_implied": 0.8359954045318541,
+        "mean_accepted": 1.5348837209302326
+      }
+    },
+    "4": {
+      "chat": {
+        "k": 4,
+        "steps": 129,
+        "accepted": 201,
+        "evaluated": 303,
+        "E_L": 2.558139534883721,
+        "alpha_hat": 0.6633663366336634,
+        "alpha_naive": 0.38953488372093026,
+        "E_L_geometric": 2.5889871498765418,
+        "alpha_implied": 0.6569106613833253,
+        "mean_accepted": 1.558139534883721
+      },
+      "code": {
+        "k": 4,
+        "steps": 82,
+        "accepted": 252,
+        "evaluated": 279,
+        "E_L": 4.073170731707317,
+        "alpha_hat": 0.9032258064516129,
+        "alpha_naive": 0.7682926829268293,
+        "E_L_geometric": 4.121466647753543,
+        "alpha_implied": 0.8973003234364219,
+        "mean_accepted": 3.073170731707317
+      },
+      "fact": {
+        "k": 4,
+        "steps": 99,
+        "accepted": 241,
+        "evaluated": 296,
+        "E_L": 3.4343434343434343,
+        "alpha_hat": 0.8141891891891891,
+        "alpha_naive": 0.6085858585858586,
+        "E_L_geometric": 3.456264285063965,
+        "alpha_implied": 0.8109425998334958,
+        "mean_accepted": 2.4343434343434343
+      },
+      "math": {
+        "k": 4,
+        "steps": 95,
+        "accepted": 235,
+        "evaluated": 281,
+        "E_L": 3.473684210526316,
+        "alpha_hat": 0.8362989323843416,
+        "alpha_naive": 0.618421052631579,
+        "E_L_geometric": 3.609753515739287,
+        "alpha_implied": 0.8167528061956231,
+        "mean_accepted": 2.473684210526316
+      }
+    },
+    "6": {
+      "chat": {
+        "k": 6,
+        "steps": 118,
+        "accepted": 224,
+        "evaluated": 327,
+        "E_L": 2.898305084745763,
+        "alpha_hat": 0.6850152905198776,
+        "alpha_naive": 0.3163841807909605,
+        "E_L_geometric": 2.950052461874788,
+        "alpha_implied": 0.6775999808585373,
+        "mean_accepted": 1.8983050847457628
+      },
+      "code": {
+        "k": 6,
+        "steps": 62,
+        "accepted": 280,
+        "evaluated": 302,
+        "E_L": 5.516129032258065,
+        "alpha_hat": 0.9271523178807947,
+        "alpha_naive": 0.7526881720430108,
+        "E_L_geometric": 5.642982789123715,
+        "alpha_implied": 0.9193262260934842,
+        "mean_accepted": 4.516129032258065
+      },
+      "fact": {
+        "k": 6,
+        "steps": 101,
+        "accepted": 237,
+        "evaluated": 320,
+        "E_L": 3.3465346534653464,
+        "alpha_hat": 0.740625,
+        "alpha_naive": 0.3910891089108911,
+        "E_L_geometric": 3.384161816026502,
+        "alpha_implied": 0.7362123064148911,
+        "mean_accepted": 2.3465346534653464
+      },
+      "math": {
+        "k": 6,
+        "steps": 81,
+        "accepted": 261,
+        "evaluated": 312,
+        "E_L": 4.222222222222222,
+        "alpha_hat": 0.8365384615384616,
+        "alpha_naive": 0.5370370370370371,
+        "E_L_geometric": 4.36382385709826,
+        "alpha_implied": 0.824510275430115,
+        "mean_accepted": 3.2222222222222223
+      }
+    }
+  },
+  "raw_by_prompt": {
+    "2": [
+      {
+        "index": 0,
+        "domain": "math",
+        "accepts": [
+          2,
+          0,
+          2,
+          1,
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 1,
+        "domain": "math",
+        "accepts": [
+          1,
+          1,
+          0,
+          2,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 2,
+        "domain": "math",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 3,
+        "domain": "math",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 4,
+        "domain": "code",
+        "accepts": [
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 5,
+        "domain": "code",
+        "accepts": [
+          2,
+          0,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 6,
+        "domain": "code",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 7,
+        "domain": "code",
+        "accepts": [
+          2,
+          2,
+          2,
+          0,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 8,
+        "domain": "chat",
+        "accepts": [
+          2,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0,
+          2,
+          0,
+          0,
+          2,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 9,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          2,
+          1,
+          1,
+          0,
+          0,
+          1,
+          2,
+          1,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 10,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          2,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 11,
+        "domain": "chat",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 12,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          2,
+          2,
+          1,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 13,
+        "domain": "fact",
+        "accepts": [
+          2,
+          1,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          0,
+          2,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 14,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          2,
+          0,
+          1,
+          0,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          0,
+          2,
+          2,
+          1,
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "domain": "fact",
+        "accepts": [
+          2,
+          2,
+          2,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          0,
+          2,
+          0,
+          2,
+          1,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 16,
+        "domain": "math",
+        "accepts": [
+          1,
+          2,
+          1,
+          1,
+          0,
+          1,
+          2,
+          2,
+          1,
+          0,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 17,
+        "domain": "math",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 18,
+        "domain": "math",
+        "accepts": [
+          0,
+          0,
+          1,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          2,
+          2,
+          2,
+          0,
+          1,
+          2,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 19,
+        "domain": "math",
+        "accepts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 20,
+        "domain": "code",
+        "accepts": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 21,
+        "domain": "code",
+        "accepts": [
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 22,
+        "domain": "code",
+        "accepts": [
+          2,
+          2,
+          2,
+          0,
+          0,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 23,
+        "domain": "code",
+        "accepts": [
+          2,
+          2,
+          1,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 24,
+        "domain": "chat",
+        "accepts": [
+          1,
+          2,
+          2,
+          1,
+          2,
+          2,
+          0,
+          2,
+          2,
+          0,
+          1,
+          1,
+          2,
+          2,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 25,
+        "domain": "chat",
+        "accepts": [
+          0,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          0,
+          1,
+          2,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 26,
+        "domain": "chat",
+        "accepts": [
+          2,
+          1,
+          0,
+          2,
+          1,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          2,
+          2
+        ]
+      },
+      {
+        "index": 27,
+        "domain": "chat",
+        "accepts": [
+          2,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          2,
+          2,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 28,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 29,
+        "domain": "fact",
+        "accepts": [
+          2,
+          1,
+          2,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          0,
+          0,
+          2,
+          1,
+          1,
+          2
+        ]
+      },
+      {
+        "index": 30,
+        "domain": "fact",
+        "accepts": [
+          2,
+          0,
+          2,
+          0,
+          0,
+          1,
+          0,
+          2,
+          2,
+          1,
+          0,
+          1,
+          0,
+          0,
+          1,
+          2,
+          0,
+          1,
+          2,
+          0,
+          0,
+          2
+        ]
+      },
+      {
+        "index": 31,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          2,
+          2,
+          2,
+          2,
+          1,
+          0,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ]
+      }
+    ],
+    "4": [
+      {
+        "index": 0,
+        "domain": "math",
+        "accepts": [
+          2,
+          0,
+          4,
+          1,
+          3,
+          0,
+          4,
+          0,
+          0,
+          4,
+          4,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 1,
+        "domain": "math",
+        "accepts": [
+          1,
+          4,
+          4,
+          4,
+          2,
+          4,
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 2,
+        "domain": "math",
+        "accepts": [
+          0,
+          4,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4,
+          3,
+          3
+        ]
+      },
+      {
+        "index": 3,
+        "domain": "math",
+        "accepts": [
+          0,
+          0,
+          0,
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 4,
+        "domain": "code",
+        "accepts": [
+          4,
+          4,
+          4,
+          1,
+          4,
+          4,
+          1,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 5,
+        "domain": "code",
+        "accepts": [
+          3,
+          4,
+          4,
+          0,
+          4,
+          4,
+          4,
+          4,
+          2,
+          0,
+          1
+        ]
+      },
+      {
+        "index": 6,
+        "domain": "code",
+        "accepts": [
+          0,
+          4,
+          0,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 7,
+        "domain": "code",
+        "accepts": [
+          2,
+          4,
+          1,
+          1,
+          4,
+          1,
+          3,
+          0,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 8,
+        "domain": "chat",
+        "accepts": [
+          4,
+          1,
+          4,
+          1,
+          1,
+          4,
+          1,
+          2,
+          0,
+          0,
+          4,
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "index": 9,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 10,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          4,
+          2,
+          2,
+          3,
+          0,
+          2,
+          0,
+          0,
+          2,
+          2,
+          0,
+          3,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 11,
+        "domain": "chat",
+        "accepts": [
+          0,
+          2,
+          4,
+          0,
+          2,
+          0,
+          2,
+          0,
+          0,
+          4,
+          0,
+          1,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "index": 12,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          3,
+          1,
+          3,
+          1,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 13,
+        "domain": "fact",
+        "accepts": [
+          2,
+          3,
+          0,
+          0,
+          1,
+          4,
+          4,
+          2,
+          3,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 14,
+        "domain": "fact",
+        "accepts": [
+          4,
+          0,
+          2,
+          4,
+          0,
+          4,
+          2,
+          0,
+          0,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 15,
+        "domain": "fact",
+        "accepts": [
+          4,
+          0,
+          4,
+          0,
+          3,
+          4,
+          0,
+          2,
+          4,
+          0,
+          4,
+          2,
+          4
+        ]
+      },
+      {
+        "index": 16,
+        "domain": "math",
+        "accepts": [
+          1,
+          4,
+          1,
+          0,
+          1,
+          4,
+          0,
+          0,
+          1,
+          4,
+          1,
+          4,
+          4,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 17,
+        "domain": "math",
+        "accepts": [
+          0,
+          4,
+          4,
+          2,
+          0,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 18,
+        "domain": "math",
+        "accepts": [
+          0,
+          0,
+          1,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          1,
+          3,
+          4
+        ]
+      },
+      {
+        "index": 19,
+        "domain": "math",
+        "accepts": [
+          4,
+          0,
+          4,
+          4,
+          4,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 20,
+        "domain": "code",
+        "accepts": [
+          4,
+          4,
+          4,
+          4,
+          2,
+          4,
+          1,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 21,
+        "domain": "code",
+        "accepts": [
+          4,
+          4,
+          0,
+          4,
+          4,
+          4,
+          0,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 22,
+        "domain": "code",
+        "accepts": [
+          4,
+          3,
+          0,
+          0,
+          4,
+          4,
+          0,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 23,
+        "domain": "code",
+        "accepts": [
+          2,
+          4,
+          4,
+          4,
+          4,
+          3,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 24,
+        "domain": "chat",
+        "accepts": [
+          1,
+          4,
+          2,
+          2,
+          3,
+          4,
+          1,
+          1,
+          1,
+          2,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 25,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          0,
+          0,
+          4,
+          2,
+          2,
+          2,
+          4,
+          0,
+          2,
+          0,
+          1,
+          1,
+          4,
+          1,
+          1
+        ]
+      },
+      {
+        "index": 26,
+        "domain": "chat",
+        "accepts": [
+          4,
+          0,
+          2,
+          1,
+          2,
+          4,
+          0,
+          0,
+          4,
+          4,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "index": 27,
+        "domain": "chat",
+        "accepts": [
+          4,
+          0,
+          4,
+          3,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2,
+          3,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "index": 28,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          4,
+          4,
+          4,
+          2,
+          3,
+          4,
+          3,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 29,
+        "domain": "fact",
+        "accepts": [
+          2,
+          1,
+          2,
+          0,
+          4,
+          4,
+          3,
+          0,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          0,
+          4
+        ]
+      },
+      {
+        "index": 30,
+        "domain": "fact",
+        "accepts": [
+          3,
+          3,
+          0,
+          1,
+          0,
+          2,
+          4,
+          0,
+          4,
+          4,
+          4,
+          4
+        ]
+      },
+      {
+        "index": 31,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          4,
+          4,
+          3,
+          0,
+          4,
+          4,
+          4,
+          4,
+          4
+        ]
+      }
+    ],
+    "6": [
+      {
+        "index": 0,
+        "domain": "math",
+        "accepts": [
+          2,
+          0,
+          4,
+          1,
+          3,
+          0,
+          4,
+          0,
+          6,
+          1,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 1,
+        "domain": "math",
+        "accepts": [
+          0,
+          0,
+          0,
+          3,
+          0,
+          5,
+          6,
+          6,
+          4,
+          6
+        ]
+      },
+      {
+        "index": 2,
+        "domain": "math",
+        "accepts": [
+          0,
+          6,
+          6,
+          0,
+          1,
+          4,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 3,
+        "domain": "math",
+        "accepts": [
+          0,
+          6,
+          1,
+          6,
+          2,
+          0,
+          3,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 4,
+        "domain": "code",
+        "accepts": [
+          4,
+          6,
+          6,
+          0,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 5,
+        "domain": "code",
+        "accepts": [
+          3,
+          6,
+          3,
+          6,
+          6,
+          6,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 6,
+        "domain": "code",
+        "accepts": [
+          0,
+          5,
+          6,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 7,
+        "domain": "code",
+        "accepts": [
+          2,
+          6,
+          1,
+          6,
+          3,
+          0,
+          6,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 8,
+        "domain": "chat",
+        "accepts": [
+          6,
+          6,
+          1,
+          6,
+          2,
+          0,
+          0,
+          5,
+          1,
+          6
+        ]
+      },
+      {
+        "index": 9,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          4,
+          1,
+          0,
+          0,
+          1,
+          4,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          0,
+          1,
+          4
+        ]
+      },
+      {
+        "index": 10,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          6,
+          0,
+          2,
+          4,
+          0,
+          0,
+          3,
+          1,
+          0,
+          6,
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "index": 11,
+        "domain": "chat",
+        "accepts": [
+          0,
+          2,
+          5,
+          2,
+          0,
+          6,
+          3,
+          6,
+          6,
+          4
+        ]
+      },
+      {
+        "index": 12,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          3,
+          1,
+          2,
+          0,
+          0,
+          0,
+          1,
+          0,
+          3,
+          2,
+          4,
+          5,
+          3,
+          1
+        ]
+      },
+      {
+        "index": 13,
+        "domain": "fact",
+        "accepts": [
+          4,
+          2,
+          0,
+          4,
+          6,
+          2,
+          2,
+          4,
+          2,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 14,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          3,
+          0,
+          2,
+          4,
+          0,
+          6,
+          2,
+          0,
+          6,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "index": 15,
+        "domain": "fact",
+        "accepts": [
+          5,
+          4,
+          0,
+          3,
+          4,
+          0,
+          6,
+          1,
+          4,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "index": 16,
+        "domain": "math",
+        "accepts": [
+          1,
+          4,
+          1,
+          0,
+          1,
+          6,
+          0,
+          5,
+          2,
+          4,
+          0,
+          0,
+          6
+        ]
+      },
+      {
+        "index": 17,
+        "domain": "math",
+        "accepts": [
+          0,
+          6,
+          5,
+          0,
+          6,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 18,
+        "domain": "math",
+        "accepts": [
+          0,
+          0,
+          1,
+          2,
+          6,
+          3,
+          0,
+          6,
+          2,
+          1,
+          6,
+          3
+        ]
+      },
+      {
+        "index": 19,
+        "domain": "math",
+        "accepts": [
+          5,
+          6,
+          6,
+          6,
+          2,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 20,
+        "domain": "code",
+        "accepts": [
+          6,
+          6,
+          6,
+          1,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 21,
+        "domain": "code",
+        "accepts": [
+          6,
+          3,
+          6,
+          6,
+          1,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 22,
+        "domain": "code",
+        "accepts": [
+          6,
+          1,
+          0,
+          6,
+          4,
+          1,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 23,
+        "domain": "code",
+        "accepts": [
+          2,
+          6,
+          6,
+          6,
+          2,
+          2,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 24,
+        "domain": "chat",
+        "accepts": [
+          1,
+          6,
+          0,
+          2,
+          3,
+          6,
+          1,
+          1,
+          2,
+          0,
+          0,
+          3,
+          0,
+          0,
+          3
+        ]
+      },
+      {
+        "index": 25,
+        "domain": "chat",
+        "accepts": [
+          0,
+          0,
+          0,
+          0,
+          6,
+          0,
+          2,
+          2,
+          5,
+          5,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          4
+        ]
+      },
+      {
+        "index": 26,
+        "domain": "chat",
+        "accepts": [
+          4,
+          0,
+          2,
+          1,
+          2,
+          4,
+          0,
+          0,
+          6,
+          1,
+          4,
+          2,
+          6
+        ]
+      },
+      {
+        "index": 27,
+        "domain": "chat",
+        "accepts": [
+          4,
+          0,
+          6,
+          1,
+          2,
+          1,
+          0,
+          0,
+          2,
+          2,
+          2,
+          0,
+          1,
+          4,
+          3
+        ]
+      },
+      {
+        "index": 28,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          6,
+          6,
+          3,
+          6,
+          5,
+          0,
+          0,
+          0,
+          2,
+          3
+        ]
+      },
+      {
+        "index": 29,
+        "domain": "fact",
+        "accepts": [
+          2,
+          1,
+          2,
+          0,
+          6,
+          6,
+          0,
+          0,
+          3,
+          0,
+          0,
+          6,
+          4
+        ]
+      },
+      {
+        "index": 30,
+        "domain": "fact",
+        "accepts": [
+          3,
+          3,
+          0,
+          1,
+          0,
+          2,
+          4,
+          0,
+          6,
+          6,
+          6
+        ]
+      },
+      {
+        "index": 31,
+        "domain": "fact",
+        "accepts": [
+          0,
+          0,
+          6,
+          6,
+          0,
+          6,
+          1,
+          6,
+          5,
+          6
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,45 @@
+G1 exact-match gate
+  draft  : Qwen/Qwen2.5-0.5B-Instruct
+  target : Qwen/Qwen2.5-0.5B-Instruct
+  quant  : fp16   k=6   max_new_tokens=32
+
+tokenizer identity : VERIFIED (FR-15)
+generation_config  : neutralised (ADR-0004)
+load time          : 13.0s
+VRAM after load    : 2.30 GB used of 15.64 GB (weights ~2.08 GB)
+
+noise floor        : 0.050 (measured, ADR-0005)
+
+PROMPT                                       TOKENS    MATCH   TIE-GAP  ACCEPT
+--------------------------------------------------------------------------------
+The capital of France is                         32    EXACT            100.0%
+def fibonacci(n):                                32    EXACT            100.0%
+Q: What is 17 times 24? A: Let's think ste       32    EXACT            100.0%
+Explain why the sky appears blue:                32    EXACT            100.0%
+Write a haiku about winter:                      32    EXACT            100.0%
+The three laws of thermodynamics are             32    EXACT             90.0%
+import numpy as np def softmax(x):               32    EXACT            100.0%
+Q: If a train travels 60 km in 45 minutes,       32    EXACT            100.0%
+
+================================================================================
+EXACT-MATCH      : 100.0% (8/8 prompts)
+TIE-ADJUSTED     : 100.0% (8/8)  <- the gate (ADR-0005)
+  divergences at tie-breakable positions: 0 (not defects)
+ACCEPTANCE RATE  : 98.8% (237 of 240 proposed)
+MEAN ACCEPTED    : 5.92 tokens/step over 40 steps
+PEAK VRAM        : 2.37 GB of 15.64 GB
+================================================================================
+
+G1 PASSED.
+
+[stderr]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<02:01,  2.38it/s]
+Loading weights:  88%|████████▊ | 255/290 [00:00<00:00, 595.49it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 520.72it/s]
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:46,  2.71it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 688.16it/s]

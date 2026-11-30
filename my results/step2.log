@@ -1,0 +1,34 @@
+==============================================================================
+MEASURING c  -  headline  (C3 headline pair, int8)
+==============================================================================
+device            : Tesla T4
+VRAM total        : 15.64 GB
+used before load  : 0.22 GB   (platform baseline allowed: 0.00 GB)
+
+[stderr]
+Skipping import of cpp extensions due to incompatible torch version. Please upgrade to torch >= 2.11.0 (found 2.10.0+cu128).
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<01:18,  3.66it/s]
+Loading weights:  71%|███████▏  | 207/290 [00:00<00:00, 703.56it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 611.40it/s]
+Traceback (most recent call last):
+  File "/kaggle/working/scripts/measure_c.py", line 576, in <module>
+    main()
+  File "/kaggle/working/scripts/measure_c.py", line 498, in main
+    pair = load_pair(draft_name, target_name, quantisation=quant, **places)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/kaggle/working/specaudit/loading.py", line 144, in load_pair
+    model = AutoModelForCausalLM.from_pretrained(name, **kwargs)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/models/auto/auto_factory.py", line 402, in from_pretrained
+    return model_class.from_pretrained(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/modeling_utils.py", line 4270, in from_pretrained
+    hf_quantizer, config, device_map = get_hf_quantizer(
+                                       ^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/auto.py", line 358, in get_hf_quantizer
+    hf_quantizer.validate_environment(
+  File "/usr/local/lib/python3.12/dist-packages/transformers/quantizers/quantizer_bnb_8bit.py", line 62, in validate_environment
+    raise ImportError(
+ImportError: Using `bitsandbytes` 8-bit quantization requires bitsandbytes: `pip install -U bitsandbytes>=0.46.1`

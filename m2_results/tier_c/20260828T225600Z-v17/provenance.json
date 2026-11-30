@@ -1,0 +1,26 @@
+{
+  "tier": "C",
+  "platform": "Kaggle",
+  "version": 17,
+  "device": "Tesla T4",
+  "transformers": "5.16.1",
+  "bitsandbytes": "0.49.2",
+  "gptqmodel": "2.3.0",
+  "session_args": [
+    "--steps",
+    "3",
+    "7",
+    "--step-timeout",
+    "1200"
+  ],
+  "design": "Backlog: step 3 (step-cost batch sweep, headline pair INT8) settles whether C5's depth finding reproduces on a second pair; step 7 (measure c, acceptance pair, GPTQ) is the last unmeasured pair. Step 3 ordered first deliberately, so a GPTQ failure could not cost it.",
+  "step_3": "COMPLETED in 234 s, exit 0. c = 0.200 at batch 1 falling to 0.105 at batch 16. Layer ratio 0.857, parameter ratio 0.065. DRAFT step time grew 1.07x while batch grew 16x (dispatch-bound); TARGET grew 2.04x. C5's depth claim does NOT reproduce here: c does not land on the layer ratio. But it does not land on the parameter ratio either - it is 3.08x above it. The probe's own binary 'closer to which' verdict says BANDWIDTH-BOUND and overstates: a linear nearest-ratio test between quantities spanning an order of magnitude.",
+  "step_7": "DID NOT COMPLETE. gptqmodel 2.3.0's Marlin CUDA extension fails to JIT-compile against torch 2.10.0+cu128 / sm_75: 65 nvcc errors, 'operand types are incompatible (__nv_bool and __half2 *)' at marlin_template.h:1105. The backend probe had reported 'gptq OK 2.3.0' because the MODULE imports; the failure is in a kernel compiled lazily when a GPTQ model is actually loaded. No STEP KILLED line and no exit line were written - Kaggle's own 3000 s session cap ended the run before the 1200 s step timeout could report.",
+  "headline": "C5 MUST BE RESTATED. Two pairs, two different answers, and NEITHER published estimator fits both: SpecKV pair c(1)=0.565 against layer ratio 0.571 (1.01x); headline INT8 c(1)=0.200 against parameter ratio 0.065 (3.08x) and layer ratio 0.857 (4.29x). The refinement that fits both: c is set by which bound EACH model is under, and at batch 1 with a small draft and a large target they are under DIFFERENT bounds - dispatch-bound draft, bandwidth-bound target - so no single ratio predicts c. Consistent across both pairs: the parameter-ratio estimator UNDERSTATES c (by 1.5x and 3.1x), hence OVERSTATES the speedup.",
+  "file_hashes": {
+    "scripts/probe_step_cost.py": "1677c7e2104f",
+    "scripts/measure_c.py": "67151d7a5e4c",
+    "scripts/kaggle_m2_session.py": "6a0823350d1e",
+    "specaudit/loading.py": "6e960e8c8c78"
+  }
+}

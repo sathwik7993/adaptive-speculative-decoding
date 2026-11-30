@@ -1,0 +1,17 @@
+{
+  "prompt_digest": "55a1363cbf829750",
+  "shard_prompt_digest": "55a1363cbf829750",
+  "shard": null,
+  "device": "cuda:0",
+  "rng_scheme": "per-prompt-blake2b",
+  "decode_seed": 0,
+  "n_prompts": 80,
+  "workloads": [
+    "gsm8k"
+  ],
+  "k": 4,
+  "pair": "tier_l_int8",
+  "max_new_tokens": 48,
+  "seconds": 467.7,
+  "tokens_emitted": 3840
+}

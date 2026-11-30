@@ -1,0 +1,222 @@
+==============================================================================
+MEASURING E[L] AND ACCEPTANCE  -  headline (int8 target)
+==============================================================================
+draft             : Qwen/Qwen2.5-0.5B-Instruct
+target            : Qwen/Qwen2.5-7B-Instruct
+prompt set        : plan/06 workloads (gsm8k, math, mt_bench, humaneval), 24 each, seed 0, digest 5350891e88557e59
+prompts           : 96 across 4 groups, 40 new tokens each
+k sweep           : 2, 4, 6
+greedy            : temperature 0, the regime G1 verifies
+device            : Tesla T4
+load time         : 150.6s
+weights resident  : 10.13 GB of 15.64 GB
+tokenizer identity: VERIFIED (FR-15)
+chat template     : APPLIED to every prompt (single user turn)
+  example wrapper : '<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|'
+  k=2   1567 steps in 428.7 s  E[L]=2.505  alpha=0.8248
+  k=4   1123 steps in 391.8 s  E[L]=3.557  alpha=0.8351
+  k=6    971 steps in 411.6 s  E[L]=4.152  alpha=0.8282
+
+------------------------------------------------------------------------------
+MEASURED, per k
+------------------------------------------------------------------------------
+  k   steps      E[L]  alpha_hat alpha_naive    mean_acc
+  2    1567     2.505     0.8248      0.7524       1.505
+  4    1123     3.557     0.8351      0.6391       2.557
+  6     971     4.152     0.8282      0.5254       3.152
+
+`alpha_naive` is accepted/(k*steps), what g1_exact_match.py prints. It is biased
+DOWNWARD because tokens after the first rejection are never evaluated; the gap
+between the two columns is that bias, and it grows with k.
+
+------------------------------------------------------------------------------
+DOES THE GEOMETRIC MODEL HOLD?  (the i.i.d. assumption behind alpha)
+------------------------------------------------------------------------------
+  k  E[L] meas. E[L] from a_hat     error a implied by E[L]
+  2       2.505         2.505      0.0%         0.8247
+  4       3.557         3.601      1.3%         0.8288
+  6       4.152         4.265      2.7%         0.8184
+
+The geometric model reproduces measured E[L] to within 2.7% at every k.
+On this pair the i.i.d. approximation is adequate for IF arithmetic.
+
+------------------------------------------------------------------------------
+NFR-3:  IF(k) = E[L](k) / (k*c + b(k))   with c = 0.201  [v11, headline INT8, T4, context 512]
+------------------------------------------------------------------------------
+  k      E[L]     b(k)   k*c+b(k)          IF  95% CI (2-sided) P(IF>1.5)
+  2     2.505    1.212        1.614       1.552   1.509 - 1.595       98.9%
+  4     3.557    1.200        2.005       1.774   1.685 - 1.863      100.0%
+  6     4.152    1.320        2.526       1.644   1.532 - 1.759       99.4%
+
+The interval is a CLUSTER bootstrap over prompts, not over steps: steps within
+one prompt share a context and are not independent observations.
+
+BEST-FIXED-K : k=4, IF = 1.774
+NFR-3 (>= 1.5x at best-fixed-k) : **MET at the one-sided 95% level**
+  point estimate  1.774  at k=4
+  one-sided 95% lower bound  1.703  (>= 1.5)
+  P(IF > 1.5)  100.0%   two-sided 95% CI [1.685, 1.863]
+
+This verdict is for headline prompts at 40 new tokens, greedy, on this device.
+It is NOT a workload-general claim - see the per-domain table.
+
+------------------------------------------------------------------------------
+PER GROUP  (workload when --workloads is used, else pilot domain)
+------------------------------------------------------------------------------
+group        k=2 E[L]/IF   k=4 E[L]/IF   k=6 E[L]/IF
+gsm8k        2.57 / 1.59   3.81 / 1.90   4.40 / 1.74
+humaneval    2.43 / 1.50   3.43 / 1.71   3.85 / 1.52
+math         2.73 / 1.69   4.17 / 2.08   5.31 / 2.10
+mt_bench     2.32 / 1.44   3.02 / 1.51   3.47 / 1.37
+
+best-k IF ranges 1.51 (mt_bench) to 2.10 (math) across domains.
+
+------------------------------------------------------------------------------
+BY SUB-LABEL at the pooled best k=4
+`[FACT]` MT-Bench is eight categories, not a homogeneous chat set; MATH
+carries its subject. A group mean can hide a category that behaves
+differently from the label on the group.
+------------------------------------------------------------------------------
+  gsm8k       gsm8k                  n=260  E[L]=3.81  IF=1.90
+  humaneval   humaneval              n=296  E[L]=3.43  IF=1.71
+  math        Algebra                n=60   E[L]=4.13  IF=2.06
+  math        Geometry               n=21   E[L]=4.05  IF=2.02
+  math        Intermediate Algebra   n=53   E[L]=4.68  IF=2.33
+  math        Number Theory          n=54   E[L]=3.81  IF=1.90
+  math        Prealgebra             n=43   E[L]=3.93  IF=1.96
+  math        Precalculus            n=8    E[L]=5.00  IF=2.49
+  mt_bench    coding                 n=68   E[L]=3.74  IF=1.86
+  mt_bench    extraction             n=19   E[L]=4.21  IF=2.10
+  mt_bench    humanities             n=30   E[L]=2.80  IF=1.40
+  mt_bench    math                   n=29   E[L]=4.28  IF=2.13
+  mt_bench    reasoning              n=16   E[L]=2.56  IF=1.28
+  mt_bench    roleplay               n=61   E[L]=2.03  IF=1.01
+  mt_bench    stem                   n=40   E[L]=3.10  IF=1.55
+  mt_bench    writing                n=65   E[L]=2.48  IF=1.24
+
+allocator peak    : 10.14 GB   (trap #13: this, never mem_get_info)
+written: m2_results/alpha_workloads_templated.json
+
+[stderr]
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+
+Loading weights:   0%|          | 0/290 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/290 [00:00<00:59,  4.90it/s]
+Loading weights:  67%|██████▋   | 195/290 [00:00<00:00, 783.55it/s]
+Loading weights: 100%|██████████| 290/290 [00:00<00:00, 706.45it/s]
+
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]
+Fetching 4 files:  25%|██▌       | 1/4 [01:09<03:28, 69.57s/it]
+Fetching 4 files: 100%|██████████| 4/4 [01:09<00:00, 17.39s/it]
+
+Loading weights:   0%|          | 0/339 [00:00<?, ?it/s]
+Loading weights:   0%|          | 1/339 [00:03<19:17,  3.42s/it]
+Loading weights:   1%|          | 2/339 [00:07<21:02,  3.74s/it]
+Loading weights:   1%|          | 4/339 [00:07<08:20,  1.50s/it]
+Loading weights:   1%|▏         | 5/339 [00:07<06:12,  1.11s/it]
+Loading weights:   2%|▏         | 6/339 [00:08<04:44,  1.17it/s]
+Loading weights:   4%|▎         | 12/339 [00:08<01:21,  4.03it/s]
+Loading weights:   5%|▍         | 16/339 [00:08<00:56,  5.70it/s]
+Loading weights:   5%|▌         | 18/339 [00:09<01:02,  5.14it/s]
+Loading weights:   7%|▋         | 25/339 [00:09<00:31, 10.10it/s]
+Loading weights:   9%|▊         | 29/339 [00:09<00:33,  9.16it/s]
+Loading weights:   9%|▉         | 32/339 [00:10<00:31,  9.63it/s]
+Loading weights:  11%|█         | 36/339 [00:10<00:23, 12.65it/s]
+Loading weights:  12%|█▏        | 40/339 [00:10<00:22, 13.14it/s]
+Loading weights:  13%|█▎        | 43/339 [00:10<00:29,  9.91it/s]
+Loading weights:  14%|█▍        | 48/339 [00:11<00:20, 14.13it/s]
+Loading weights:  15%|█▌        | 52/339 [00:11<00:20, 14.29it/s]
+Loading weights:  16%|█▌        | 55/339 [00:11<00:27, 10.26it/s]
+Loading weights:  18%|█▊        | 60/339 [00:11<00:19, 14.46it/s]
+Loading weights:  19%|█▉        | 64/339 [00:12<00:18, 14.61it/s]
+Loading weights:  20%|█▉        | 67/339 [00:12<00:25, 10.62it/s]
+Loading weights:  21%|██        | 72/339 [00:12<00:18, 14.80it/s]
+Loading weights:  22%|██▏       | 76/339 [00:13<00:19, 13.60it/s]
+Loading weights:  23%|██▎       | 79/339 [00:13<00:26,  9.99it/s]
+Loading weights:  25%|██▍       | 84/339 [00:13<00:18, 14.07it/s]
+Loading weights:  26%|██▌       | 88/339 [00:14<00:17, 14.28it/s]
+Loading weights:  27%|██▋       | 91/339 [00:14<00:23, 10.43it/s]
+Loading weights:  28%|██▊       | 96/339 [00:14<00:16, 14.61it/s]
+Loading weights:  29%|██▉       | 100/339 [00:15<00:16, 14.63it/s]
+Loading weights:  30%|███       | 103/339 [00:15<00:22, 10.66it/s]
+Loading weights:  32%|███▏      | 108/339 [00:15<00:15, 14.90it/s]
+Loading weights:  33%|███▎      | 112/339 [00:15<00:15, 14.91it/s]
+Loading weights:  34%|███▍      | 115/339 [00:16<00:20, 10.68it/s]
+Loading weights:  35%|███▌      | 120/339 [00:16<00:14, 14.88it/s]
+Loading weights:  37%|███▋      | 124/339 [00:17<00:21, 10.13it/s]
+Loading weights:  37%|███▋      | 127/339 [00:18<00:39,  5.36it/s]
+Loading weights:  38%|███▊      | 130/339 [00:18<00:30,  6.75it/s]
+Loading weights:  40%|███▉      | 134/339 [00:18<00:22,  9.19it/s]
+Loading weights:  40%|████      | 137/339 [00:20<00:40,  4.98it/s]
+Loading weights:  41%|████      | 139/339 [00:20<00:45,  4.37it/s]
+Loading weights:  42%|████▏     | 142/339 [00:21<00:33,  5.83it/s]
+Loading weights:  43%|████▎     | 146/339 [00:21<00:22,  8.39it/s]
+Loading weights:  44%|████▍     | 149/339 [00:22<00:41,  4.59it/s]
+Loading weights:  45%|████▍     | 151/339 [00:23<00:46,  4.05it/s]
+Loading weights:  45%|████▌     | 154/339 [00:23<00:33,  5.49it/s]
+Loading weights:  46%|████▌     | 156/339 [00:23<00:27,  6.57it/s]
+Loading weights:  47%|████▋     | 160/339 [00:24<00:29,  6.13it/s]
+Loading weights:  48%|████▊     | 162/339 [00:24<00:37,  4.78it/s]
+Loading weights:  50%|████▉     | 168/339 [00:25<00:20,  8.45it/s]
+Loading weights:  51%|█████     | 172/339 [00:25<00:22,  7.34it/s]
+Loading weights:  51%|█████▏    | 174/339 [00:26<00:34,  4.85it/s]
+Loading weights:  53%|█████▎    | 180/339 [00:26<00:19,  8.01it/s]
+Loading weights:  54%|█████▍    | 184/339 [00:27<00:21,  7.14it/s]
+Loading weights:  55%|█████▍    | 186/339 [00:29<00:36,  4.20it/s]
+Loading weights:  56%|█████▌    | 190/339 [00:29<00:25,  5.92it/s]
+Loading weights:  57%|█████▋    | 192/339 [00:29<00:21,  6.84it/s]
+Loading weights:  58%|█████▊    | 196/339 [00:30<00:22,  6.37it/s]
+Loading weights:  58%|█████▊    | 198/339 [00:31<00:37,  3.74it/s]
+Loading weights:  60%|█████▉    | 202/339 [00:31<00:24,  5.56it/s]
+Loading weights:  60%|██████    | 204/339 [00:31<00:20,  6.53it/s]
+Loading weights:  61%|██████▏   | 208/339 [00:32<00:21,  6.13it/s]
+Loading weights:  62%|██████▏   | 210/339 [00:33<00:36,  3.57it/s]
+Loading weights:  63%|██████▎   | 214/339 [00:33<00:23,  5.39it/s]
+Loading weights:  64%|██████▎   | 216/339 [00:34<00:19,  6.35it/s]
+Loading weights:  65%|██████▍   | 220/339 [00:34<00:19,  5.99it/s]
+Loading weights:  65%|██████▌   | 222/339 [00:36<00:33,  3.53it/s]
+Loading weights:  67%|██████▋   | 226/339 [00:36<00:21,  5.34it/s]
+Loading weights:  68%|██████▊   | 232/339 [00:36<00:14,  7.35it/s]
+Loading weights:  69%|██████▉   | 234/339 [00:37<00:17,  5.85it/s]
+Loading weights:  71%|███████   | 240/339 [00:37<00:10,  9.38it/s]
+Loading weights:  72%|███████▏  | 244/339 [00:37<00:09,  9.93it/s]
+Loading weights:  73%|███████▎  | 246/339 [00:41<00:39,  2.38it/s]
+Loading weights:  74%|███████▎  | 250/339 [00:41<00:25,  3.44it/s]
+Loading weights:  75%|███████▍  | 253/339 [00:42<00:19,  4.34it/s]
+Loading weights:  76%|███████▌  | 256/339 [00:43<00:25,  3.31it/s]
+Loading weights:  76%|███████▌  | 258/339 [00:49<01:12,  1.12it/s]
+Loading weights:  77%|███████▋  | 261/339 [00:50<00:49,  1.57it/s]
+Loading weights:  78%|███████▊  | 263/339 [00:50<00:43,  1.74it/s]
+Loading weights:  78%|███████▊  | 265/339 [00:51<00:37,  1.96it/s]
+Loading weights:  78%|███████▊  | 266/339 [00:51<00:33,  2.20it/s]
+Loading weights:  79%|███████▉  | 268/339 [00:52<00:30,  2.35it/s]
+Loading weights:  79%|███████▉  | 269/339 [00:54<00:48,  1.43it/s]
+Loading weights:  80%|███████▉  | 270/339 [00:56<01:03,  1.08it/s]
+Loading weights:  81%|████████  | 274/339 [00:56<00:30,  2.16it/s]
+Loading weights:  81%|████████▏ | 276/339 [00:56<00:23,  2.68it/s]
+Loading weights:  83%|████████▎ | 280/339 [00:57<00:17,  3.40it/s]
+Loading weights:  83%|████████▎ | 281/339 [00:58<00:20,  2.87it/s]
+Loading weights:  83%|████████▎ | 282/339 [00:58<00:23,  2.47it/s]
+Loading weights:  84%|████████▍ | 286/339 [00:58<00:11,  4.49it/s]
+Loading weights:  86%|████████▌ | 290/339 [00:59<00:06,  7.02it/s]
+Loading weights:  86%|████████▋ | 293/339 [01:00<00:11,  4.11it/s]
+Loading weights:  87%|████████▋ | 295/339 [01:01<00:11,  3.76it/s]
+Loading weights:  88%|████████▊ | 298/339 [01:01<00:07,  5.22it/s]
+Loading weights:  89%|████████▉ | 302/339 [01:01<00:04,  7.76it/s]
+Loading weights:  90%|████████▉ | 305/339 [01:02<00:07,  4.37it/s]
+Loading weights:  91%|█████████ | 307/339 [01:04<00:10,  3.08it/s]
+Loading weights:  91%|█████████ | 309/339 [01:04<00:07,  3.77it/s]
+Loading weights:  92%|█████████▏| 311/339 [01:04<00:06,  4.39it/s]
+Loading weights:  93%|█████████▎| 316/339 [01:05<00:04,  5.02it/s]
+Loading weights:  94%|█████████▎| 317/339 [01:06<00:07,  2.81it/s]
+Loading weights:  94%|█████████▍| 318/339 [01:07<00:09,  2.16it/s]
+Loading weights:  95%|█████████▍| 322/339 [01:08<00:04,  3.64it/s]
+Loading weights:  96%|█████████▌| 324/339 [01:08<00:03,  4.36it/s]
+Loading weights:  97%|█████████▋| 328/339 [01:08<00:02,  4.88it/s]
+Loading weights:  97%|█████████▋| 329/339 [01:10<00:03,  3.07it/s]
+Loading weights:  97%|█████████▋| 330/339 [01:11<00:04,  1.89it/s]
+Loading weights:  99%|█████████▊| 334/339 [01:12<00:01,  2.78it/s]
+Loading weights:  99%|█████████▉| 336/339 [01:12<00:00,  3.18it/s]
+Loading weights: 100%|██████████| 339/339 [01:12<00:00,  4.65it/s]
+/usr/local/lib/python3.12/dist-packages/bitsandbytes/autograd/_functions.py:123: UserWarning: MatMul8bitLt: inputs will be cast from torch.bfloat16 to float16 during quantization
+  warnings.warn(f"MatMul8bitLt: inputs will be cast from {A.dtype} to float16 during quantization")
