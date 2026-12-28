@@ -1,0 +1,3115 @@
+{
+ "pair": "laptop",
+ "models": [
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "int4"
+ ],
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "tokens": 128,
+ "chat": true,
+ "torch": "2.13.0+cu126",
+ "transformers": "5.16.1",
+ "python": "3.13.0",
+ "backend": "native specaudit_rs 0.1.0 (cd59a99464ed)",
+ "source_sha256": {
+  "scripts/fast_bench.py": "e284ecfbd5939300553b06638808ce9103ed081e1f50f5c54fa814ec5c3fe24e",
+  "app/demo_core.py": "05597f1d99cc22f08ac45fc344ae5c708420187eea6c7b60232a380acdad284e",
+  "specaudit/fast_engine.py": "42a0f0d2c5c72f0a49a361004706f59a8d8966077d440a739824dd52f5e5912c",
+  "specaudit/controller.py": "17bf983e6c43c3ddea4c8c66f887d29688ada6b1d72379b4d648c57526662f47",
+  "specaudit/ngram.py": "23ee73b8d642577edd3ca20234f0afefce4bdb4e52d171a7d5a0121f04e66d42",
+  "specaudit/loading.py": "27302186db5250393e54a1c8ab6cd49aec045aaae1ccc6e8d5984b908ae54b82"
+ },
+ "graph_prefill": true,
+ "methods": [
+  "fixed:2",
+  "fixed:2,copy8",
+  "conf:0.8,4",
+  "conf:0.8,4,copy8"
+ ],
+ "repeats": 1,
+ "summary": {
+  "fixed k=2": {
+   "same": 30,
+   "geo_mean_speedup": 1.0759765613534618,
+   "wins_vs_plain": 24
+  },
+  "fixed k=2 +copy8": {
+   "same": 30,
+   "geo_mean_speedup": 1.1167790328907632,
+   "wins_vs_plain": 25
+  },
+  "adaptive tau=0.8 k<=4": {
+   "same": 30,
+   "geo_mean_speedup": 1.1205216428436646,
+   "wins_vs_plain": 29
+  },
+  "adaptive tau=0.8 k<=4 +copy8": {
+   "same": 30,
+   "geo_mean_speedup": 1.1529067276029883,
+   "wins_vs_plain": 28
+  }
+ },
+ "rows": [
+  {
+   "kind": "fact",
+   "question": "Who was the first person to walk on the moon?",
+   "n_tokens": 42,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.41057579999323934,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 42,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.36898759996984154,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 28,
+       "copy_steps": 0,
+       "drafted": 28,
+       "accepted": 27,
+       "proposed": 28
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.36560100002679974,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 24,
+       "copy_steps": 2,
+       "drafted": 24,
+       "accepted": 27,
+       "proposed": 40
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.3602750999853015,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 29,
+       "copy_steps": 0,
+       "drafted": 29,
+       "accepted": 28,
+       "proposed": 29
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.36959900008514524,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 27,
+       "copy_steps": 1,
+       "drafted": 27,
+       "accepted": 28,
+       "proposed": 35
+      }
+     }
+    }
+   ],
+   "plain_tps": 102.295361783845,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1127089366330927,
+     "tps": 113.82496323299966,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1230160748005142,
+     "tps": 114.87933566079214,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.139617475673423,
+     "tps": 116.57758196920497,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.110868265062011,
+     "tps": 113.63667106871063,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "fact",
+   "question": "What is the capital of Australia, and why is it not Sydney?",
+   "n_tokens": 49,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.4642849999945611,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.43376819998957217,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 21,
+       "draft_calls": 40,
+       "copy_steps": 0,
+       "drafted": 40,
+       "accepted": 28,
+       "proposed": 40
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.4501917000161484,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 22,
+       "draft_calls": 34,
+       "copy_steps": 4,
+       "drafted": 34,
+       "accepted": 27,
+       "proposed": 66
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.4426479999674484,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 25,
+       "draft_calls": 34,
+       "copy_steps": 0,
+       "drafted": 34,
+       "accepted": 24,
+       "proposed": 34
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.46261299995239824,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 26,
+       "draft_calls": 30,
+       "copy_steps": 5,
+       "drafted": 30,
+       "accepted": 23,
+       "proposed": 70
+      }
+     }
+    }
+   ],
+   "plain_tps": 105.53862390681158,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.070352782905069,
+     "tps": 112.96355980262722,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0313051084191627,
+     "tps": 108.84252197062355,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.04888082636475,
+     "tps": 110.69743905677508,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0036142521769489,
+     "tps": 105.92006710801897,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain how a vaccine trains the immune system, in simple words.",
+   "n_tokens": 128,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0314804000081494,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.0221208999864757,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 62,
+       "draft_calls": 122,
+       "copy_steps": 0,
+       "drafted": 122,
+       "accepted": 66,
+       "proposed": 122
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 1.0171672999858856,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 64,
+       "draft_calls": 116,
+       "copy_steps": 4,
+       "drafted": 116,
+       "accepted": 64,
+       "proposed": 142
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9852642000187188,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 67,
+       "draft_calls": 94,
+       "copy_steps": 0,
+       "drafted": 94,
+       "accepted": 61,
+       "proposed": 94
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 1.0027551000239328,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 69,
+       "draft_calls": 91,
+       "copy_steps": 3,
+       "drafted": 91,
+       "accepted": 59,
+       "proposed": 108
+      }
+     }
+    }
+   ],
+   "plain_tps": 124.0934873789058,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.009156940261957,
+     "tps": 125.22980402973234,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0140715298481011,
+     "tps": 125.83967259051303,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0469074183234837,
+     "tps": 129.91439250260808,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0286463763520435,
+     "tps": 127.64831612119951,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Why do we have seasons on Earth?",
+   "n_tokens": 128,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0142021999927238,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9297285999637097,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 58,
+       "draft_calls": 113,
+       "copy_steps": 0,
+       "drafted": 113,
+       "accepted": 70,
+       "proposed": 113
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9642580000218004,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 106,
+       "copy_steps": 6,
+       "drafted": 106,
+       "accepted": 68,
+       "proposed": 150
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8929662000155076,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 105,
+       "copy_steps": 0,
+       "drafted": 105,
+       "accepted": 76,
+       "proposed": 105
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8753623999655247,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 53,
+       "draft_calls": 96,
+       "copy_steps": 5,
+       "drafted": 96,
+       "accepted": 75,
+       "proposed": 134
+      }
+     }
+    }
+   ],
+   "plain_tps": 126.20757478234451,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0908583429963448,
+     "tps": 137.6745859006556,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0517954737941446,
+     "tps": 132.74455591460597,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1357677367576855,
+     "tps": 143.34249157221976,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1586083661266091,
+     "tps": 146.22515201137398,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "What is the difference between machine learning and deep learning?",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0147855000104755,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.0342488000169396,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 62,
+       "draft_calls": 120,
+       "copy_steps": 0,
+       "drafted": 120,
+       "accepted": 66,
+       "proposed": 120
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 1.0190499000018463,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 64,
+       "draft_calls": 112,
+       "copy_steps": 6,
+       "drafted": 112,
+       "accepted": 64,
+       "proposed": 159
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9445978999137878,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 63,
+       "draft_calls": 98,
+       "copy_steps": 0,
+       "drafted": 98,
+       "accepted": 65,
+       "proposed": 98
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9350660999771208,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 62,
+       "draft_calls": 95,
+       "copy_steps": 2,
+       "drafted": 95,
+       "accepted": 66,
+       "proposed": 111
+      }
+     }
+    }
+   ],
+   "plain_tps": 126.13503050514485,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9811812206055783,
+     "tps": 123.76132319215988,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 0.995815317786339,
+     "tps": 125.60719548647039,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0743042093393322,
+     "tps": 135.50739421682218,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0852553632682282,
+     "tps": 136.88871835171003,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "How does a refrigerator keep food cold?",
+   "n_tokens": 128,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0188429000554606,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.014081500004977,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 62,
+       "draft_calls": 120,
+       "copy_steps": 0,
+       "drafted": 120,
+       "accepted": 66,
+       "proposed": 120
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9589246000396088,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 61,
+       "draft_calls": 110,
+       "copy_steps": 4,
+       "drafted": 110,
+       "accepted": 67,
+       "proposed": 142
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.957208100007847,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 94,
+       "copy_steps": 0,
+       "drafted": 94,
+       "accepted": 63,
+       "proposed": 94
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9476306999567896,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 89,
+       "copy_steps": 4,
+       "drafted": 89,
+       "accepted": 63,
+       "proposed": 121
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.6327153018707,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0046952834170235,
+     "tps": 126.22259650666321,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0624848919439307,
+     "tps": 133.4828619421307,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0643901781097636,
+     "tps": 133.72222821657138,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.075147628819875,
+     "tps": 135.0737159590087,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain blockchain to a ten year old.",
+   "n_tokens": 128,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0214751000748947,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.064840400009416,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 128,
+       "copy_steps": 0,
+       "drafted": 128,
+       "accepted": 63,
+       "proposed": 128
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 1.035212800023146,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 64,
+       "draft_calls": 116,
+       "copy_steps": 5,
+       "drafted": 116,
+       "accepted": 64,
+       "proposed": 151
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 1.0027396999066696,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 71,
+       "draft_calls": 95,
+       "copy_steps": 0,
+       "drafted": 95,
+       "accepted": 57,
+       "proposed": 95
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 1.0022999999346212,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 72,
+       "draft_calls": 83,
+       "copy_steps": 7,
+       "drafted": 83,
+       "accepted": 56,
+       "proposed": 134
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.3089771748866,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9592753055442507,
+     "tps": 120.2058073668769,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 0.9867295884015884,
+     "tps": 123.64607547079991,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.018684211036991,
+     "tps": 127.65027654925167,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0191310986147104,
+     "tps": 127.70627557452788,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a short poem about the monsoon rain.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0161858999636024,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.0063889999873936,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 61,
+       "draft_calls": 120,
+       "copy_steps": 0,
+       "drafted": 120,
+       "accepted": 67,
+       "proposed": 120
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.946608499973081,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 94,
+       "copy_steps": 12,
+       "drafted": 94,
+       "accepted": 68,
+       "proposed": 187
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.970939000020735,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 68,
+       "draft_calls": 94,
+       "copy_steps": 0,
+       "drafted": 94,
+       "accepted": 60,
+       "proposed": 94
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.925554999965243,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 76,
+       "copy_steps": 9,
+       "drafted": 76,
+       "accepted": 63,
+       "proposed": 145
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.96120454395665,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0097347049464287,
+     "tps": 127.18739970488883,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0735017697310978,
+     "tps": 135.2195759953983,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0466011767391166,
+     "tps": 131.8311448991816,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0979205989938607,
+     "tps": 138.29540114288912,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a two-paragraph story about a robot who learns to cook.",
+   "n_tokens": 128,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0218502000207081,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.0903491999488324,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 67,
+       "draft_calls": 131,
+       "copy_steps": 0,
+       "drafted": 131,
+       "accepted": 61,
+       "proposed": 131
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 1.1206786999246106,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 70,
+       "draft_calls": 124,
+       "copy_steps": 6,
+       "drafted": 124,
+       "accepted": 58,
+       "proposed": 165
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9677941000554711,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 66,
+       "draft_calls": 97,
+       "copy_steps": 0,
+       "drafted": 97,
+       "accepted": 62,
+       "proposed": 97
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9842424999224022,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 68,
+       "draft_calls": 94,
+       "copy_steps": 4,
+       "drafted": 94,
+       "accepted": 60,
+       "proposed": 119
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.26297885678942,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9371770072089394,
+     "tps": 117.39358363908255,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 0.9118137072556561,
+     "tps": 114.21650113329602,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0558549591923931,
+     "tps": 132.25953742915297,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0382097908810795,
+     "tps": 130.04925108404842,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Tell me a joke about computers.",
+   "n_tokens": 31,
+   "prompt_tokens": 36,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.35387180000543594,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 31,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.3982378999935463,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 28,
+       "copy_steps": 0,
+       "drafted": 28,
+       "accepted": 16,
+       "proposed": 28
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.34939650003798306,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 26,
+       "copy_steps": 1,
+       "drafted": 26,
+       "accepted": 16,
+       "proposed": 34
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.34769510000478476,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 16,
+       "draft_calls": 25,
+       "copy_steps": 0,
+       "drafted": 25,
+       "accepted": 16,
+       "proposed": 25
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.34627340000588447,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 21,
+       "copy_steps": 1,
+       "drafted": 21,
+       "accepted": 17,
+       "proposed": 29
+      }
+     }
+    }
+   ],
+   "plain_tps": 87.60234638511405,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.8885939786523851,
+     "tps": 77.84291751363287,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0128086571186785,
+     "tps": 88.72441480275268,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.017764702466518,
+     "tps": 89.15857600401444,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.021943354584621,
+     "tps": 89.5246357342874,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a motivational message for students before their exams.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0188120000530034,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 1.0751332000363618,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 66,
+       "draft_calls": 129,
+       "copy_steps": 0,
+       "drafted": 129,
+       "accepted": 62,
+       "proposed": 129
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 1.1226150000002235,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 71,
+       "draft_calls": 120,
+       "copy_steps": 9,
+       "drafted": 120,
+       "accepted": 57,
+       "proposed": 183
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9569179000100121,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 66,
+       "draft_calls": 95,
+       "copy_steps": 0,
+       "drafted": 95,
+       "accepted": 62,
+       "proposed": 95
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9557552000042051,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 69,
+       "draft_calls": 87,
+       "copy_steps": 9,
+       "drafted": 87,
+       "accepted": 59,
+       "proposed": 151
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.6365256723918,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.9476146769707664,
+     "tps": 119.05501569077296,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 0.90753464015072,
+     "tps": 114.01949911588079,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0646806795466401,
+     "tps": 133.762781528761,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.065975890111318,
+     "tps": 133.92550728412132,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "Write a short essay on the importance of clean energy.",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0134581999154761,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9112304999725893,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 106,
+       "copy_steps": 0,
+       "drafted": 106,
+       "accepted": 74,
+       "proposed": 106
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9268100999761373,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 100,
+       "copy_steps": 5,
+       "drafted": 100,
+       "accepted": 72,
+       "proposed": 140
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8964855999220163,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 88,
+       "copy_steps": 0,
+       "drafted": 88,
+       "accepted": 68,
+       "proposed": 88
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8927161999745294,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 82,
+       "copy_steps": 4,
+       "drafted": 82,
+       "accepted": 68,
+       "proposed": 109
+      }
+     }
+    }
+   ],
+   "plain_tps": 126.3002263050172,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1121864335598532,
+     "tps": 140.46939825197944,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0934906729453744,
+     "tps": 138.10811945542633,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1304790617982432,
+     "tps": 142.77976133820164,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.135252390339048,
+     "tps": 143.38263381313348,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "What are the advantages and disadvantages of social media?",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0178593000164255,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9207236999645829,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 105,
+       "copy_steps": 0,
+       "drafted": 105,
+       "accepted": 74,
+       "proposed": 105
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8779871999286115,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 53,
+       "draft_calls": 87,
+       "copy_steps": 8,
+       "drafted": 87,
+       "accepted": 75,
+       "proposed": 151
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9089257000014186,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 61,
+       "draft_calls": 88,
+       "copy_steps": 0,
+       "drafted": 88,
+       "accepted": 67,
+       "proposed": 88
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8803329999791458,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 58,
+       "draft_calls": 77,
+       "copy_steps": 10,
+       "drafted": 77,
+       "accepted": 70,
+       "proposed": 152
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.7541194523982,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1054991851036082,
+     "tps": 139.02107657804802,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.159309953606598,
+     "tps": 145.78800238819835,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.119848740127864,
+     "tps": 140.82559223465705,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1562207710497479,
+     "tps": 145.39952495593394,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "Give me five tips to improve my sleep.",
+   "n_tokens": 105,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8543451000005007,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 105,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.7519359999569133,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 88,
+       "copy_steps": 0,
+       "drafted": 88,
+       "accepted": 60,
+       "proposed": 88
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.7528978000627831,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 84,
+       "copy_steps": 2,
+       "drafted": 84,
+       "accepted": 60,
+       "proposed": 100
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.7918856999604031,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 48,
+       "draft_calls": 82,
+       "copy_steps": 0,
+       "drafted": 82,
+       "accepted": 57,
+       "proposed": 82
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7883549999678507,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 79,
+       "copy_steps": 3,
+       "drafted": 79,
+       "accepted": 56,
+       "proposed": 103
+      }
+     }
+    }
+   ],
+   "plain_tps": 122.90115551659214,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1361939048661795,
+     "tps": 139.63954379896242,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1347424576473168,
+     "tps": 139.46115925859286,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.0788742618325102,
+     "tps": 132.5948934363259,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.083706071548149,
+     "tps": 133.1887284336142,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "How should I prepare for a job interview?",
+   "n_tokens": 128,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.017506800009869,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9114497000118718,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 106,
+       "copy_steps": 0,
+       "drafted": 106,
+       "accepted": 74,
+       "proposed": 106
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9142808999167755,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 55,
+       "draft_calls": 98,
+       "copy_steps": 5,
+       "drafted": 98,
+       "accepted": 73,
+       "proposed": 135
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8606062000617385,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 95,
+       "copy_steps": 0,
+       "drafted": 95,
+       "accepted": 76,
+       "proposed": 95
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8583918999647722,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 51,
+       "draft_calls": 90,
+       "copy_steps": 3,
+       "drafted": 90,
+       "accepted": 77,
+       "proposed": 114
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.7976850855036,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1163608918809407,
+     "tps": 140.43561591861052,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1129039227468165,
+     "tps": 140.00073720412564,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.182314047861699,
+     "tps": 148.73237026507303,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1853639346452673,
+     "tps": 149.11603896221882,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "List the planets of the solar system in order from the sun.",
+   "n_tokens": 19,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.2753676000284031,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 19,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.2627984000137076,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 7,
+       "draft_calls": 12,
+       "copy_steps": 0,
+       "drafted": 12,
+       "accepted": 12,
+       "proposed": 12
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.2580424000043422,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 7,
+       "draft_calls": 12,
+       "copy_steps": 0,
+       "drafted": 12,
+       "accepted": 12,
+       "proposed": 12
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.24955019995104522,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 5,
+       "draft_calls": 16,
+       "copy_steps": 0,
+       "drafted": 16,
+       "accepted": 16,
+       "proposed": 16
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.2450136000989005,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 5,
+       "draft_calls": 16,
+       "copy_steps": 0,
+       "drafted": 16,
+       "accepted": 16,
+       "proposed": 16
+      }
+     }
+    }
+   ],
+   "plain_tps": 68.99867667089455,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0478282973337734,
+     "tps": 72.298765894347,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.067140904067585,
+     "tps": 73.6313102020454,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1034557378933079,
+     "tps": 76.13698567954371,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1238870002206005,
+     "tps": 77.5467157428428,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "Name ten common fruits and their colours.",
+   "n_tokens": 110,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8849163000704721,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 110,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.7901601999765262,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 88,
+       "copy_steps": 0,
+       "drafted": 88,
+       "accepted": 67,
+       "proposed": 88
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8288043000502512,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 50,
+       "draft_calls": 82,
+       "copy_steps": 8,
+       "drafted": 82,
+       "accepted": 62,
+       "proposed": 146
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8043481000931934,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 46,
+       "draft_calls": 90,
+       "copy_steps": 0,
+       "drafted": 90,
+       "accepted": 67,
+       "proposed": 90
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7837470000376925,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 79,
+       "copy_steps": 8,
+       "drafted": 79,
+       "accepted": 64,
+       "proposed": 143
+      }
+     }
+    }
+   ],
+   "plain_tps": 124.30554165545367,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1199201125249802,
+     "tps": 139.21227619825427,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.067702351468035,
+     "tps": 132.72131912603567,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1001658361198887,
+     "tps": 136.75671016970784,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1290841305011874,
+     "tps": 140.35141441652704,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a Python function that reverses a string.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0219156000530347,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8813357999315485,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 101,
+       "copy_steps": 0,
+       "drafted": 101,
+       "accepted": 76,
+       "proposed": 101
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8527724000159651,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 50,
+       "draft_calls": 93,
+       "copy_steps": 2,
+       "drafted": 93,
+       "accepted": 78,
+       "proposed": 109
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8336716999765486,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 46,
+       "draft_calls": 98,
+       "copy_steps": 0,
+       "drafted": 98,
+       "accepted": 82,
+       "proposed": 98
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8488040000665933,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 48,
+       "draft_calls": 93,
+       "copy_steps": 3,
+       "drafted": 93,
+       "accepted": 80,
+       "proposed": 114
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.25496234068365,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1595076475191461,
+     "tps": 145.23408672374535,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1983450684308063,
+     "tps": 150.09866641744463,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.2258009958617782,
+     "tps": 153.53765757383954,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2039476722221618,
+     "tps": 150.80042034434064,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a SQL query to find the second highest salary from an Employee table.",
+   "n_tokens": 128,
+   "prompt_tokens": 44,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0232059999834746,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8998051000526175,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 51,
+       "draft_calls": 100,
+       "copy_steps": 0,
+       "drafted": 100,
+       "accepted": 77,
+       "proposed": 100
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8903156999731436,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 86,
+       "copy_steps": 7,
+       "drafted": 86,
+       "accepted": 76,
+       "proposed": 136
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8606753000058234,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 104,
+       "copy_steps": 0,
+       "drafted": 104,
+       "accepted": 83,
+       "proposed": 104
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8223120999755338,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 92,
+       "copy_steps": 5,
+       "drafted": 92,
+       "accepted": 83,
+       "proposed": 125
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.09699904229186,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1371418098470891,
+     "tps": 142.25302789739135,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1492619977546612,
+     "tps": 143.76922703245728,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1888409019946913,
+     "tps": 148.72042917826727,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2443037138987958,
+     "tps": 155.65866050591785,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Explain what a for loop does in Python with an example.",
+   "n_tokens": 128,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0224538000766188,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9728743999730796,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 58,
+       "draft_calls": 114,
+       "copy_steps": 0,
+       "drafted": 114,
+       "accepted": 70,
+       "proposed": 114
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9820566999260336,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 58,
+       "draft_calls": 110,
+       "copy_steps": 2,
+       "drafted": 110,
+       "accepted": 70,
+       "proposed": 125
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9265001000603661,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 100,
+       "copy_steps": 0,
+       "drafted": 100,
+       "accepted": 74,
+       "proposed": 100
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9038917999714613,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 96,
+       "copy_steps": 2,
+       "drafted": 96,
+       "accepted": 72,
+       "proposed": 107
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.18903053654665,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.0509617686567878,
+     "tps": 131.5688849491177,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0411352014131443,
+     "tps": 130.33870652238377,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.103565774045789,
+     "tps": 138.154329386106,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1311683545629032,
+     "tps": 141.60986968135055,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a JavaScript function to check whether a word is a palindrome.",
+   "n_tokens": 128,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.020868599996902,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8913714999798685,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 51,
+       "draft_calls": 99,
+       "copy_steps": 0,
+       "drafted": 99,
+       "accepted": 77,
+       "proposed": 99
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9058059999952093,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 85,
+       "copy_steps": 10,
+       "drafted": 85,
+       "accepted": 74,
+       "proposed": 165
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8388751000165939,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 44,
+       "draft_calls": 98,
+       "copy_steps": 0,
+       "drafted": 98,
+       "accepted": 84,
+       "proposed": 98
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8275829999474809,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 46,
+       "draft_calls": 90,
+       "copy_steps": 6,
+       "drafted": 90,
+       "accepted": 82,
+       "proposed": 138
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.38342348896659,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1452784837971128,
+     "tps": 143.59893714673495,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1270278624808197,
+     "tps": 141.3106117652974,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.2169494600289221,
+     "tps": 152.58528951147557,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2335543384309335,
+     "tps": 154.66726601213776,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "What is the time complexity of binary search and why?",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0304301000433043,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9349075999343768,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 55,
+       "draft_calls": 107,
+       "copy_steps": 0,
+       "drafted": 107,
+       "accepted": 73,
+       "proposed": 107
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.9736641000490636,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 101,
+       "copy_steps": 8,
+       "drafted": 101,
+       "accepted": 68,
+       "proposed": 161
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8908175999531522,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 53,
+       "draft_calls": 101,
+       "copy_steps": 0,
+       "drafted": 101,
+       "accepted": 75,
+       "proposed": 101
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.9162801000056788,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 94,
+       "copy_steps": 6,
+       "drafted": 94,
+       "accepted": 72,
+       "proposed": 137
+      }
+     }
+    }
+   ],
+   "plain_tps": 124.21997377077858,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1021731988440702,
+     "tps": 136.91192585126552,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.0583014203680512,
+     "tps": 131.46217467969703,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1567240028682575,
+     "tps": 143.68822529632493,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1245798092056325,
+     "tps": 139.69527440267086,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "If a train travels 300 km in 4 hours, what is its average speed?",
+   "n_tokens": 127,
+   "prompt_tokens": 49,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.046626599971205,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 127,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8033699000952765,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 87,
+       "copy_steps": 0,
+       "drafted": 87,
+       "accepted": 83,
+       "proposed": 87
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.7628979999572039,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 47,
+       "draft_calls": 65,
+       "copy_steps": 13,
+       "drafted": 65,
+       "accepted": 81,
+       "proposed": 166
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.7653589000692591,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 30,
+       "draft_calls": 108,
+       "copy_steps": 0,
+       "drafted": 108,
+       "accepted": 98,
+       "proposed": 108
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.758606499992311,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 32,
+       "draft_calls": 92,
+       "copy_steps": 6,
+       "drafted": 92,
+       "accepted": 96,
+       "proposed": 138
+      }
+     }
+    }
+   ],
+   "plain_tps": 121.3422246324468,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.302795387090155,
+     "tps": 158.08409051040908,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.3719089577242534,
+     "tps": 166.4704849234423,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.3674977842114246,
+     "tps": 165.93522331615597,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.379669960620972,
+     "tps": 167.412222280309,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "A shop gives a 20% discount on a 2500 rupee shirt. What is the final price?",
+   "n_tokens": 128,
+   "prompt_tokens": 55,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.061460500000976,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8386580999940634,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 87,
+       "copy_steps": 0,
+       "drafted": 87,
+       "accepted": 83,
+       "proposed": 87
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8167904999572784,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 47,
+       "draft_calls": 56,
+       "copy_steps": 18,
+       "drafted": 56,
+       "accepted": 81,
+       "proposed": 190
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.7934126999462023,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 35,
+       "draft_calls": 97,
+       "copy_steps": 0,
+       "drafted": 97,
+       "accepted": 93,
+       "proposed": 97
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7476051000412554,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 37,
+       "draft_calls": 71,
+       "copy_steps": 10,
+       "drafted": 71,
+       "accepted": 91,
+       "proposed": 147
+      }
+     }
+    }
+   ],
+   "plain_tps": 120.58856641380655,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.2656653527921446,
+     "tps": 152.62477045282944,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.299550496799969,
+     "tps": 156.71093139145833,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.3378415798901993,
+     "tps": 161.32839820774117,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.419814417989392,
+     "tps": 171.21338523899385,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "What is 17 multiplied by 23? Show your steps.",
+   "n_tokens": 128,
+   "prompt_tokens": 44,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0328526999801397,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9285463000414893,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 55,
+       "draft_calls": 107,
+       "copy_steps": 0,
+       "drafted": 107,
+       "accepted": 73,
+       "proposed": 107
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.8764234000118449,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 82,
+       "copy_steps": 9,
+       "drafted": 82,
+       "accepted": 76,
+       "proposed": 147
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9223581000696868,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 53,
+       "draft_calls": 100,
+       "copy_steps": 0,
+       "drafted": 100,
+       "accepted": 75,
+       "proposed": 100
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8307214999804273,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 74,
+       "copy_steps": 7,
+       "drafted": 74,
+       "accepted": 76,
+       "proposed": 130
+      }
+     }
+    }
+   ],
+   "plain_tps": 123.92861053900644,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.1123330090637267,
+     "tps": 137.8498842699397,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1784859920058965,
+     "tps": 146.0481315289734,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1197957711891995,
+     "tps": 138.77473401093266,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.243320053717732,
+     "tps": 154.08292671252136,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "reason",
+   "question": "If all cats are animals and some animals are black, are all cats black?",
+   "n_tokens": 56,
+   "prompt_tokens": 45,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.532308500027284,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.4789668000303209,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 23,
+       "draft_calls": 44,
+       "copy_steps": 0,
+       "drafted": 44,
+       "accepted": 33,
+       "proposed": 44
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.48206489998847246,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 25,
+       "draft_calls": 34,
+       "copy_steps": 7,
+       "drafted": 34,
+       "accepted": 31,
+       "proposed": 90
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.4976371000520885,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 22,
+       "draft_calls": 41,
+       "copy_steps": 0,
+       "drafted": 41,
+       "accepted": 34,
+       "proposed": 41
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.5201449999585748,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 23,
+       "draft_calls": 35,
+       "copy_steps": 5,
+       "drafted": 35,
+       "accepted": 33,
+       "proposed": 75
+      }
+     }
+    }
+   ],
+   "plain_tps": 105.20215250579253,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.111368261836909,
+     "tps": 116.91833337186405,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1042258003849958,
+     "tps": 116.16693105293317,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.069672056146068,
+     "tps": 112.5318027818633,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.023384825519188,
+     "tps": 107.66228648638348,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "translate",
+   "question": "Translate 'Good morning, how are you?' into Hindi and French.",
+   "n_tokens": 48,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.4741711999522522,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 48,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.5750300000654534,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 25,
+       "draft_calls": 48,
+       "copy_steps": 0,
+       "drafted": 48,
+       "accepted": 25,
+       "proposed": 48
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.5073303999379277,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 25,
+       "draft_calls": 42,
+       "copy_steps": 3,
+       "drafted": 42,
+       "accepted": 25,
+       "proposed": 63
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.503526100073941,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 25,
+       "draft_calls": 41,
+       "copy_steps": 0,
+       "drafted": 41,
+       "accepted": 27,
+       "proposed": 41
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.5023636999540031,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 26,
+       "draft_calls": 41,
+       "copy_steps": 1,
+       "drafted": 41,
+       "accepted": 26,
+       "proposed": 49
+      }
+     }
+    }
+   ],
+   "plain_tps": 101.22926066541677,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 0.8246025422991482,
+     "tps": 83.47390569976585,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 0.9346398323661808,
+     "tps": 94.61289921887756,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 0.9417013336202866,
+     "tps": 95.3277297700186,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 0.943880300259887,
+     "tps": 95.54830495195996,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "telugu",
+   "question": "తెలంగాణ రాజధాని ఏది? దాని గురించి కొంచెం చెప్పండి.",
+   "n_tokens": 128,
+   "prompt_tokens": 106,
+   "trials": [
+    {
+     "order": [
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0676672999979928,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.8827529000118375,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 96,
+       "copy_steps": 0,
+       "drafted": 96,
+       "accepted": 79,
+       "proposed": 96
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.5224148000124842,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 27,
+       "draft_calls": 14,
+       "copy_steps": 21,
+       "drafted": 10,
+       "accepted": 101,
+       "proposed": 176
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.8587825000286102,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 40,
+       "draft_calls": 100,
+       "copy_steps": 0,
+       "drafted": 100,
+       "accepted": 88,
+       "proposed": 100
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.5309080000733957,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 29,
+       "draft_calls": 11,
+       "copy_steps": 23,
+       "drafted": 7,
+       "accepted": 99,
+       "proposed": 189
+      }
+     }
+    }
+   ],
+   "plain_tps": 119.88753425363934,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.2094747012257627,
+     "tps": 145.00093967211384,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 2.043715645063039,
+     "tps": 245.01602940219377,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.243233647591123,
+     "tps": 149.04821651085774,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 2.0110213066113007,
+     "tps": 241.0963857811609,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "hindi",
+   "question": "भारत का राष्ट्रीय पशु कौन सा है?",
+   "n_tokens": 128,
+   "prompt_tokens": 57,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4",
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0652781000826508,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.9518298999173567,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 54,
+       "draft_calls": 105,
+       "copy_steps": 0,
+       "drafted": 105,
+       "accepted": 74,
+       "proposed": 105
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.7244217999977991,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 40,
+       "draft_calls": 54,
+       "copy_steps": 12,
+       "drafted": 54,
+       "accepted": 88,
+       "proposed": 150
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.9020298999967054,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 51,
+       "draft_calls": 95,
+       "copy_steps": 0,
+       "drafted": 95,
+       "accepted": 77,
+       "proposed": 95
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.689865600084886,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 42,
+       "draft_calls": 45,
+       "copy_steps": 11,
+       "drafted": 45,
+       "accepted": 86,
+       "proposed": 133
+      }
+     }
+    }
+   ],
+   "plain_tps": 120.15641736187854,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.119189573867289,
+     "tps": 134.47780954466097,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.4705218701119807,
+     "tps": 176.6926395649453,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1809787015780093,
+     "tps": 141.9021697622967,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.5441820840922804,
+     "tps": 185.54338697892746,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "chat",
+   "question": "Hi! What can you help me with today?",
+   "n_tokens": 37,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain",
+      "fixed k=2",
+      "fixed k=2 +copy8",
+      "adaptive tau=0.8 k<=4"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.4053273000754416,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 37,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "fixed k=2": {
+       "seconds": 0.32418090000282973,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 26,
+       "copy_steps": 0,
+       "drafted": 26,
+       "accepted": 24,
+       "proposed": 26
+      },
+      "fixed k=2 +copy8": {
+       "seconds": 0.3479295000433922,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 26,
+       "copy_steps": 0,
+       "drafted": 26,
+       "accepted": 24,
+       "proposed": 26
+      },
+      "adaptive tau=0.8 k<=4": {
+       "seconds": 0.3556419999804348,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 26,
+       "copy_steps": 0,
+       "drafted": 26,
+       "accepted": 23,
+       "proposed": 26
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.4091562000103295,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 26,
+       "copy_steps": 0,
+       "drafted": 26,
+       "accepted": 23,
+       "proposed": 26
+      }
+     }
+    }
+   ],
+   "plain_tps": 91.28425347395394,
+   "arms": {
+    "fixed k=2": {
+     "speedup": 1.2503120944876875,
+     "tps": 114.1338061547643,
+     "level": "identical"
+    },
+    "fixed k=2 +copy8": {
+     "speedup": 1.1649696275391739,
+     "tps": 106.34338276974367,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4": {
+     "speedup": 1.1397059405181058,
+     "tps": 104.03720596002584,
+     "level": "identical"
+    },
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 0.9906419603691909,
+     "tps": 90.43001181227586,
+     "level": "identical"
+    }
+   }
+  }
+ ]
+}

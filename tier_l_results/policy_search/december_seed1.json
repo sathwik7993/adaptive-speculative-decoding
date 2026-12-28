@@ -1,0 +1,144 @@
+{
+ "AR": {
+  "tok_s": 136.59429451345142,
+  "gain_pct": -20.179827594595913
+ },
+ "best fixed (train-chosen)": {
+  "tok_s": 171.12957792755338,
+  "gain_pct": 0.0
+ },
+ "best fixed (hindsight on test)": {
+  "tok_s": 171.12957792755338,
+  "gain_pct": 0.0
+ },
+ "ConfidenceStop": {
+  "tok_s": 183.0263753346115,
+  "gain_pct": 6.95222303970894
+ },
+ "SVIP": {
+  "tok_s": 182.91090838054336,
+  "gain_pct": 6.884542283110719
+ },
+ "AdaEDL": {
+  "tok_s": 182.94579325954558,
+  "gain_pct": 6.905006094924036
+ },
+ "CumulativeStop": {
+  "tok_s": 180.58349155044516,
+  "gain_pct": 5.524374650351185
+ },
+ "CostAware (ours)": {
+  "tok_s": 182.70762471852004,
+  "gain_pct": 6.765693815595175
+ },
+ "PLD alone": {
+  "tok_s": 170.4214176612733,
+  "gain_pct": -0.4127918858822044
+ },
+ "copy + fixed k": {
+  "tok_s": 186.972518389682,
+  "gain_pct": 9.257967267866217
+ },
+ "copy + ConfidenceStop": {
+  "tok_s": 193.91740455936255,
+  "gain_pct": 13.316741984033333
+ },
+ "copy + CostAware (ours)": {
+  "tok_s": 194.05912753185132,
+  "gain_pct": 13.399418070865034
+ },
+ "holdout": {
+  "best_fixed": "fixed k=2",
+  "best_fixed_tok_s": 154.76315422466135,
+  "ConfidenceStop": {
+   "choice": "tau=0.9 kmax=10",
+   "tok_s": 165.07360108388212,
+   "gain_pct": 6.662081107660578,
+   "ci": [
+    5.196458946792462,
+    8.04607722015882
+   ],
+   "prompts_faster": 25
+  },
+  "SVIP": {
+   "choice": "h=0.7 kmax=10",
+   "tok_s": 164.5514192374494,
+   "gain_pct": 6.324674023236154,
+   "ci": [
+    4.932032121920854,
+    7.699849228351788
+   ],
+   "prompts_faster": 27
+  },
+  "AdaEDL": {
+   "choice": "lam0=0.7 kmax=10",
+   "tok_s": 164.0362267301215,
+   "gain_pct": 5.991783090695435,
+   "ci": [
+    4.523263332321502,
+    7.393492298272157
+   ],
+   "prompts_faster": 26
+  },
+  "CumulativeStop": {
+   "choice": "theta=0.6 kmax=4",
+   "tok_s": 163.87042134047158,
+   "gain_pct": 5.884648165408746,
+   "ci": [
+    4.351118720343128,
+    7.423596634859541
+   ],
+   "prompts_faster": 28
+  },
+  "CostAware (ours)": {
+   "choice": "slack=1.00 kmax=8",
+   "tok_s": 165.67109842526426,
+   "gain_pct": 7.048153195926998,
+   "ci": [
+    5.574447554649334,
+    8.546869243157403
+   ],
+   "prompts_faster": 28
+  },
+  "PLD alone": {
+   "choice": "copy<=4",
+   "tok_s": 155.61868828005024,
+   "gain_pct": 0.552802157383625,
+   "ci": [
+    -4.654130148133287,
+    7.373510295570737
+   ],
+   "prompts_faster": 13
+  },
+  "copy + fixed k": {
+   "choice": "k=2",
+   "tok_s": 165.64962496475522,
+   "gain_pct": 7.034278148848383,
+   "ci": [
+    2.4246453886900823,
+    13.894782427710853
+   ],
+   "prompts_faster": 23
+  },
+  "copy + ConfidenceStop": {
+   "choice": "tau=0.8 kmax=4",
+   "tok_s": 173.9947685216872,
+   "gain_pct": 12.426481221175134,
+   "ci": [
+    7.4068530125564385,
+    19.29419576519417
+   ],
+   "prompts_faster": 25
+  },
+  "copy + CostAware (ours)": {
+   "choice": "slack=0.75 kmax=4",
+   "tok_s": 173.07428716794223,
+   "gain_pct": 11.831713455968718,
+   "ci": [
+    6.840604919486822,
+    18.522737814698694
+   ],
+   "prompts_faster": 25
+  }
+ }
+}

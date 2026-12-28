@@ -16,6 +16,7 @@ Subcommands
   index    Per-step cost of prompt lookup three ways: stateless `lookup` (old), the
            Python NgramIndex (stage 2) and the Rust NgramIndex (stage 4).
   lookup   Per-call time of specaudit.ngram.lookup against context length.
+  plans    Compare complete offline copy plans, including input conversion.
 
 Each subcommand writes JSON into tier_l_results/native/, stamped with the machine,
 the Python version, the backend and the sha256 of every input file.
@@ -122,6 +123,8 @@ def cmd_search(args):
             sys.exit("run `bench_native.py freeze` first")
     inputs = [FROZEN["positions"], FROZEN["holdout"], COST]
     result = stamp(inputs)
+    from specaudit import _native
+    result["backend"] = _native.backend()
 
     # 1. cProfile of one split (plus the holdout pass), in-process.
     prof_json = OUT / "profile_split1_summary.json"
@@ -317,11 +320,50 @@ def cmd_index(args):
     write("index_timing.json", result)
 
 
+def cmd_plans(args):
+    import statistics
+    import numpy as np
+    from specaudit import _native
+
+    if _native.NATIVE is None:
+        sys.exit(_native.backend())
+    prompts = []
+    for path in FROZEN.values():
+        with np.load(path, allow_pickle=True) as data:
+            prompts.extend(zip(data["prompt_ids"], data["tokens"]))
+
+    def python_plan(prompt, tokens):
+        return _native.python_lookup_plan(list(map(int, prompt)), list(map(int, tokens)))
+
+    methods = {"python": python_plan, "rust": _native.lookup_plan}
+    times = {name: [] for name in methods}
+    reference = None
+    for repeat in range(6):
+        for name in list(methods)[::1 if repeat % 2 == 0 else -1]:
+            start = time.perf_counter()
+            plans = [methods[name](prompt, tokens) for prompt, tokens in prompts]
+            times[name].append(time.perf_counter() - start)
+            if reference is None:
+                reference = plans
+            elif plans != reference:
+                raise AssertionError("offline copy lengths or accepted prefixes differ")
+            del plans
+    result = stamp(FROZEN.values())
+    result.update(backend=_native.backend(), prompts=len(prompts),
+                  positions=sum(map(len, reference)), identical=True, seconds=times,
+                  speedup=statistics.median(times["python"]) / statistics.median(times["rust"]))
+    with args.out.open("x", encoding="utf-8") as file:
+        json.dump(result, file, indent=2)
+    print(json.dumps(result, indent=2))
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
     sub.add_parser("freeze")
+    p = sub.add_parser("plans")
+    p.add_argument("--out", required=True, type=Path)
     g = sub.add_parser("golden")
     g.add_argument("--force", action="store_true")
     s = sub.add_parser("search")
@@ -331,7 +373,8 @@ def main():
     l = sub.add_parser("lookup")
     l.add_argument("--sizes", type=int, nargs="+", default=[256, 1024, 4096, 8192])
     args = ap.parse_args()
-    {"freeze": cmd_freeze, "golden": cmd_golden, "index": cmd_index, "search": cmd_search, "lookup": cmd_lookup}[args.cmd](args)
+    {"freeze": cmd_freeze, "golden": cmd_golden, "index": cmd_index,
+     "search": cmd_search, "lookup": cmd_lookup, "plans": cmd_plans}[args.cmd](args)
 
 
 if __name__ == "__main__":

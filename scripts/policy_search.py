@@ -191,15 +191,19 @@ def score(make, data, idx, table, cache=None):
             tok += e; ms += m
             continue
         pol = make()
+        budget = data.get("max_new_tokens")
         if isinstance(pol, Hybrid):
             inner = pol.make() if pol.make is not None else None
+            plans = data.get("lookup_plans")
             steps = simulate_hybrid(inner, data["match"][i], data["confidence"][i],
                                     data["entropy"][i], data["margin"][i],
                                     prompt=data["prompt_ids"][i], tokens=data["tokens"][i],
-                                    ngram_k=pol.ngram_k)
+                                    ngram_k=pol.ngram_k,
+                                    max_new_tokens=budget,
+                                    lookup_plan=plans[i] if plans is not None else None)
         else:
             steps = simulate(pol, data["match"][i], data["confidence"][i],
-                             data["entropy"][i], data["margin"][i])
+                             data["entropy"][i], data["margin"][i], max_new_tokens=budget)
         e = sum(s.emitted for s in steps)
         m = sum(_cost(s, table) for s in steps)
         if cache is not None:
@@ -213,11 +217,19 @@ def speed(tok, ms):
     return 1000.0 * tok / ms
 
 
-def load(path):
+def load(path, *, prepare_lookup=False):
     z = np.load(path, allow_pickle=True)
     data = {k: z[k] for k in z.files}
+    if "max_new_tokens" in data:
+        data["max_new_tokens"] = int(data["max_new_tokens"])
     if "prompt_ids" not in data:
         data["prompt_ids"] = prompt_ids(data)
+    if len(data["prompt_ids"]) != len(data["tokens"]):
+        raise ValueError("missing prompt IDs for replay")
+    if prepare_lookup:
+        from specaudit import _native
+        data["lookup_plans"] = [_native.lookup_plan(prompt, tokens)
+                                for prompt, tokens in zip(data["prompt_ids"], data["tokens"])]
     return data
 
 
@@ -236,7 +248,7 @@ def prompt_ids(data):
             texts.update({"unseen:%d" % i: q for i, (_, q) in enumerate(QUESTIONS)})
             continue
         count = int((data["workload"] == w).sum())
-        for p in workloads.load(str(w), count, seed=0):
+        for p in workloads.load(str(w), count, seed=int(data.get("seed", 0))):
             texts["%s:%d" % (w, p["index"])] = p["text"]
     out = []
     for pid, plen in zip(data["prompt_id"], data["prompt_len"]):
@@ -254,6 +266,7 @@ def main():
     ap.add_argument("--cost", required=True)
     ap.add_argument("--k-max", type=int, nargs="+", default=[4, 6, 8, 10, 12])
     ap.add_argument("--splits", type=int, default=20)
+    ap.add_argument("--split-seed", type=int, default=0)
     ap.add_argument("--json", default=None)
     ap.add_argument("--no-cache", action="store_true",
                     help="replay every policy in every split (slow; for checking the cache)")
@@ -262,7 +275,12 @@ def main():
                          "tuned on ALL of --positions and scored once on this")
     args = ap.parse_args()
 
-    data = load(args.positions)
+    if args.splits < 1:
+        ap.error("--splits must be positive")
+    from specaudit import _native
+    data = load(args.positions, prepare_lookup=not args.no_cache)
+    print("lookup: %s, split seed: %d" % (
+        "uncached Python" if args.no_cache else _native.backend(), args.split_seed))
     raw = json.loads(Path(args.cost).read_text())
     draft_ms = raw["draft_ms"] if "draft_ms" in raw else raw["drafts"]["pair"]["draft_ms"]
     table = {"draft_ms": draft_ms, "ar_ms": raw["target_ar_ms"],
@@ -296,7 +314,7 @@ def main():
                 fam["PLD alone"]["copy<=%d" % nk] = lambda nk=nk: Hybrid(None, nk)
         for km in kmaxes:
             for t in (0.3, 0.5, 0.7, 0.8, 0.9, 0.95, 0.97):
-                fam["ConfidenceStop"]["tau=%.1f kmax=%d" % (t, km)] = \
+                fam["ConfidenceStop"]["tau=%g kmax=%d" % (t, km)] = \
                     lambda t=t, km=km: ConfidenceStop(t, km)
             for h in (0.3, 0.5, 0.6, 0.7, 0.8, 1.0):
                 fam["SVIP"]["h=%.1f kmax=%d" % (h, km)] = lambda h=h, km=km: SVIPStop(h, km)
@@ -315,14 +333,14 @@ def main():
                     lambda sl=sl, km=km: Hybrid(
                         lambda: CostAwareStop(cal, table, km, MS_TOK[0], sl))
             for t in (0.5, 0.7, 0.8, 0.9, 0.95):
-                fam["copy + ConfidenceStop"]["tau=%.1f kmax=%d" % (t, km)] = \
+                fam["copy + ConfidenceStop"]["tau=%g kmax=%d" % (t, km)] = \
                     lambda t=t, km=km: Hybrid(lambda: ConfidenceStop(t, km))
         for k in ks:
             if k <= max(kmaxes):
                 fam["copy + fixed k"]["k=%d" % k] = lambda k=k: Hybrid(lambda: FixedK(k))
         return fam
 
-    rng = np.random.default_rng(0)
+    rng = np.random.default_rng(args.split_seed)
     by_w = {w: np.flatnonzero(workloads == w) for w in np.unique(workloads)}
     results = {}
     MS_TOK = [None]
@@ -352,16 +370,13 @@ def main():
         row = {"AR": ar_speed(test), "best fixed (train-chosen)": speed(*te_fixed[best_lab][:2]),
                "best fixed (hindsight on test)": speed(*te_fixed[hind_lab][:2]),
                "_fixed_choice": best_lab, "_hind_choice": hind_lab}
-        per_base = te_fixed[best_lab][2]
         for name, fam in families(train).items():
             tr = {lab: speed(*score(f, data, train, table, cache(name, lab))[:2])
                   for lab, f in fam.items()}
             lab = max(tr, key=tr.get)
-            tok, ms, per = score(fam[lab], data, test, table, cache(name, lab))
+            tok, ms, _ = score(fam[lab], data, test, table, cache(name, lab))
             row[name] = speed(tok, ms)
             row["_" + name] = lab
-            row["_per_" + name] = per
-        row["_per_base"] = per_base
         for key, val in row.items():
             results.setdefault(key, []).append(val)
         print("split %2d  fixed %s %.1f  " % (split, best_lab, row["best fixed (train-chosen)"])
@@ -370,22 +385,25 @@ def main():
     print("\nHELD-OUT tokens/sec (mean over %d splits), gain vs best fixed-k chosen on train"
           % args.splits)
     base = np.array(results["best fixed (train-chosen)"])
-    summary = {}
+    summary = {"split_seed": args.split_seed, "splits": args.splits,
+               "max_new_tokens": data.get("max_new_tokens"), "draft_caps": kmaxes,
+               "fixed_choices": results["_fixed_choice"]}
     for key in ("AR", "best fixed (train-chosen)", "best fixed (hindsight on test)") + FAMILIES:
         v = np.array(results[key])
         gain = 100 * (v / base - 1)
         extra = ""
-        if ("_per_" + key) in results:
-            # paired cluster bootstrap over test prompts, pooled over splits
-            lo, hi = boot(results["_per_" + key], results["_per_base"])
-            extra = "  CI [%+.2f%%, %+.2f%%]  choices: %s" % (
-                lo, hi, most_common(results["_" + key]))
+        if key in FAMILIES:
+            # Splits reuse prompts. Report observed variation, not an independent-sample CI.
+            extra = "  split range [%+.2f%%, %+.2f%%]  choices: %s" % (
+                gain.min(), gain.max(), most_common(results["_" + key]))
         summary[key] = {"tok_s": float(v.mean()), "gain_pct": float(gain.mean())}
+        if key in FAMILIES:
+            summary[key].update(choices=results["_" + key], gains_pct=gain.tolist())
         print("  %-32s %7.1f tok/s  %+6.2f%%%s" % (key, v.mean(), gain.mean(), extra))
     print("  fixed-k chosen on train: %s" % most_common(results["_fixed_choice"]))
 
     if args.holdout:
-        hold = load(args.holdout)
+        hold = load(args.holdout, prepare_lookup=not args.no_cache)
         allidx = list(range(n))
         hidx = list(range(len(hold["match"])))
         fixed = fixed_fam()
@@ -407,7 +425,7 @@ def main():
                   for lab, f in fam.items()}
             lab = max(tr, key=tr.get)
             tok, ms, per = score(fam[lab], hold, hidx, table)
-            lo, hi = boot([per], [base_per])
+            lo, hi = boot(per, base_per)
             v = speed(tok, ms)
             wins = sum((a[0] / a[1]) > (b[0] / b[1]) for a, b in zip(per, base_per))
             summary["holdout"][name] = {"choice": lab, "tok_s": v, "gain_pct": 100 * (v / base - 1),
@@ -429,9 +447,10 @@ FITTED = ("CostAware (ours)", "copy + CostAware (ours)")
 
 
 def boot(per_policy, per_base, n=2000, seed=1):
-    """Paired cluster bootstrap over test prompts, one split's worth at a time (split 0)."""
+    """Paired cluster bootstrap over independent holdout prompts."""
     rng = np.random.default_rng(seed)
-    a = np.array(per_policy[0]); b = np.array(per_base[0])
+    a = np.array(per_policy)
+    b = np.array(per_base)
     m = len(a)
     out = []
     for _ in range(n):

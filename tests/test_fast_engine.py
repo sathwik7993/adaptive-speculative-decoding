@@ -191,6 +191,78 @@ class TestFastDecoding(unittest.TestCase):
         # Same model on both sides: every draft is kept, so 4 + 1 tokens per step.
         self.assertTrue(all(s.accepted == s.k == 4 for s in res.steps[:-1]))
 
+    def test_budget_caps_both_proposal_sources(self):
+        from specaudit.controller import FixedK
+        from specaudit.fast_engine import fast_generate
+        from specaudit.policy_sim import simulate
+        for n in (1, 2, 4, 7, 13):
+            result = fast_generate(self.draft, self.target, self.ids, FixedK(4), n,
+                                   self.eos, copy_k=6)
+            self.assertEqual(result.tokens, self.ref[:n])
+            for step in result.steps:
+                self.assertLessEqual(step.k, n - step.start - 1)
+            if n == 2:
+                self.assertEqual(result.draft_calls, 0)
+                self.assertEqual(result.steps[0].source, "plain")
+            fixed = fast_generate(self.draft, self.target, self.ids, FixedK(4), n, self.eos)
+            ones = [1] * n
+            replay = simulate(FixedK(4), ones, ones, ones, ones, max_new_tokens=n)
+            self.assertEqual(fixed.steps, replay[1:])
+            self.assertEqual(fixed.draft_calls, sum(s.k for s in replay))
+            self.assertEqual(fixed.target_calls, len(replay))
+
+    def test_fused_draft_prefill_is_verified_and_skips_one_decode_call(self):
+        from specaudit.controller import FixedK
+        from specaudit.fast_engine import GraphModel, fast_autoregressive, fast_generate
+        d = GraphModel(self.model, max_len=512, widths=(1, 2, 4), buckets=(128,),
+                       reduce="confidence", graph_prompt=True)
+        d.prefill(self.ids)
+        d.warm_prompts()
+        for n in (97, 32, 7, 33, 127, 128, 129):
+            ids = self.ids.repeat(1, 20)[:, :n]
+            expected = fast_autoregressive(self.target, ids, 7).tokens
+            result = fast_generate(d, self.target, ids, FixedK(2), 7)
+            self.assertEqual(result.tokens, expected, n)
+            self.assertEqual(result.draft_calls, sum(s.k for s in result.steps) - int(n < 128))
+
+    def test_padded_graph_prefill_replaces_old_prefix_across_chunks(self):
+        from specaudit.fast_engine import GraphModel
+        d = GraphModel(self.model, max_len=512, widths=(1, 32),
+                       buckets=(128,), reduce="confidence")
+        d.prefill(self.ids)
+        d.step(0, [7] * 32)
+        for n in (65, 32, 15, 129):
+            ids = self.ids.repeat(1, 12)[:, :n]
+            d.prefill(ids)
+            expected = d.step(n, [5]).tolist()
+            d.step(0, [13] * 32)
+            d.prefill_draft(ids, ids[0].tolist())
+            actual = d.step(n, [5]).tolist()
+            self.assertEqual(actual[0], expected[0])
+            self.assertAlmostEqual(actual[1], expected[1], delta=0.02)
+
+    def test_confidence_only_graph_matches_target_and_refuses_margin(self):
+        from specaudit.controller import ConfidenceStop
+        from specaudit.fast_engine import GraphModel, fast_generate
+        d = GraphModel(self.model, max_len=512, widths=(1, 2, 4),
+                       buckets=(512,), reduce="confidence")
+        result = fast_generate(d, self.target, self.ids, ConfidenceStop(.8, 4),
+                               48, self.eos, copy_k=6)
+        self.assertEqual(result.tokens, self.ref)
+        with self.assertRaises(ValueError):
+            fast_generate(d, self.target, self.ids, ConfidenceStop(.8, 4, signal="margin"),
+                          48, self.eos)
+
+    def test_eager_target_and_graphed_draft_rollback(self):
+        from specaudit.controller import FixedK
+        from specaudit.fast_engine import EagerTarget, fast_autoregressive, fast_generate
+        target = EagerTarget(self.model, 4)
+        ids = self.ids.cuda()
+        plain = fast_autoregressive(target, ids, 24, self.eos)
+        result = fast_generate(CorruptDraft(self.draft), target, ids, FixedK(4), 24, self.eos)
+        self.assertEqual(result.tokens, plain.tokens)
+        self.assertTrue(any(s.accepted < s.k for s in result.steps))
+
     def test_adaptive_with_rejections_matches_the_target_alone(self):
         from specaudit.controller import ConfidenceStop
         from specaudit.fast_engine import fast_generate

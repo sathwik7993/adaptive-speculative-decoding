@@ -87,6 +87,7 @@ class TestSearchCacheEndToEnd(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             for name, n, seed in (("pos", 16, 0), ("hold", 6, 1)):
                 data = corpus(n_prompts=n, length=50, seed=seed)
+                data["max_new_tokens"] = np.array(50)
                 data["workload"] = np.array(["a", "b"] * (n // 2))
                 np.savez(Path(d) / (name + ".npz"), **data)
             (Path(d) / "cost.json").write_text(json.dumps(

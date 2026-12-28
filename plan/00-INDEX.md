@@ -2,7 +2,11 @@
 
 **Adaptive Speculative Decoding for Efficient LLM Inference: Auditing Draft-Side Acceptance Signals**
 B.Tech (AI&ML) final year · CMR College of Engineering & Technology
-Planning started 21 August 2026 · Implementation at zero · Literature study complete
+Planning started 21 August 2026 · Working laptop demo · Cross-pair audit in progress
+
+**Start with the [17 December update](15-december-update.md)** for the current results,
+January review tasks and proposed paper scope. The original design remains below for
+comparison with the work completed.
 
 ---
 
@@ -21,9 +25,12 @@ Planning started 21 August 2026 · Implementation at zero · Literature study co
 | [`09-data-api-uml.md`](09-data-api-uml.md) | 7 — trace schema, interfaces, diagrams | **Done** |
 | [`10-roadmap.md`](10-roadmap.md) | 8 — milestones M0–M9 with gates | **Done** |
 | [`11-risks.md`](11-risks.md) | 9 — risk register + feasibility verdict | **Done** |
-| [`12-revised-plan-january.md`](12-revised-plan-january.md) | — **revised scope and schedule (supersedes `10`)** | **Current** |
+| [`12-revised-plan-january.md`](12-revised-plan-january.md) | Degree and paper schedule, superseding `10` | August baseline |
+| [`13-e0-results.md`](13-e0-results.md) | Initial signal analysis | Results |
+| [`14-m2-cost-ratio.md`](14-m2-cost-ratio.md) | Draft and target cost measurements | Results |
+| [`15-december-update.md`](15-december-update.md) | Evidence review and remaining work | **Current plan** |
 
-**All nine phases complete.** Planning is finished; implementation begins at M0.
+## Original planning record
 
 > **⚠ Revised 26 August 2026.** Scope and schedule are now set by
 > [`12-revised-plan-january.md`](12-revised-plan-january.md) — solo at ~12 h/week, **degree scope by January,

@@ -58,7 +58,42 @@ class TestSimulate(unittest.TestCase):
 
 
 class TestHybrid(unittest.TestCase):
+    def test_invalid_plan_cannot_stall_replay(self):
+        from specaudit.policy_sim import simulate_hybrid
+        for limit, entry in [(-1, (0, 0)), (8, (-1, -1)), (8, (0, 1)), (8, (9, 0))]:
+            with self.assertRaises(ValueError):
+                simulate_hybrid(None, **sig(), tokens=MATCH, prompt=[], ngram_k=limit,
+                                lookup_plan=[entry] * len(MATCH))
+
+    def test_budget_reserves_a_target_token_but_early_eos_does_not(self):
+        from specaudit.policy_sim import simulate_hybrid
+        from specaudit import _native
+        short = sig([1, 1], [1, 1])
+        for limit, expected in [(2, 0), (8, 1)]:
+            steps = simulate(FixedK(3), **short, max_new_tokens=limit)
+            self.assertEqual([s.k for s in steps], [0, expected])
+            prompt, tokens = [1, 1, 1], [1, 1]
+            for plan in (None, _native.lookup_plan(prompt, tokens)):
+                hybrid = simulate_hybrid(FixedK(3), **short, prompt=prompt, tokens=tokens,
+                                         lookup_plan=plan, max_new_tokens=limit)
+                self.assertEqual([s.k for s in hybrid], [0, expected])
+                self.assertEqual(hybrid[-1].source, "copy" if expected else "plain")
+
     """Prompt-lookup steps first, the draft model only when the context offers no copy."""
+
+    def test_precomputed_lookup_agrees_at_every_possible_step_start(self):
+        from specaudit import _native
+        from specaudit.ngram import lookup
+        prompt = [1, 2, 3, 1, 2]
+        tokens = [3, 1, 2, 8, 1, 2, 3, 1, 2, 3, 1, 2]
+        plan = _native.lookup_plan(prompt, tokens)
+        self.assertEqual(len(plan), len(tokens))
+        for i, (length, accepted) in enumerate(plan):
+            for k in (1, 4, 8, 12):
+                copy = lookup(prompt + tokens[:i], k=k)[:len(tokens) - i]
+                agree = next((j for j, token in enumerate(copy)
+                              if token != tokens[i + j]), len(copy))
+                self.assertEqual((min(k, length), min(k, accepted)), (len(copy), agree))
 
     def test_a_copy_step_is_taken_when_the_context_repeats(self):
         from specaudit.policy_sim import simulate_hybrid

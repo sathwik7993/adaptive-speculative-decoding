@@ -24,7 +24,9 @@ for p in (ROOT, ROOT / "scripts"):
     if str(p) not in sys.path:
         sys.path.insert(0, str(p))
 
-from app.demo_core import FastDemo, fast_segments        # noqa: E402
+from app.demo_core import MAX_DRAFT, FastDemo, encode, fast_segments        # noqa: E402
+from specaudit import _native
+from scripts.eval_report import compare_reference, diagnostics, read_benchmark, report
 from specaudit.controller import ConfidenceStop, FixedK  # noqa: E402
 
 PAIR = "laptop"
@@ -58,7 +60,7 @@ st.set_page_config(page_title="Adaptive Speculative Decoding", page_icon="⚡",
 def load_engine():
     from collect_traces import PAIRS
     from specaudit.loading import load_pair
-    demo = FastDemo(load_pair(*PAIRS[PAIR]))
+    demo = FastDemo(load_pair(*PAIRS[PAIR]), confidence_only=True)
     demo.warm()
     return demo
 
@@ -97,59 +99,73 @@ st.markdown("""
 st.title("⚡ Adaptive Speculative Decoding")
 st.caption("A small model drafts words, the big model checks them all in one pass. Our "
            "controller decides **how many** words to draft at every step - using only "
-           "the small model's own confidence - and the answer never changes.")
+           "the small model's own confidence. Each answer is checked against the target.")
 
 best = chosen()
 with st.sidebar:
     st.header("Settings")
     st.markdown("**Model pair** (this laptop's GPU)  \nDraft: Qwen2.5-0.5B (int4)  \n"
                 "Target: Qwen2.5-1.5B (int4)  \nEngine: CUDA graphs")
-    max_new = st.slider("Words to generate (tokens)", 32, 256, 128, 32)
-    fixed_k = st.slider("Fixed k (the usual method)", 1, 8, int(best["fixed_k"]),
+    max_new = st.slider("Maximum output tokens", 32, 256, 128, 32)
+    fixed_k = st.slider("Fixed k (the usual method)", 1, MAX_DRAFT, int(best["fixed_k"]),
                         help="Best fixed k found on training prompts, by default.")
     tau = st.slider("Our controller: confidence threshold", 0.1, 0.9, float(best["tau"]),
                     0.05, help="Keep drafting while the small model is at least this sure.")
-    k_max = st.slider("Our controller: longest draft", 2, 12, int(best["k_max"]))
-    use_copy = st.checkbox("Also copy from the context (prompt lookup)", value=True,
+    k_max = st.slider("Our controller: longest draft", 1, MAX_DRAFT, int(best["k_max"]))
+    use_copy = st.checkbox("Prompt lookup for both methods", value=False,
                            help="If the answer is repeating text it has already seen, "
                                 "propose that text for free - no small-model call.")
 
 live, unseen, measured, correct, how = st.tabs(
-    ["🔴 Live demo", "🧪 30 unseen questions", "📊 Measured on T4 GPU", "✅ Correctness",
+    ["🔴 Live demo", "🧪 30 unseen questions", "📊 T4 estimate", "✅ Correctness",
      "💡 How it works"])
 
 # --------------------------------------------------------------------------------------
 with live:
     choice = st.selectbox("Pick an example, or type any question below", EXAMPLES)
     question = st.text_area("Question", choice, height=90)
+    if use_copy:
+        st.caption("Lookup backend · " + _native.backend())
     go = st.button("Run: normal vs fixed k vs adaptive", type="primary")
 
     if go and question.strip():
         demo = load_engine()
         copy_k = int(best["copy_k"]) if use_copy else 0
-        arms = {"Fixed k = %d" % fixed_k: (lambda: FixedK(fixed_k), 0),
+        arms = {"Fixed k = %d" % fixed_k: (lambda: FixedK(fixed_k), copy_k),
                 "Adaptive (ours)": (lambda: ConfidenceStop(tau, k_max), copy_k)}
         with st.spinner("Decoding three ways on the GPU..."):
             ids, runs = demo.run(question, arms, max_new_tokens=max_new)
-        st.session_state["last"] = runs
+        removed = encode(demo.tok, question).shape[1] - ids.shape[1]
+        st.session_state["last_eval"] = (runs, removed, fixed_k, tau, k_max, copy_k, max_new, question)
 
-    if "last" in st.session_state:
-        runs = st.session_state["last"]
+    if "last_eval" in st.session_state:
+        runs, removed, k, threshold, cap, lookup, limit, prompt = st.session_state["last_eval"]
+        st.caption(f"Last run · fixed k = {k} · threshold {threshold:.2f} · draft cap {cap} · "
+                   f"lookup {lookup or 'off'} · output limit {limit} tokens")
+        if prompt != question:
+            st.info("The question has changed since the last run.")
+        if removed:
+            st.warning(f"The engine trimmed {removed} tokens from the start of the prompt.")
         demo = load_engine()
         tok = demo.tok
         plain, fixed, adapt = runs
         show = {"identical": st.success, "tie": st.info, "length": st.warning,
                 "defect": st.error}
-        show[adapt.level]("**Output check (adaptive vs big model alone):** "
-                          + adapt.message)
+        for run in (fixed, adapt):
+            show[run.level](f"**Output check · {run.name}**  {run.message}")
 
         m = st.columns(4)
-        m[0].metric("Normal decoding", "%.0f words/s" % plain.tokens_per_second)
-        m[1].metric(fixed.name, "%.0f words/s" % fixed.tokens_per_second,
-                    "%.2fx" % fixed.speedup)
-        m[2].metric("Adaptive (ours)", "%.0f words/s" % adapt.tokens_per_second,
-                    "%.2fx" % adapt.speedup)
-        m[3].metric("Ours vs fixed k", "%+.1f%%" % (100 * (adapt.speedup / fixed.speedup - 1)))
+        m[0].metric("Normal decoding", "%.0f tokens/s" % plain.tokens_per_second)
+        for col, run in zip(m[1:3], (fixed, adapt)):
+            if run.tokens == plain.tokens:
+                col.metric(run.name, "%.0f tokens/s" % run.tokens_per_second,
+                           "%.2fx" % run.speedup)
+            else:
+                col.metric(run.name, "Invalid output")
+        if fixed.tokens == adapt.tokens == plain.tokens:
+            m[3].metric("Adaptive vs fixed k", "%+.1f%%" % (100 * (fixed.seconds / adapt.seconds - 1)))
+        else:
+            m[3].metric("Adaptive vs fixed k", "Invalid output")
 
         st.subheader("Adaptive output, step by step")
         st.markdown('<span class="kept">green</span> = drafted by the small model, kept '
@@ -170,8 +186,9 @@ with live:
             st.subheader("The three runs")
             st.dataframe(pd.DataFrame({
                 "method": [r.name for r in runs],
-                "words/s (this laptop)": ["%.1f" % r.tokens_per_second for r in runs],
-                "speed-up": ["%.2fx" % r.speedup for r in runs],
+                "tokens/s (this laptop)": ["%.1f" % r.tokens_per_second for r in runs],
+                "speed-up": ["%.2fx" % r.speedup if r.tokens == plain.tokens else "Invalid output"
+                             for r in runs],
                 "big-model calls": [r.target_calls for r in runs],
                 "small-model calls": [r.draft_calls for r in runs],
                 "same answer": ["-"] + [SAME[r.level] for r in runs[1:]],
@@ -183,23 +200,78 @@ with live:
 
 # --------------------------------------------------------------------------------------
 with unseen:
-    st.subheader("Thirty questions the controller was never tuned on")
-    f = RESULTS / "unseen_bench.json"
-    if f.exists():
-        bench = json.loads(f.read_text(encoding="utf-8"))
+    st.subheader("Saved laptop evaluations")
+    @st.cache_data(show_spinner=False, max_entries=32)
+    def saved_run(path, modified):
+        return read_benchmark(path)
+
+    files = {}
+    for path in sorted(RESULTS.glob("*.json")):
+        try:
+            data = saved_run(path, path.stat().st_mtime_ns)
+        except OSError:
+            continue
+        if data and data["pair"] == "laptop":
+            if (data.get("reference_check", {}).get("error") or
+                    data.get("reference_check", {}).get("different_indices")):
+                st.warning(f"{path.stem} failed its reference check. Speed results withheld.")
+                continue
+            files[path.stem] = data
+    reference = files.get("december_controller")
+    if reference:
+        for key, candidate in list(files.items()):
+            if (candidate is reference or "trials" not in candidate["rows"][0]
+                    or candidate["tokens"] != reference["tokens"]
+                    or len(candidate["rows"]) != len(reference["rows"])):
+                continue
+            try:
+                check = compare_reference(candidate, reference)
+            except ValueError:
+                st.warning(f"{key} uses different settings and needs its own reference check.")
+                del files[key]
+                continue
+            if check["different_indices"]:
+                st.warning(f"{key} changed target answers on "
+                           f"{len(check['different_indices'])} questions. Speed results withheld.")
+                del files[key]
+    if files:
+        labels = sorted(files, key=lambda key: (files[key].get("started_utc", ""),
+                                                files[key].get("graph_prefill", False),
+                                                files[key]["repeats"]), reverse=True)
+        selected = st.selectbox("Saved evaluation", labels)
+        f = RESULTS / (selected + ".json")
+        bench = files[selected]
+        if check := bench.get("reference_check"):
+            st.caption(f"Plain answers matched {check['file']} on "
+                       f"{check['same']}/{check['questions']} questions.")
+        st.caption(f"{bench['pair']} · {len(bench['rows'])} questions · {bench['tokens']} tokens maximum · "
+                   f"{bench['repeats']} repeat(s) · {bench.get('backend', 'historical run')}")
         rows = []
         for r in bench["rows"]:
             row = {"type": r["kind"], "question": r["question"][:70]}
             for name, a in r["arms"].items():
-                row[name] = "%.2fx%s" % (a["speedup"], "" if a["level"] in
-                                         ("identical", "tie") else " (!)")
+                row[name] = "%.3f×" % a["speedup"] if a["level"] == "identical" else a["level"]
             rows.append(row)
         s = bench["summary"]
         cols = st.columns(len(s))
         for col, (name, v) in zip(cols, s.items()):
-            col.metric(name, "%.2fx" % v["geo_mean_speedup"],
+            ratio = v["geo_mean_speedup"]
+            col.metric(name, "%.3f×" % ratio if ratio is not None else "Invalid output",
                        "same answer %d/%d" % (v["same"], len(bench["rows"])))
         st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
+        paired = report(bench)
+        if paired:
+            st.subheader("Which change saved time?")
+            st.dataframe(pd.DataFrame(paired).round(2), hide_index=True, width="stretch")
+            st.caption("Positive gains mean faster generation. The 95% intervals resample "
+                       "questions and do not capture timing variation between repeats.")
+        if detail := diagnostics(bench):
+            with st.expander("Model calls and variation across repeats"):
+                st.dataframe(pd.DataFrame(detail).round(3), hide_index=True, width="stretch")
+                st.caption("Calls are totals across questions, averaged over repeats. Target "
+                           "counts include prompt processing. Draft counts start after the prompt. "
+                           "Each repeat ratio compares with plain decoding across all questions. "
+                           "The slowest ratio shows the worst individual question.")
         st.caption("Source: %s (scripts/fast_bench.py). Speed-up is against normal "
                    "decoding on the same engine; geometric mean over questions."
                    % f.relative_to(ROOT))
@@ -209,16 +281,16 @@ with unseen:
 
 # --------------------------------------------------------------------------------------
 with measured:
-    st.subheader("Real speed-up, measured on a Kaggle T4 GPU")
+    st.subheader("Fixed-k estimate from Kaggle T4 measurements")
     st.markdown("Qwen2.5-0.5B draft with Qwen2.5-7B (INT8) target, greedy, k = 4. "
-                "Intervals are 95% cluster bootstrap over prompts.")
+                "Estimated from accepted tokens and call costs. The 95% intervals resample prompts.")
     k1, k2, k3 = st.columns(3)
-    k1.metric("Speed-up over normal decoding", "1.70x", "95% CI 1.61 - 1.78")
+    k1.metric("Estimated speed-up", "1.70x", "95% CI 1.61 - 1.78")
     k2.metric("Measured cost ratio c", "0.201")
     k3.metric("Output equivalence (G1)", "100%", "tie-adjusted, 8/8 prompts")
     st.dataframe(pd.DataFrame({
         "workload": ["HumanEval (code)", "MATH", "GSM8K", "MT-Bench (chat)"],
-        "words per big call": [3.90, 3.68, 3.43, 2.80],
+        "tokens per target call": [3.90, 3.68, 3.43, 2.80],
         "speed-up": [1.947, 1.835, 1.712, 1.398],
         "95% CI": ["1.83 - 2.06", "1.71 - 1.97", "1.62 - 1.81", "1.24 - 1.58"],
     }), hide_index=True, width="stretch")

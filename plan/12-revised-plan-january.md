@@ -1,5 +1,8 @@
 # 12 — Revised Plan: Degree Scope by January
 
+**17 December 2026.** The controller and dashboard are running. Use the
+[December plan](15-december-update.md) for the remaining schedule and review criteria.
+
 **Written 26 August 2026.** Supersedes the M0–M9 schedule in [`10-roadmap.md`](10-roadmap.md).
 **Supersedes because:** the original roadmap was written without a stated time budget. The actual
 budget is **solo, ~12 h/week**, and the college requires the working project first with the

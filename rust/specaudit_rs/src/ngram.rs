@@ -53,6 +53,19 @@ pub struct NgramIndex {
 }
 
 impl NgramIndex {
+    fn continuation(&self) -> &[i64] {
+        let size = self.seq.len();
+        for (j, starts) in self.starts.iter().enumerate().rev() {
+            let n = self.n_min + j;
+            if n < size {
+                if let Some(&start) = starts.get(&self.seq[size - n..]) {
+                    return &self.seq[start + n..];
+                }
+            }
+        }
+        &[]
+    }
+
     fn push(&mut self, t: i64) {
         let i = self.seq.len(); // t lands at i, so n-grams ending at i-1 now have a
         self.seq.push(t); //       token after them
@@ -104,25 +117,27 @@ impl NgramIndex {
     /// suffix of length n_max..n_min; empty if there is none. Same as `lookup(seq, k)`.
     #[pyo3(signature = (k=8))]
     fn propose(&self, k: usize) -> Vec<i64> {
-        let size = self.seq.len();
-        if size == 0 {
-            return Vec::new();
-        }
-        let top = (self.n_min + self.starts.len()).saturating_sub(1).min(size - 1);
-        let mut n = top;
-        while n >= self.n_min {
-            let suffix = &self.seq[size - n..];
-            if let Some(&s) = self.starts[n - self.n_min].get(suffix) {
-                let from = s + n;
-                let to = from.saturating_add(k).min(size); // k may be up to usize::MAX
-                return self.seq[from..to].to_vec();
-            }
-            n -= 1;
-        }
-        Vec::new()
+        let copy = self.continuation();
+        copy[..k.min(copy.len())].to_vec()
     }
 
     fn __len__(&self) -> usize {
         self.seq.len()
     }
+}
+
+/// Offline only. All stopping policies see the same committed prefix at position i.
+/// Record the available continuation and how much agrees before inserting token i.
+#[pyfunction]
+pub fn lookup_plan(prompt: Vec<i64>, tokens: Vec<i64>) -> PyResult<Vec<(usize, usize)>> {
+    let mut index = NgramIndex::new(prompt, 4, 2)?;
+    let mut plan = Vec::with_capacity(tokens.len());
+    for (i, &token) in tokens.iter().enumerate() {
+        let copy = index.continuation();
+        let remaining = &tokens[i..];
+        let accepted = copy.iter().zip(remaining).take_while(|(a, b)| a == b).count();
+        plan.push((copy.len().min(remaining.len()), accepted));
+        index.push(token);
+    }
+    Ok(plan)
 }

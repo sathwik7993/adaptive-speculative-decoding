@@ -301,16 +301,16 @@ relative to whichever target checks.
 - 30 **unseen** questions written later, never used for tuning: facts, essays, jokes, code,
   maths, reasoning, translation, Hindi, Telugu, chat.
 
-### 5.2 The exact simulator (`specaudit/policy_sim.py`)
+### 5.2 The simulator (`specaudit/policy_sim.py`)
 
 At T = 0 the output does not depend on k. So for every position we record: the draft's
 guess, its confidence/entropy/margin, and whether it matches the target's token. From that
-record we can replay **any** controller exactly, without the GPU, and add up the measured
-costs. This let us test many policies and many settings quickly.
+record we can replay candidate stopping rules on CPU and add up measured call costs.
 
 **Validated against the real engine** (`tier_l_results/fast_engine/validate_sim.json`),
-30 unseen questions: identical text 30/30; target calls 1,194 live vs 1,193 simulated
-(fixed k = 4) and 937 vs 940 (adaptive). Within 2%.
+30 questions gave identical text for both tested methods. Target calls were 1,194 live
+vs 1,193 simulated for fixed k = 4 and 937 vs 940 for threshold 0.5, cap 8.
+The adaptive step sequences differed on all 30. Validation of the demo settings is open.
 
 ### 5.3 Fair comparison rules
 
@@ -318,8 +318,9 @@ costs. This let us test many policies and many settings quickly.
   **10 random splits**, stratified by workload.
 - **Best fixed k is re-chosen on the same training half**, so the baseline is as strong as
   possible.
-- **95% confidence interval:** paired **cluster bootstrap over prompts** (resample whole
-  prompts, not steps, because steps inside one answer are not independent).
+- **Uncertainty:** the search log's bootstrap intervals cover split zero only.
+  The table below reports ten-split means. The [December plan](plan/15-december-update.md)
+  gives paired intervals for the saved laptop timings.
 - **Real timing:** all methods on the same engine, CUDA graphs recorded before timing,
   untimed warm-up, each method twice in rotated order, one GPU job at a time, charger in.
 - **Output check:** every speculative answer compared token-for-token with the target alone.
@@ -331,21 +332,23 @@ costs. This let us test many policies and many settings quickly.
 | Method | tokens/s | vs best fixed k (k=2) |
 |---|---|---|
 | Best fixed k = 2 | 170.6 | 0% |
-| ConfidenceStop | 182.4 | **+6.87%** [+6.29, +7.33] |
+| ConfidenceStop | 182.4 | **+6.87%** |
 | SVIP | 182.6 | +7.04% |
 | AdaEDL | 182.7 | +7.05% |
-| CostAware (ours) | 182.6 | +7.03% [+6.54, +7.50] |
-| copy + ConfidenceStop (**demo**) | 194.3 | **+13.88%** [+11.88, +15.11] |
+| CostAware (ours) | 182.6 | +7.03% |
+| copy + ConfidenceStop (**demo**) | 194.3 | **+13.88%** |
 | copy + CostAware (ours) | 194.2 | +13.81% |
 
-All stopping rules are statistically tied. **The gain comes from stopping at the right
-moment, not from a special formula.** Our extra is the copy combination and the honest
-evaluation.
+The four adaptive rules without copying show similar average gains. The demo uses
+ConfidenceStop because the threshold is simple to explain and needs no fitted model.
 
 **Unseen 30 questions, simulated:** CostAware +7.05% (faster on 28/30),
 copy + ConfidenceStop +12.43%.
 
-**Real wall-clock on laptop, 30 unseen questions, 128 tokens**
+**October wall-clock on laptop, 30 unseen questions, 128 tokens**
+
+The [evaluation log](EVALS.md) has the December reruns, exact output checks
+and a comparison of draft prompt processing methods.
 (`tier_l_results/fast_engine/unseen_bench.json`):
 
 | Method | speed-up over normal decoding | same answer |
@@ -355,10 +358,12 @@ copy + ConfidenceStop +12.43%.
 | **Adaptive (tau 0.8, k ≤ 4)** | **1.135x** | 30/30 |
 | **Adaptive + copy** | **1.152x** | 30/30 |
 
-Adaptive is ~4.4% faster than best fixed k in real time (~6% with copy), and wins on 24/30.
+Adaptive beats fixed k by 4.42% with lookup off (24/30 wins) and by 4.02% with
+lookup on for both (26/30 wins). The combined comparison gains 5.98% over fixed
+without lookup.
 
 **T4 GPU, Qwen 0.5B → 7B INT8, best fixed k** (`m2_results/`, audits):
-c = **0.201**, speed-up **1.70x** [1.61, 1.78] pooled. GSM8K 1.71x, MATH 1.84x,
+c = **0.201**, modeled improvement **1.70x** [1.61, 1.78] pooled. GSM8K 1.71x, MATH 1.84x,
 HumanEval 1.95x, MT-Bench 1.40x (chat is hardest).
 
 **Correctness:** 120/120 speculative answers identical. Verify-path vs one-at-a-time
@@ -379,7 +384,7 @@ target step time.
 - **Speed-up ≈ E / (1 + c·k)**
 
 Example, T4: α = 0.8, c = 0.2, k = 4 → E = 3.36, cost = 1.8 → **~1.87x** predicted;
-measured 1.70x (verify is a bit more than one pass at INT8).
+using measured tokens per step and verification cost gives 1.70x.
 Example, laptop: α = 0.8, c = 0.5, k = 2 → E = 2.44, cost = 2.0 → **~1.22x**; measured ~1.1x.
 
 What this teaches:
@@ -419,13 +424,14 @@ engine the difference measured **0.0**, so this does not happen in the demo.
 **Q: What is new in your work?**
 A: (1) We audited which draft-side signal actually predicts acceptance before using it.
 (2) A training-free per-step controller, compared against the **best fixed k**, not k = 4.
-(3) Combining adaptive drafting with copy drafting, which doubles the gain.
+(3) Measuring how prompt lookup affects fixed and adaptive drafting.
 (4) An engine that makes speculation work on a 4 GB laptop GPU (62 → 7.3 ms per step).
 (5) Output proven identical: 120/120 answers, logits difference 0.0.
 
 **Q: Your gain is only 4–7%. Why?**
-A: On the laptop c = 0.50, so speculation itself is capped at ~1.1–1.2x. The oracle ceiling
-is ~19%; we get about a third. Gain rises with smaller c, which is why the T4 gives 1.70x.
+A: On the laptop a draft step costs half a target step. The fixed policy already
+captures some of the benefit. Adapting k adds 4.42% over fixed k on the 30 questions
+with lookup off. The T4's 1.70× compares fixed k against plain decoding.
 
 **Q: Why not just use k = 4 like everyone?**
 A: On our laptop k = 4 is slower than k = 2. Comparing with k = 4 would inflate our gain.
@@ -441,9 +447,11 @@ A: The strongest predictor (`p_target / p_draft`) needs the big model to have ru
 which defeats the purpose. Among draft-side signals, confidence, margin and entropy are
 equally good (≈ ±0.47 correlation), so we use the simplest.
 
-**Q: Why are simulated (+7%) and real (+4.4%) gains different?**
-A: Each drafted token needs a small CPU–GPU sync (to read the token and confidence for the
-stop decision). The simulator does not charge it. Step and token counts match within 2%.
+**Q: How close is the simulator to laptop timings?**
+A: On the same 30 questions with a 128-token limit and lookup off, replay predicts
+5.99% over fixed k and the laptop records 4.42%. Adding lookup to adaptive gives
+4.90% in replay and 1.50% on the laptop. We still need to measure synchronization
+and draft cache catch-up to explain the gap.
 
 **Q: Why int4 on the laptop and INT8 on T4?**
 A: tinygemm int4 needs sm80+ (laptop RTX 3050 is sm86, T4 is sm75). bitsandbytes NF4 on the

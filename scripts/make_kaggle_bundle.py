@@ -41,6 +41,18 @@ import zipfile
 # is exactly trap #23 - a session lost whole to one un-bundled file dying with
 # ModuleNotFoundError after every model had already downloaded.
 FILES = [
+    "scripts/kaggle_benchmark.py",
+    "app/__init__.py",
+    "app/demo_core.py",
+    "scripts/fast_bench.py",
+    "scripts/eval_report.py",
+    "scripts/unseen_questions.py",
+    "specaudit/int4.py",
+    "specaudit/controller.py",
+    "specaudit/_native.py",
+    "specaudit/ngram.py",
+    "specaudit/fast_engine.py",
+    "specaudit/policy_sim.py",
     "specaudit/__init__.py",
     "specaudit/sampling.py",
     "specaudit/draft.py",
@@ -69,6 +81,7 @@ FILES = [
 # one thing that cannot be edited on the machine, so an entry point that is a typo
 # should fail at BUILD time on a laptop, not at run time on a paid GPU.
 SESSIONS = {
+    "benchmark": "scripts/kaggle_benchmark.py",
     "m2": "scripts/kaggle_m2_session.py",
     "collect": "scripts/kaggle_collect_session.py",
 }
@@ -115,7 +128,7 @@ if not os.environ.get("HF_TOKEN"):
 print()
 
 subprocess.run([sys.executable, "-u", {session!r}] + {session_args!r},
-               env={{**os.environ, "PYTHONPATH": "/kaggle/working"}})
+               env={{**os.environ, "PYTHONPATH": "/kaggle/working"}}, check=True)
 '''
 
 
@@ -125,6 +138,8 @@ def cell_text(root, session_args=(), session="m2"):
         raise SystemExit("unknown session %r; choose from %s"
                          % (session, ", ".join(sorted(SESSIONS))))
     entry = SESSIONS[session]
+    if session == "benchmark":
+        session_args = ["--pair", "headline", "--out", "t4_benchmark.json", *session_args]
     if entry not in FILES:
         raise SystemExit("session %r runs %s, which is NOT in FILES - it would not be "
                          "bundled and the cell would die with ModuleNotFoundError "
@@ -162,7 +177,7 @@ def main():
                          "(sequential, one process on the GPU, trap #9); 'collect' is "
                          "the headline-pair trace collection, which is not a timing "
                          "measurement and may use the GPU freely.")
-    ap.add_argument("--session-args", nargs="*", default=[],
+    ap.add_argument("--session-args", nargs=argparse.REMAINDER, default=[],
                     help="arguments passed through to the session script, "
                          "e.g. --session-args --env-only")
     args = ap.parse_args()

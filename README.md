@@ -7,10 +7,10 @@ small *draft* model proposes several tokens. The large *target* model then check
 them in a single forward pass and keeps the longest correct prefix. The number of tokens
 drafted per step (**k**) is usually fixed.
 
-This project chooses **k** at every step instead. It does so with a controller that reads
-only the draft model's own confidence. The acceptance rule is standard modified
-rejection sampling and is never changed. So the output is identical to the target model
-decoding alone, and a poor choice of k can only cost time, never correctness.
+This project chooses **k** at every step using the draft model's confidence.
+The target still decides which tokens to keep. The greedy demo checks token IDs
+against the target decoding alone. For sampling, modified rejection sampling
+preserves the target distribution.
 
 The project has three parts:
 
@@ -21,21 +21,29 @@ The project has three parts:
 
 ## Results
 
+See the [evaluation log](EVALS.md) for timing conditions, saved runs and reproduction commands.
+
+On 28 December the [draft prompt optimization](tier_l_results/fast_engine/dec28_fused_draft.json)
+reached **1.178×** plain decoding without lookup and **1.209×** with lookup
+in a single pass over 30 regression questions. All 90 speculative answers
+matched the saved target output. The three-repeat controller result and
+the earlier four-method comparison remain in the evaluation log.
+
 | Measurement | Result | Source |
 |---|---|---|
-| Improvement factor over plain decoding, Kaggle T4 (Qwen2.5 0.5B → 7B, int8), k = 4, four workloads pooled | **1.70x** [1.61, 1.78] (MT-Bench alone: 1.40) | [`docs/audits/workloads-nfr3-2026-08-28.md`](docs/audits/workloads-nfr3-2026-08-28.md) |
+| Modeled improvement from measured T4 costs and acceptance (Qwen2.5 0.5B → 7B, int8), fixed k = 4, four workloads pooled | **1.70x** [1.61, 1.78] (MT-Bench alone: 1.40) | [`docs/audits/workloads-nfr3-2026-08-28.md`](docs/audits/workloads-nfr3-2026-08-28.md) |
 | Draft/target cost ratio c on the T4 | 0.201 | [`docs/audits/headline-int8-c-2026-08-28.md`](docs/audits/headline-int8-c-2026-08-28.md) |
 | Target step on the laptop, eager PyTorch → CUDA-graph int4 engine | 62 ms → **7.3 ms** | [`docs/adr/0006-laptop-demo-runs-on-a-graphed-int4-engine.md`](docs/adr/0006-laptop-demo-runs-on-a-graphed-int4-engine.md) |
-| Adaptive controller vs best fixed k, held-out prompts (simulated, exact) | **+7.0%**; with prompt-lookup drafting **+13.9%** | `tier_l_results/policy_search/laptop_search.log` |
-| Laptop wall-clock, 30 unseen questions | fixed k = 2: 1.09x, adaptive: **1.14x**, adaptive + prompt lookup: **1.16x** | `tier_l_results/fast_engine/unseen_bench.json` |
+| ConfidenceStop vs fixed k = 2 without lookup, held-out simulation across 10 splits | **+6.87%** alone, **+13.88%** with lookup | [Search log](tier_l_results/policy_search/laptop_search.log) |
+| Laptop wall-clock vs plain decoding, 30 questions, one repeat per method in December | fixed k = 2 **1.076×**, adaptive **1.121×**, fixed with lookup **1.117×**, adaptive with lookup **1.153×** | [Benchmark](tier_l_results/fast_engine/december_prefill.json) |
 | Output identical to the target model alone | **30 / 30** questions, every method | same file |
 | Oracle headroom (best k chosen in hindsight) over best fixed k | +18.5% to +20.4% | [`docs/audits/oracle-k-gap-2026-09-09.md`](docs/audits/oracle-k-gap-2026-09-09.md) |
 
 Laptop results use an RTX 3050 Laptop GPU (4 GB) with Qwen2.5-0.5B drafting for
-Qwen2.5-1.5B, both in int4. There a draft step costs about half a target step
-(c ≈ 0.50), which limits any speculative method to about 1.1–1.2x. On the T4, c = 0.20,
-and the speed-up is 1.70x. The cost ratio c, not the language or the framework, sets the
-ceiling. See [`DEMO.md`](DEMO.md) for the full set of numbers and their caveats.
+Qwen2.5-1.5B, both in int4. A draft step costs about half a target step.
+In that run, **adaptive drafting beat fixed k = 2 by 4.14%** with lookup off
+(25/30 wins) and **3.23%** with lookup enabled for both (23/30 wins).
+The 1.5× goal still needs a direct T4 measurement.
 
 ## How it works
 
@@ -55,8 +63,11 @@ ceiling. See [`DEMO.md`](DEMO.md) for the full set of numbers and their caveats.
   through would leak the answer.
 * **Prompt-lookup drafting.** When the recent context repeats earlier text, the tokens
   that followed it are proposed at no model cost (`specaudit/ngram.py`).
-* **Laptop engine.** Every model call replays a captured CUDA graph on a static KV
-  cache. Weights are int4 (PyTorch tinygemm), and attention reads only the length
+* **Laptop engine.** Decoding and short draft prompts use CUDA graphs on a static KV
+  cache. The target processes its initial prompt eagerly. The short-prompt
+  draft graph reads the target's first token together with the prompt and
+  produces the first proposal in that same call. Weights are int4
+  (PyTorch tinygemm), and attention reads only the length
   bucket in use (`specaudit/fast_engine.py`, `specaudit/int4.py`).
 
 ## Quick start
@@ -82,14 +93,15 @@ each tab and gives a five-minute presentation script.
 **Run the tests:**
 
 ```bash
-python -m unittest discover -s tests -t .     # 289 tests; GPU tests skip without CUDA
+python -m unittest discover -s tests -t .     # GPU tests skip without CUDA
 ```
 
 ## Optional Rust extension
 
-`rust/specaudit_rs` is a PyO3 extension. It holds one component, the incremental
-prompt-lookup index. Nothing requires it: without a build, every caller uses the Python
-implementation, which is the reference.
+`rust/specaudit_rs` provides the incremental prompt-lookup index and builds
+reusable lookup plans for policy search. It built those plans
+[4.89× faster](tier_l_results/native/december_plans.json) across 62,295 positions.
+The Python reference runs automatically when a current build is unavailable.
 
 ```bash
 python scripts/build_native.py                # needs rustup (stable) and maturin
@@ -124,7 +136,8 @@ and the timings in [`tier_l_results/native/RESULT.md`](tier_l_results/native/RES
 
 | Document | Read it for |
 |---|---|
-| [`HANDOFF.md`](HANDOFF.md) | Current state of the project, open items, and how to re-verify everything |
+| [December plan](plan/15-december-update.md) | Current evidence, January review checklist and proposed paper scope |
+| [`HANDOFF.md`](HANDOFF.md) | Milestone history, prior investigations and verification steps |
 | [`DEMO.md`](DEMO.md) | Running and presenting the demo, headline numbers, honest caveats |
 | [`CONTEXT.md`](CONTEXT.md) | Glossary of project terms (draft, target, k, signal, leakage, c, …) |
 | [`docs/adr/`](docs/adr/) | The seven recorded design decisions and their reasons |

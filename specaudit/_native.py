@@ -109,3 +109,26 @@ def ngram_index(tokens=(), n_max=4, n_min=2):
         return native.NgramIndex([int(t) for t in tokens], n_max, n_min)
     from specaudit.ngram import NgramIndex
     return NgramIndex(tokens, n_max=n_max, n_min=n_min)
+
+
+def lookup_plan(prompt, tokens):
+    """Offline (available, agreeing) lengths for each position, for n=4..2."""
+    prompt = list(map(int, prompt))
+    tokens = list(map(int, tokens))
+    native = _selected()[0]
+    if native is not None:
+        return native.lookup_plan(prompt, tokens)
+    return python_lookup_plan(prompt, tokens)
+
+
+def python_lookup_plan(prompt, tokens):
+    """Reference implementation for integer lists, also used for timing parity."""
+    from specaudit.ngram import NgramIndex
+    index = NgramIndex(prompt)
+    plan = []
+    for i, token in enumerate(tokens):
+        copy = index.propose(len(tokens) - i)
+        accepted = next((j for j, t in enumerate(copy) if t != tokens[i + j]), len(copy))
+        plan.append((len(copy), accepted))
+        index.extend([token])
+    return plan

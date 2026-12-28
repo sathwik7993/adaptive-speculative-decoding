@@ -1,0 +1,33 @@
+{
+  "machine": "laptop",
+  "cpu": "Intel64 Family 6 Model 154 Stepping 3, GenuineIntel",
+  "python": "3.13.0",
+  "backend": "native specaudit_rs 0.1.0 (cd59a99464ed)",
+  "date": "2026-12-17T23:03:06",
+  "inputs": {
+    "tier_l_results\\native\\positions_laptop_ids.npz": "fca2351117555fbf16ec3d9c75fdb378ef6e9381961493416d0de70322eea93d",
+    "tier_l_results\\native\\pos_laptop_unseen_ids.npz": "c0ecb880b8a4ec960dbb11d2d5d833fc75c0a5726483078a17b93a255bf34ac7"
+  },
+  "prompts": 410,
+  "positions": 62295,
+  "identical": true,
+  "seconds": {
+    "python": [
+      0.5224258000962436,
+      0.5508079000283033,
+      0.5214648999972269,
+      0.5584060000255704,
+      0.5770402000052854,
+      0.5618944000452757
+    ],
+    "rust": [
+      0.11712539999280125,
+      0.11214169999584556,
+      0.12567960005253553,
+      0.11463940003886819,
+      0.10331730009056628,
+      0.10632969997823238
+    ]
+  },
+  "speedup": 4.891121437739232
+}

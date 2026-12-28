@@ -12,5 +12,6 @@ fn specaudit_rs(m: &Bound<'_, PyModule>) -> PyResult<()> {
     m.add("__version__", env!("CARGO_PKG_VERSION"))?;
     m.add("SOURCE_HASH", env!("SPECAUDIT_SOURCE_HASH"))?;
     m.add_class::<ngram::NgramIndex>()?;
+    m.add_function(wrap_pyfunction!(ngram::lookup_plan, m)?)?;
     Ok(())
 }

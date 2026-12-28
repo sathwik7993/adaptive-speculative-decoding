@@ -108,6 +108,35 @@ class _Using:
         _BUCKET[0] = None
 
 
+class EagerTarget:
+    """Dynamic-cache target for INT8 models. Only the fp16 draft needs graphs."""
+    reduce = "argmax"
+
+    def __init__(self, model, k_top):
+        self.model = model
+        self.widths = range(1, k_top + 2)
+        self.cache = None
+
+    @torch.no_grad()
+    def prefill(self, input_ids):
+        self.cache = None
+        out = self.model(input_ids=input_ids, use_cache=True, logits_to_keep=1)
+        self.cache = out.past_key_values
+        return out.logits[0]
+
+    @torch.no_grad()
+    def step(self, pos, tokens):
+        cached = self.cache.get_seq_length()
+        if pos > cached:
+            raise ValueError("target cache missing committed prefix")
+        if pos < cached:
+            self.cache.crop(pos - cached)
+        ids = torch.tensor([tokens], device=self.model.device)
+        out = self.model(input_ids=ids, past_key_values=self.cache, use_cache=True)
+        self.cache = out.past_key_values
+        return out.logits[0].argmax(-1)
+
+
 class GraphModel:
     """One causal LM on a static cache, with a captured graph per window width.
 
@@ -116,15 +145,20 @@ class GraphModel:
     before the next `step` on this model, which overwrites it.
     """
 
-    def __init__(self, model, max_len=1024, widths=(1,), buckets=None, reduce=None):
+    def __init__(self, model, max_len=1024, widths=(1,), buckets=None, reduce=None,
+                 graph_prompt=False):
         self.model = model
+        self.graph_prompt = graph_prompt
+        if graph_prompt and reduce != "confidence":
+            raise ValueError("draft graph prompts require confidence reduction")
+        self._prompt_widths = ()
         # What a replay hands back. None: the (width, V) logits. "argmax": the (width,)
         # greedy choices. "signals": (token, entropy, confidence, margin) of the LAST row.
         # `[OURS]` Reducing inside the graph turns each graph's 151936-wide output into a
         # temporary the shared pool reuses; keeping full logits per (width, bucket) graph
         # overran the 3 GB cap when the demo captured all of them up front.
-        if reduce not in (None, "argmax", "signals"):
-            raise ValueError("reduce must be None, 'argmax' or 'signals'")
+        if reduce not in (None, "argmax", "signals", "confidence"):
+            raise ValueError("unknown graph reduction: %r" % reduce)
         self.reduce = reduce
         self.max_len = max_len
         self.widths = tuple(sorted(set(widths)))
@@ -166,6 +200,37 @@ class GraphModel:
             self._ready = True
         return out.logits[0]
 
+    def warm_prompts(self):
+        """Capture dedicated draft prompt graphs after initializing the cache."""
+        if not self._ready or self.reduce != "confidence":
+            raise RuntimeError("initialize the draft with prefill first")
+        widths = tuple(w for w in (16, 32, 48, 64, 96, 128) if w <= self.max_len)
+        for w in widths:
+            self._replay(w, self._bucket(w), [5] * w + [w - 1], prompt=True)
+        self._prompt_widths = widths
+
+    def prompt_width(self, n):
+        if self.graph_prompt and 0 < n < self.max_len:
+            return next((w for w in self._prompt_widths if w >= n), None)
+
+    def prompt_proposal(self, seq, width):
+        # Causal padding is overwritten when decoding resumes at len(seq).
+        staged = [*seq] + [0] * (width - len(seq)) + [len(seq) - 1]
+        return self._replay(width, self._bucket(width), staged, prompt=True)
+
+    def prefill_draft(self, input_ids, seq):
+        """Populate KV only. The next step overwrites any causal right padding."""
+        width = 32
+        starts = range(0, len(seq), width)
+        if (not seq or len(seq) >= self.max_len or
+                len(seq) > min(128, self.max_len // width * width) or
+                any((width, self._bucket(i + width), False) not in self._graphs for i in starts)):
+            self.prefill(input_ids)
+            return
+        for i in starts:
+            chunk = seq[i:i + width]
+            self.step(i, chunk + [0] * (width - len(chunk)))
+
     def _inputs(self, w):
         """The device input buffer for width w: [tokens..., start], shared by buckets."""
         if w not in self._inp:
@@ -177,14 +242,21 @@ class GraphModel:
     def _bucket(self, end):
         return next(b for b in self.buckets if b >= end)
 
-    def _capture(self, w, bucket, staged):
+    def _capture(self, w, bucket, staged, prompt):
         # The warm-up below EXECUTES the forward, writing into the cache, so the buffers
         # must already hold the real step's inputs: zeros would overwrite the prompt's
         # first w cache rows with token 0.
         inp = self._inputs(w)
         inp.copy_(staged)
         ids = inp[:w].view(1, w)
-        start = inp[w:]
+        # The final input is the row of the last real prompt token for prefill,
+        # or the KV write position for ordinary decode graphs.
+        start = torch.zeros_like(inp[w:]) if prompt else inp[w:]
+        options = {}
+        if prompt:
+            options["logits_to_keep"] = inp[w:]
+        elif self.reduce in ("confidence", "signals"):
+            options["logits_to_keep"] = 1
         offsets = torch.arange(w, device=self.device)
         columns = torch.arange(bucket, device=self.device)
         neg = torch.finfo(self.dtype).min
@@ -194,15 +266,18 @@ class GraphModel:
             for c in counters:
                 c.copy_(start[0])
             pos = start + offsets                                  # (w,)
-            visible = columns[None, :] <= pos[:, None]             # (w, L) causal
+            visible = columns[None, :] <= pos[:, None]
             mask = torch.where(visible, 0.0, neg).to(self.dtype)[None, None]
             logits = self.model(input_ids=ids, past_key_values=self.cache,
                                 cache_position=pos, attention_mask=mask,
-                                use_cache=True).logits[0]
+                                use_cache=True, **options).logits[0]
             if self.reduce == "argmax":
                 return logits.argmax(-1)
             if self.reduce == "signals":
                 return _packed_signals(logits[-1])
+            if self.reduce == "confidence":
+                confidence, token = torch.softmax(logits[-1].float(), dim=-1).max(dim=0)
+                return torch.stack([token.float(), confidence])
             return logits
 
         # Warm up on a side stream (allocator and library workspaces), then capture.
@@ -230,7 +305,7 @@ class GraphModel:
         # addresses: had the closure been collected, those two tensors would be freed, the
         # allocator would hand their memory to someone else, and every replay would build
         # its mask from whatever lives there now - wrong tokens, no error.
-        self._graphs[w, bucket] = (graph, ids, start, out)
+        self._graphs[w, bucket, prompt] = (graph, ids, start, out)
         self._keep = getattr(self, "_keep", []) + [forward]
 
     @torch.no_grad()
@@ -243,18 +318,20 @@ class GraphModel:
         if pos + w > self.max_len:
             raise ValueError("position %d + %d tokens overflows the %d-token cache"
                              % (pos, w, self.max_len))
-        staged = torch.tensor(list(tokens) + [pos], dtype=torch.long)
-        bucket = self._bucket(pos + w)
-        if (w, bucket) not in self._graphs:
-            self._capture(w, bucket, staged)
-        graph, ids, start, out = self._graphs[w, bucket]
+        return self._replay(w, self._bucket(pos + w), [*tokens, pos])
+
+    @torch.no_grad()
+    def _replay(self, w, bucket, values, prompt=False):
+        if (w, bucket, prompt) not in self._graphs:
+            self._capture(w, bucket, torch.tensor(values, dtype=torch.long), prompt)
+        graph, ids, start, out = self._graphs[w, bucket, prompt]
         # ONE asynchronous upload from pinned memory. `[OURS]` Two blocking copies from
         # pageable memory per call stalled the CPU on the GPU every step - part of why the
         # wall clock trailed the simulator. The pinned buffer may only be rewritten once
         # its previous copy has run, hence the event.
         host = self._host[w]
         self._copied[w].synchronize()
-        host.numpy()[:] = staged.numpy()
+        host.numpy()[:] = values
         self._inputs(w).copy_(host, non_blocking=True)
         self._copied[w].record()
         graph.replay()
@@ -301,6 +378,9 @@ def _choices(model, out):
 
 def _draft_signals(model, out):
     """(token, entropy, confidence, margin) after the last token a draft step was fed."""
+    if getattr(model, "reduce", None) == "confidence":
+        token, confidence = out.tolist()
+        return int(token), None, confidence, None
     if getattr(model, "reduce", None) == "signals":
         token, entropy, confidence, margin = out.tolist()
         return int(token), entropy, confidence, margin
@@ -363,6 +443,13 @@ def _catch_up(draft, seq, valid):
     draft cache is correct for seq[:valid]. The missing tokens go in power-of-two chunks
     so a handful of graph widths covers any lag. Returns (step output, draft calls).
     """
+    # Replaying committed tokens on the left lets a single wider graph cover
+    # a non-power-of-two gap. The graph resets the cache cursor before writing.
+    missing = len(seq) - valid
+    if missing > 1:
+        for width in draft.widths:
+            if missing <= width <= len(seq):
+                return draft.step(len(seq) - width, seq[-width:]), 1
     feed, at, calls, out = seq[valid:], valid, 0, None
     while feed:
         w = 1 << (len(feed).bit_length() - 1)
@@ -374,7 +461,7 @@ def _catch_up(draft, seq, valid):
 
 @torch.no_grad()
 def fast_generate(draft, target, input_ids, controller, max_new_tokens,
-                  eos_token_id=None, copy_k=0, copy_index=False):
+                  eos_token_id=None, copy_k=0, copy_index=True):
     """Greedy speculative decoding on graphs. Output equals `fast_autoregressive`.
 
     Positions. `seq` is the committed sequence; its newest token `pending` sits at
@@ -392,7 +479,7 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
     `copy_index=True` takes those copies from one incremental index (`specaudit._native`:
     Rust if built, else Python) fed the tokens `seq` gains, instead of rescanning `seq`
     with `lookup` every step: same proposals, constant cost per step however long the
-    context. Off by default (concepts_brief.md, stage 6). With SPECAUDIT_CHECK_INDEX=1
+    context. With SPECAUDIT_CHECK_INDEX=1
     every step also compares the index with `lookup` and raises on a difference.
     """
     from specaudit.ngram import lookup
@@ -400,11 +487,35 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
 
     eos = _eos_set(eos_token_id)
     k_max = controller.k_max
+    if getattr(draft, "reduce", None) == "confidence":
+        from specaudit.controller import ConfidenceStop, FixedK
+        if not (type(controller) is FixedK or
+                (type(controller) is ConfidenceStop and controller.signal == "confidence")):
+            raise ValueError("confidence graphs support only fixed k or confidence stopping")
+    if max_new_tokens < 1 or copy_k < 0:
+        raise ValueError("positive output budget and non-negative copy length required")
+    if any(w not in target.widths for w in range(1, max(k_max, copy_k) + 2)):
+        raise ValueError("target verification width unavailable for requested draft length")
+    if copy_k and copy_index:
+        from specaudit import _native
+        _native.backend()  # Resolve and check the extension before timing.
     t0 = _sync_clock()
-    first = int(target.prefill(input_ids)[-1].argmax())
-    draft.prefill(input_ids)
     seq = input_ids[0].tolist()
+    first = int(target.prefill(input_ids)[-1].argmax())
     draft_valid = len(seq)
+    initial = None
+    if max_new_tokens > 2 and first not in eos:
+        if getattr(draft, "reduce", None) == "confidence":
+            width = draft.prompt_width(len(seq) + 1)
+            if width:
+                # The target's first token is already committed. Include it in
+                # draft prefill so the last real row predicts the first proposal.
+                initial = draft.prompt_proposal([*seq, first], width)
+                draft_valid += 1
+            else:
+                draft.prefill_draft(input_ids, seq)
+        else:
+            draft.prefill(input_ids)
     out, steps, proposals = [], [], []
     target_calls, draft_calls = 1, 0
     _, stop = _commit(out, [first], eos, max_new_tokens)
@@ -412,26 +523,33 @@ def fast_generate(draft, target, input_ids, controller, max_new_tokens,
     index = None
     if copy_k and copy_index:
         import os
-        from specaudit import _native
         index = _native.ngram_index(seq)
         check = os.environ.get("SPECAUDIT_CHECK_INDEX") == "1"
 
     while not stop:
         pos = len(seq) - 1
-        if not copy_k:
+        # Verification supplies one extra token. A final singleton needs no draft.
+        budget = max_new_tokens - len(out) - 1
+        copy_limit = min(copy_k, budget)
+        if not copy_limit:
             drafts = []
         elif index is None:
-            drafts = lookup(seq, k=copy_k)
+            drafts = lookup(seq, k=copy_limit)
         else:
-            drafts = list(index.propose(copy_k))
-            if check and drafts != lookup(seq, k=copy_k):
+            drafts = index.propose(copy_limit)
+            if check and drafts != lookup(seq, k=copy_limit):
                 raise AssertionError("NgramIndex %s disagrees with lookup at position %d"
                                      % (_native.backend(), pos))
         source = "copy" if drafts else "draft"
-        if not drafts:
-            out_d, calls = _catch_up(draft, seq, draft_valid)
+        if budget == 0:
+            source = "plain"
+        elif not drafts:
+            if initial is not None and len(out) == 1:
+                out_d, calls = initial, 0
+            else:
+                out_d, calls = _catch_up(draft, seq, draft_valid)
             draft_calls += calls
-            for j in range(k_max):
+            for j in range(min(k_max, budget)):
                 if j:
                     out_d = draft.step(pos + j, [drafts[-1]])
                     draft_calls += 1

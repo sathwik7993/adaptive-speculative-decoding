@@ -26,38 +26,41 @@ class SimStep:
     source: str = "draft"   # "draft": the draft model proposed; "copy": prompt lookup
 
 
-def simulate(controller, match, confidence, entropy, margin):
+def _bounds(n, budget):
+    # Historical reference replay starts at token zero. The fast engine gets
+    # token zero from target prefill and reserves a final verification token.
+    if budget is None:
+        return [], 0, n
+    if budget < n or budget < 1:
+        raise ValueError("output budget must cover the recorded tokens")
+    first = [SimStep(0, 0, 0, 1, "plain")] if n else []
+    return first, len(first), min(n, budget - 1)
+
+
+def simulate(controller, match, confidence, entropy, margin, *, max_new_tokens=None):
     """Replay `controller` over one prompt's positions; returns a list of SimStep.
 
     A controller with an `observe(k, accepted)` method is told each step's outcome after
     verification, which is all a stateful policy such as AdaEDL may learn from.
     """
     n = len(match)
-    k_max = controller.k_max
-    steps, p = [], 0
+    steps, p, end = _bounds(n, max_new_tokens)
     while p < n:
-        k = 0
-        for j in range(min(k_max, n - p)):
-            q = p + j
-            k = j + 1
-            view = DraftView(index=j, n_proposed=k, entropy=float(entropy[q]),
-                             confidence=float(confidence[q]), margin=float(margin[q]))
-            if not controller.should_continue(view):
-                break
+        k = _window(controller, p, end, confidence, entropy, margin)
         accepted = 0
         while accepted < k and match[p + accepted]:
             accepted += 1
         emitted = min(accepted + 1, n - p)
-        steps.append(SimStep(start=p, k=k, accepted=accepted, emitted=emitted))
+        steps.append(SimStep(p, k, accepted, emitted, "draft" if k else "plain"))
         observe = getattr(controller, "observe", None)
-        if observe is not None:
+        if k and observe is not None:
             observe(k, accepted)
         p += emitted
     return steps
 
 
 def _window(controller, p, n, confidence, entropy, margin):
-    """How many tokens the controller drafts at position p (at least 1)."""
+    """How many tokens the controller drafts before the proposal limit n."""
     k = 0
     for j in range(min(controller.k_max, n - p)):
         q = p + j
@@ -70,7 +73,7 @@ def _window(controller, p, n, confidence, entropy, margin):
 
 
 def simulate_hybrid(controller, match, confidence, entropy, margin, prompt, tokens,
-                    ngram_k=8, n_max=4, n_min=2):
+                    ngram_k=8, n_max=4, n_min=2, *, lookup_plan=None, max_new_tokens=None):
     """Like `simulate`, but a step first tries a free prompt-lookup copy (specaudit.ngram).
 
     At position p the committed context is prompt + tokens[:p]. If it ends in an n-gram
@@ -82,23 +85,36 @@ def simulate_hybrid(controller, match, confidence, entropy, margin, prompt, toke
     refuses 0, where `lookup` would degenerate to copying from the last token).
     """
     n = len(match)
-    tokens = [int(t) for t in tokens]
-    # The committed context prompt + tokens[:p], kept as an index that is fed only the
-    # tokens each step emits; it proposes exactly what `lookup` would on that context.
-    index = NgramIndex(prompt, n_max=n_max, n_min=n_min)
-    steps, p = [], 0
+    if ngram_k < 0 or len(tokens) != n:
+        raise ValueError("non-negative copy length and matching token count required")
+    steps, p, end = _bounds(n, max_new_tokens)
+    if lookup_plan is None:
+        tokens = [int(t) for t in tokens]
+        index = NgramIndex(list(prompt) + tokens[:p], n_max=n_max, n_min=n_min)
+    elif (n_max, n_min) != (4, 2) or len(lookup_plan) != n:
+        raise ValueError("lookup plan requires matching length and suffix range 2..4")
+    elif any(not (isinstance(length, int) and isinstance(agree, int)
+                  and 0 <= agree <= length <= n - i)
+             for i, (length, agree) in enumerate(lookup_plan)):
+        raise ValueError("invalid lookup plan")
     while p < n:
-        copy = index.propose(ngram_k)[:n - p]
-        if copy:
+        limit = min(ngram_k, end - p)
+        if lookup_plan is None:
+            copy = index.propose(limit) if limit else []
             k = len(copy)
             accepted = 0
             while accepted < k and copy[accepted] == tokens[p + accepted]:
                 accepted += 1
+        else:
+            available, agree = lookup_plan[p]
+            k = min(limit, available)
+            accepted = min(k, agree)
+        if k:
             source = "copy"
-        elif controller is None:
+        elif controller is None or p >= end:
             k, accepted, source = 0, 0, "plain"
         else:
-            k = _window(controller, p, n, confidence, entropy, margin)
+            k = _window(controller, p, end, confidence, entropy, margin)
             accepted = 0
             while accepted < k and match[p + accepted]:
                 accepted += 1
@@ -109,7 +125,8 @@ def simulate_hybrid(controller, match, confidence, entropy, margin, prompt, toke
         emitted = min(accepted + 1, n - p)
         steps.append(SimStep(start=p, k=k, accepted=accepted, emitted=emitted,
                              source=source))
-        index.extend(tokens[p:p + emitted])
+        if lookup_plan is None:
+            index.extend(tokens[p:p + emitted])
         p += emitted
     return steps
 

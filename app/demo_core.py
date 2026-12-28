@@ -1,11 +1,13 @@
 """Everything the demo dashboard computes, kept out of the UI so it can be tested.
 
-`[OURS]` FR-21: the dashboard is **not a measurement instrument**. It runs on Tier L,
-where wall-clock is never a benchmark (traps #9, #12), so the speed it shows is the
-COUNT model from `scripts/oracle_k.py` - emitted / (target calls + c * draft calls) -
-with `c` a stated parameter, never a laptop timing.
+The reference demo estimates costs from counts. FastDemo times each method on the same target.
 """
 from dataclasses import dataclass, field
+from threading import Lock
+
+# Streamlit shares one model across sessions. Both KV caches belong to a whole decode.
+_DECODE_LOCK = Lock()
+MAX_DRAFT = 8
 
 
 @dataclass
@@ -211,65 +213,93 @@ class FastDemo:
     T4 number: it is labelled as this machine, and the T4 tab keeps the measured ones.
     """
 
-    def __init__(self, pair, max_len=768, k_top=8, noise=0.0, bucket=128):
+    def __init__(self, pair, max_len=768, k_top=MAX_DRAFT, noise=0.0, bucket=128,
+                 confidence_only=False, eager_target=False, graph_prefill=True,
+                 fused_draft_prompt=True):
         from specaudit.fast_engine import GraphModel
         self.pair, self.tok, self.noise = pair, pair.tokenizer, noise
         self.max_len = max_len
+        self.k_top = k_top
         # Sized for the 3 GB cap: widths up to k_top + 1 (the chosen policy drafts <= 4,
         # copies <= 8), buckets every 128 slots, outputs reduced inside the graphs.
         buckets = range(bucket, max_len, bucket)
-        self.target = GraphModel(pair.target, max_len=max_len, widths=range(1, k_top + 2),
-                                 buckets=buckets, reduce="argmax")
-        self.draft = GraphModel(pair.draft, max_len=max_len, widths=(1, 2, 4, 8),
-                                buckets=buckets, reduce="signals")
+        if eager_target:
+            from specaudit.fast_engine import EagerTarget
+            self.target = EagerTarget(pair.target, k_top)
+        else:
+            widths = range(1, k_top + 2)
+            self.target = GraphModel(pair.target, max_len=max_len, widths=widths,
+                                     buckets=buckets, reduce="argmax")
+        widths = (1, 2, 4, 8, 32) if confidence_only and graph_prefill else (1, 2, 4, 8)
+        self.draft = GraphModel(pair.draft, max_len=max_len, widths=widths,
+                                buckets=buckets, reduce="confidence" if confidence_only else "signals",
+                                graph_prompt=confidence_only and graph_prefill and fused_draft_prompt)
         self.eos = pair.target.generation_config.eos_token_id
 
     def warm(self, upto=None):
         """Capture every graph a decode up to `upto` positions can need, untimed."""
+        with _DECODE_LOCK:
+            self._warm(upto)
+
+    def _warm(self, upto):
         import torch
         upto = upto or self.max_len
         ctx = torch.randint(100, 20000, (1, 8), device="cuda")
         for g in (self.target, self.draft):
             g.prefill(ctx)
-            for b in g.buckets:
-                if b > upto:
-                    break
+            for b in getattr(g, "buckets", ()):
                 for w in g.widths:
                     pos = max(0, b - w)
                     if pos + w <= g.max_len:
                         g.step(pos, [5] * w)
+                if b >= upto:
+                    break
+            if getattr(g, "graph_prompt", False):
+                g.warm_prompts()
 
-    def prompt_ids(self, question, max_new_tokens):
-        """Chat-templated ids; a long prompt keeps its END (the question) and is cut."""
-        ids = encode(self.tok, question).to("cuda")
-        room = self.max_len - max_new_tokens - 32
-        if ids.shape[1] > room:
-            ids = ids[:, -room:]
-        return ids
+    def prompt_ids(self, question, max_new_tokens, chat=True):
+        """Keep the end of long chat prompts. Raw benchmark prompts must fit fully."""
+        room = self.max_len - max_new_tokens
+        if max_new_tokens < 1 or room < 1:
+            raise ValueError("output budget leaves no room for the prompt")
+        ids = encode(self.tok, question, chat).to("cuda")
+        if not chat and ids.shape[1] > room:
+            raise ValueError("raw benchmark prompt exceeds context capacity")
+        return ids[:, -room:]
 
-    def run(self, question, arms, max_new_tokens=128):
-        """Plain decoding, then each arm in `arms` {name: (make_controller, copy_k)}."""
+    def run(self, question, arms, max_new_tokens=128, *, rotation=0, chat=True):
+        """Rotate the actual timed order, return the reference first for callers."""
         from specaudit.equivalence import compare
         from specaudit.fast_engine import fast_autoregressive, fast_generate
-        ids = self.prompt_ids(question, max_new_tokens)
-        # One short untimed decode per arm first. `[OURS]` Without it the first arm timed
-        # (plain decoding) absorbed one-off costs - showing 111 words/s instead of ~140 on
-        # the first question - which inflated every speed-up shown after it.
-        fast_autoregressive(self.target, ids, 16, self.eos)
         for make, copy_k in arms.values():
-            fast_generate(self.draft, self.target, ids, make(), 16, self.eos, copy_k=copy_k)
-        base = fast_autoregressive(self.target, ids, max_new_tokens, self.eos)
-        runs = [ArmRun("Normal decoding (big model alone)", base.tokens,
-                       self.tok.decode(base.tokens, skip_special_tokens=True),
-                       base.seconds, target_calls=base.target_calls,
-                       message="the reference answer")]
-        for name, (make, copy_k) in arms.items():
-            res = fast_generate(self.draft, self.target, ids, make(), max_new_tokens,
-                                self.eos, copy_k=copy_k)
-            level, message = verdict(compare(self.pair.target, ids, res.tokens,
-                                             base.tokens, noise=self.noise))
-            runs.append(ArmRun(name, res.tokens,
-                               self.tok.decode(res.tokens, skip_special_tokens=True),
-                               res.seconds, res.steps, res.proposals, res.target_calls,
-                               res.draft_calls, base.seconds / res.seconds, level, message))
+            if not 0 <= copy_k <= self.k_top or not 1 <= make().k_max <= self.k_top:
+                raise ValueError("draft and copy lengths must fit the captured widths")
+        ids = self.prompt_ids(question, max_new_tokens, chat)
+        names = [None, *arms]
+        offset = rotation % len(names)
+        order = names[offset:] + names[:offset]
+
+        def decode(name, limit):
+            if name is None:
+                return fast_autoregressive(self.target, ids, limit, self.eos)
+            make, copy_k = arms[name]
+            return fast_generate(self.draft, self.target, ids, make(), limit,
+                                 self.eos, copy_k=copy_k)
+
+        with _DECODE_LOCK:
+            for name in names:
+                decode(name, min(16, max_new_tokens))
+            measured = {name: decode(name, max_new_tokens) for name in order}
+            base = measured[None]
+            runs = []
+            for name in names:
+                res = measured[name]
+                level, message = "identical", "the reference answer"
+                if name is not None:
+                    level, message = verdict(compare(self.pair.target, ids, res.tokens,
+                                                     base.tokens, noise=self.noise))
+                runs.append(ArmRun(name or "Normal decoding (big model alone)", res.tokens,
+                                   self.tok.decode(res.tokens, skip_special_tokens=True),
+                                   res.seconds, res.steps, res.proposals, res.target_calls,
+                                   res.draft_calls, base.seconds / res.seconds, level, message))
         return ids, runs

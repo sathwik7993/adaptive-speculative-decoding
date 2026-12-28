@@ -28,6 +28,25 @@ import make_kaggle_bundle as bundle  # noqa: E402
 
 
 class Sessions(unittest.TestCase):
+    def test_benchmark_prepares_int8_before_the_fresh_process(self):
+        from unittest.mock import patch
+        import kaggle_benchmark as kb
+        text, _ = bundle.cell_text(ROOT, session="benchmark")
+        compile(text, "cell", "exec")
+        self.assertIn("scripts/kaggle_benchmark.py", text)
+        self.assertIn("t4_benchmark.json", text)
+        with patch.object(kb, "ensure_backends") as setup, \
+                patch.object(kb.subprocess, "check_output", return_value=kb.TIER_L_TRANSFORMERS), \
+                patch.object(kb.subprocess, "run") as run:
+            setup.return_value = ({"bitsandbytes": False}, True)
+            with self.assertRaises(SystemExit):
+                kb.main()
+            run.assert_not_called()
+            setup.return_value = ({"bitsandbytes": True}, True)
+            kb.main()
+            setup.assert_called_with({"bitsandbytes"})
+            self.assertIn("scripts/fast_bench.py", run.call_args.args[0])
+
     def test_every_named_session_is_in_the_file_list(self):
         # A session whose own script is unbundled fails on the GPU, not the laptop.
         for name, entry in bundle.SESSIONS.items():
@@ -58,6 +77,12 @@ class TheBundleStandsAlone(unittest.TestCase):
     def test_the_cell_unpacks_every_listed_file(self):
         for name in self.expected:
             self.assertTrue((TMP / name).is_file(), "%s did not unpack" % name)
+
+    def test_benchmark_imports_in_isolation(self):
+        code = ("import sys; sys.path.insert(0, 'scripts'); import kaggle_benchmark, "
+                "fast_bench, collect_traces, app.demo_core, specaudit.fast_engine, "
+                "specaudit.equivalence, specaudit.controller, specaudit.loading")
+        subprocess.run([sys.executable, "-c", code], cwd=TMP, check=True)
 
     def test_the_collect_session_and_its_scripts_import_in_isolation(self):
         scripts = ["scripts/collect_traces.py", "scripts/audit_signals.py",

@@ -1,5 +1,11 @@
 # Python is the reference; an optional Rust extension speeds up prompt lookup only
 
+**17 December update.** The incremental index is now the default when lookup is
+enabled. Set `copy_index=False` to check against the rescan. Offline search also
+uses the index to precompute available and matching prefix lengths once per
+position. Both use the Python fallback automatically. See the [evaluation log](../../EVALS.md).
+The original decision follows.
+
 `specaudit` stays a Python project. There is one optional Rust extension,
 `rust/specaudit_rs` (PyO3). It holds a single component: `NgramIndex`, the incremental
 form of prompt-lookup drafting. The Python functions remain the definition of every

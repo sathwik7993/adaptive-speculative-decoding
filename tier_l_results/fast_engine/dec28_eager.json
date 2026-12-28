@@ -1,0 +1,1486 @@
+{
+ "pair": "laptop",
+ "models": [
+  "Qwen/Qwen2.5-0.5B-Instruct",
+  "Qwen/Qwen2.5-1.5B-Instruct",
+  "int4"
+ ],
+ "started_utc": "2026-12-28T12:10:03.628645+00:00",
+ "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+ "tokens": 128,
+ "chat": true,
+ "torch": "2.13.0+cu126",
+ "transformers": "5.16.1",
+ "python": "3.13.0",
+ "backend": "native specaudit_rs 0.1.0 (cd59a99464ed)",
+ "source_sha256": {
+  "scripts/fast_bench.py": "729411165726b3c0a6471d7744d5e800130c977998676a4e060b04426a2e0fcc",
+  "app/demo_core.py": "bcbadd677cf61224e4b818349ca50dadc598671df2f4a11483443530ea29a5cc",
+  "specaudit/fast_engine.py": "01dc957f9ffa7a9d16e426c4a323e33ae84af64a83c71a21740d5fa5832e69f1",
+  "specaudit/controller.py": "17bf983e6c43c3ddea4c8c66f887d29688ada6b1d72379b4d648c57526662f47",
+  "specaudit/ngram.py": "23ee73b8d642577edd3ca20234f0afefce4bdb4e52d171a7d5a0121f04e66d42",
+  "specaudit/loading.py": "27302186db5250393e54a1c8ab6cd49aec045aaae1ccc6e8d5984b908ae54b82"
+ },
+ "graph_prefill": true,
+ "graph_target_prompt": false,
+ "prompt_comparison": null,
+ "methods": [
+  "conf:0.8,4,copy8"
+ ],
+ "repeats": 1,
+ "summary": {
+  "adaptive tau=0.8 k<=4 +copy8": {
+   "same": 30,
+   "geo_mean_speedup": 1.1917798208483668,
+   "wins_vs_plain": 29
+  }
+ },
+ "rows": [
+  {
+   "kind": "fact",
+   "question": "Who was the first person to walk on the moon?",
+   "n_tokens": 42,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.31566790002398193,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 42,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.2444641999900341,
+       "tokens": 42,
+       "sha256": "36b954004eb4964f60aaf872672d3995aecc533c5a71a83cf5e062ce25212f56",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 27,
+       "copy_steps": 1,
+       "drafted": 27,
+       "accepted": 28,
+       "proposed": 35
+      }
+     }
+    }
+   ],
+   "plain_tps": 133.05122249303517,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2912643243339947,
+     "tps": 171.80429691428105,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "fact",
+   "question": "What is the capital of Australia, and why is it not Sydney?",
+   "n_tokens": 49,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.361262199934572,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.35632499994244426,
+       "tokens": 49,
+       "sha256": "3fa6349083522589282c276424e6220cd8b9c81be5874f483b60e375c96bbe11",
+       "level": "identical",
+       "target_calls": 26,
+       "draft_calls": 30,
+       "copy_steps": 5,
+       "drafted": 30,
+       "accepted": 23,
+       "proposed": 70
+      }
+     }
+    }
+   ],
+   "plain_tps": 135.63555779949954,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0138558899682177,
+     "tps": 137.51490916414727,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain how a vaccine trains the immune system, in simple words.",
+   "n_tokens": 128,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8973314999602735,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8461979000130668,
+       "tokens": 128,
+       "sha256": "5e5a34b7a8c496266b06864c03bdf35a9aa2d91a12ca2c19ada9e945c7c4d3b8",
+       "level": "identical",
+       "target_calls": 69,
+       "draft_calls": 91,
+       "copy_steps": 3,
+       "drafted": 91,
+       "accepted": 59,
+       "proposed": 108
+      }
+     }
+    }
+   ],
+   "plain_tps": 142.64516514316816,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0604274720445621,
+     "tps": 151.26485187214888,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Why do we have seasons on Earth?",
+   "n_tokens": 128,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.894009199924767,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7641588000115007,
+       "tokens": 128,
+       "sha256": "74efc2fc88ffcc5b65ef048be36a287bb7c84558560d7773ac61363948da0eee",
+       "level": "identical",
+       "target_calls": 53,
+       "draft_calls": 96,
+       "copy_steps": 5,
+       "drafted": 96,
+       "accepted": 75,
+       "proposed": 134
+      }
+     }
+    }
+   ],
+   "plain_tps": 143.1752604008678,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1699259367441845,
+     "tps": 167.50445064307783,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "What is the difference between machine learning and deep learning?",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8982814999762923,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8089347999775782,
+       "tokens": 128,
+       "sha256": "ae27b1949c68d60ee49de87a445bc928d3b38bceb37e8b9de0968e42aadb1141",
+       "level": "identical",
+       "target_calls": 62,
+       "draft_calls": 95,
+       "copy_steps": 2,
+       "drafted": 95,
+       "accepted": 66,
+       "proposed": 111
+      }
+     }
+    }
+   ],
+   "plain_tps": 142.49430718920317,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1104498162289353,
+     "tps": 158.23277723192012,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "How does a refrigerator keep food cold?",
+   "n_tokens": 128,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8940130999544635,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8209483999526128,
+       "tokens": 128,
+       "sha256": "7bc31bf6ac49cd9eb9e253b425802d4e984b74206556a87c5e9c4c91470a258d",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 89,
+       "copy_steps": 4,
+       "drafted": 89,
+       "accepted": 63,
+       "proposed": 121
+      }
+     }
+    }
+   ],
+   "plain_tps": 143.1746358152019,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0890003561808126,
+     "tps": 155.917229398813,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "explain",
+   "question": "Explain blockchain to a ten year old.",
+   "n_tokens": 128,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9000790000427514,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8542945000808686,
+       "tokens": 128,
+       "sha256": "2effce71af683ccff9fc64ea0d2d9e6fa5e3241162267dd238505285d197548a",
+       "level": "identical",
+       "target_calls": 72,
+       "draft_calls": 83,
+       "copy_steps": 7,
+       "drafted": 83,
+       "accepted": 56,
+       "proposed": 134
+      }
+     }
+    }
+   ],
+   "plain_tps": 142.2097393605676,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.053593345102361,
+     "tps": 149.8312349990353,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a short poem about the monsoon rain.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8982370999874547,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8103172000264749,
+       "tokens": 128,
+       "sha256": "c7a3b17e688c57ae219c4b91f319c68e4bcb715c3eeb84d8f238eb655fe6d8ba",
+       "level": "identical",
+       "target_calls": 65,
+       "draft_calls": 76,
+       "copy_steps": 9,
+       "drafted": 76,
+       "accepted": 63,
+       "proposed": 145
+      }
+     }
+    }
+   ],
+   "plain_tps": 142.50135070326945,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1085005969984436,
+     "tps": 157.9628323276588,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a two-paragraph story about a robot who learns to cook.",
+   "n_tokens": 128,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9039123000111431,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8571019000373781,
+       "tokens": 128,
+       "sha256": "eeb60c65d74d5d07e70b68c42ca29d5d8dddfcf3a4767be05f8da62caec06de6",
+       "level": "identical",
+       "target_calls": 68,
+       "draft_calls": 94,
+       "copy_steps": 4,
+       "drafted": 94,
+       "accepted": 60,
+       "proposed": 119
+      }
+     }
+    }
+   ],
+   "plain_tps": 141.60665807780475,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0546147429748127,
+     "tps": 149.34046931224623,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Tell me a joke about computers.",
+   "n_tokens": 31,
+   "prompt_tokens": 36,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.24262020003516227,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 31,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.22805850009899586,
+       "tokens": 31,
+       "sha256": "0e779980650148603f18ce9ca2e49334e0cd29c37cea0d18fb5307dadc89864f",
+       "level": "identical",
+       "target_calls": 15,
+       "draft_calls": 21,
+       "copy_steps": 1,
+       "drafted": 21,
+       "accepted": 17,
+       "proposed": 29
+      }
+     }
+    }
+   ],
+   "plain_tps": 127.77171890678211,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0638507222043705,
+     "tps": 135.93003543627398,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "creative",
+   "question": "Write a motivational message for students before their exams.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.8989755999064073,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8569997999584302,
+       "tokens": 128,
+       "sha256": "a38ad5db474efba6d811e633bd8d6321738c44975b6dc72be9a0e75c6d1fac7a",
+       "level": "identical",
+       "target_calls": 69,
+       "draft_calls": 87,
+       "copy_steps": 9,
+       "drafted": 87,
+       "accepted": 59,
+       "proposed": 151
+      }
+     }
+    }
+   ],
+   "plain_tps": 142.38428719681173,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0489799413605618,
+     "tps": 149.35826123437693,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "Write a short essay on the importance of clean energy.",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.907230700016953,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7609850999433547,
+       "tokens": 128,
+       "sha256": "9b13586c20fd971970083b40e19a47d3546c2bcd401e913e966692fd8a687a3e",
+       "level": "identical",
+       "target_calls": 60,
+       "draft_calls": 82,
+       "copy_steps": 4,
+       "drafted": 82,
+       "accepted": 68,
+       "proposed": 109
+      }
+     }
+    }
+   ],
+   "plain_tps": 141.08869992782223,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1921793213618563,
+     "tps": 168.2030305317777,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "essay",
+   "question": "What are the advantages and disadvantages of social media?",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9190149999922141,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7691105999983847,
+       "tokens": 128,
+       "sha256": "4117f6676b4ee05d8c2c1961b8f67f606d0a35ba39e03ada35afcbd28b5be8e7",
+       "level": "identical",
+       "target_calls": 58,
+       "draft_calls": 77,
+       "copy_steps": 10,
+       "drafted": 77,
+       "accepted": 70,
+       "proposed": 152
+      }
+     }
+    }
+   ],
+   "plain_tps": 139.27955474185342,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.194906168233989,
+     "tps": 166.4259990699242,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "Give me five tips to improve my sleep.",
+   "n_tokens": 105,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.7449286999180913,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 105,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.6802819999866188,
+       "tokens": 105,
+       "sha256": "6cd2a6c7bb47aacfab538ebcf085f77df87146c6abcf779c5208d5044831c447",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 79,
+       "copy_steps": 3,
+       "drafted": 79,
+       "accepted": 56,
+       "proposed": 103
+      }
+     }
+    }
+   ],
+   "plain_tps": 140.95308720357437,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0950292671755892,
+     "tps": 154.34775578666694,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "advice",
+   "question": "How should I prepare for a job interview?",
+   "n_tokens": 128,
+   "prompt_tokens": 38,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9099119999445975,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7429259999189526,
+       "tokens": 128,
+       "sha256": "f72c7f6359753d1a0a2dba040bd1a4006882a3ec73d86ab65fc79670f52ea57d",
+       "level": "identical",
+       "target_calls": 51,
+       "draft_calls": 90,
+       "copy_steps": 3,
+       "drafted": 90,
+       "accepted": 77,
+       "proposed": 114
+      }
+     }
+    }
+   ],
+   "plain_tps": 140.67294420536672,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.224768011947168,
+     "tps": 172.2917222091619,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "List the planets of the solar system in order from the sun.",
+   "n_tokens": 19,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.16731400007847697,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 19,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.1503783999942243,
+       "tokens": 19,
+       "sha256": "2fb2464bf62ab926b3c6afa10b7a9710c638622de600443ecaadc0feaa1cbe9c",
+       "level": "identical",
+       "target_calls": 5,
+       "draft_calls": 16,
+       "copy_steps": 0,
+       "drafted": 16,
+       "accepted": 16,
+       "proposed": 16
+      }
+     }
+    }
+   ],
+   "plain_tps": 113.55893703508517,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1126198981030728,
+     "tps": 126.34793295266971,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "list",
+   "question": "Name ten common fruits and their colours.",
+   "n_tokens": 110,
+   "prompt_tokens": 37,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.7896562999812886,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 110,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7213220000267029,
+       "tokens": 110,
+       "sha256": "9137c27601f7e7aed089aba65ffe0c70bf0b0b827c166f353a82f38ef35cabfc",
+       "level": "identical",
+       "target_calls": 49,
+       "draft_calls": 79,
+       "copy_steps": 8,
+       "drafted": 79,
+       "accepted": 64,
+       "proposed": 143
+      }
+     }
+    }
+   ],
+   "plain_tps": 139.30111113228187,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.0947348063029494,
+     "tps": 152.49777491318423,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a Python function that reverses a string.",
+   "n_tokens": 128,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9276422000257298,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7303075999952853,
+       "tokens": 128,
+       "sha256": "82e63111468b5a5b6cab049adc3d94565d26647c6d7c4130da6a2713fcd53445",
+       "level": "identical",
+       "target_calls": 48,
+       "draft_calls": 93,
+       "copy_steps": 3,
+       "drafted": 93,
+       "accepted": 80,
+       "proposed": 114
+      }
+     }
+    }
+   ],
+   "plain_tps": 137.9842357284411,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2702075126038925,
+     "tps": 175.26861284317232,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a SQL query to find the second highest salary from an Employee table.",
+   "n_tokens": 128,
+   "prompt_tokens": 44,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.915572400088422,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7178609999828041,
+       "tokens": 128,
+       "sha256": "f3e224273db8f20b846a01560e9e06a4a9468f3667a8cc868f6b10ccb9a542c0",
+       "level": "identical",
+       "target_calls": 45,
+       "draft_calls": 92,
+       "copy_steps": 5,
+       "drafted": 92,
+       "accepted": 83,
+       "proposed": 125
+      }
+     }
+    }
+   ],
+   "plain_tps": 139.8032531208218,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2754173859707576,
+     "tps": 178.3074996455667,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Explain what a for loop does in Python with an example.",
+   "n_tokens": 128,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9154551000101492,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7927803000202402,
+       "tokens": 128,
+       "sha256": "8eecccd53ebf0825d42dd0b0b5b91cc5340809a0859d065644800fb12a03523f",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 96,
+       "copy_steps": 2,
+       "drafted": 96,
+       "accepted": 72,
+       "proposed": 107
+      }
+     }
+    }
+   ],
+   "plain_tps": 139.8211665417353,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1547399701869194,
+     "tps": 161.4570896839037,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "Write a JavaScript function to check whether a word is a palindrome.",
+   "n_tokens": 128,
+   "prompt_tokens": 42,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9222323999274522,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7241021000081673,
+       "tokens": 128,
+       "sha256": "198fd73b5bbf4c272fe74cea4ce7ffe48af99da5a7fffe91aedf7e77e2ab21ac",
+       "level": "identical",
+       "target_calls": 46,
+       "draft_calls": 90,
+       "copy_steps": 6,
+       "drafted": 90,
+       "accepted": 82,
+       "proposed": 138
+      }
+     }
+    }
+   ],
+   "plain_tps": 138.79364898703318,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2736220484888114,
+     "tps": 176.77065154010222,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "code",
+   "question": "What is the time complexity of binary search and why?",
+   "n_tokens": 128,
+   "prompt_tokens": 40,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9295444000745192,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.8196213999763131,
+       "tokens": 128,
+       "sha256": "95122be45146d42d4d4c2ded74c05c6070706739a92bcc9faed184549dd4f817",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 94,
+       "copy_steps": 6,
+       "drafted": 94,
+       "accepted": 72,
+       "proposed": 137
+      }
+     }
+    }
+   ],
+   "plain_tps": 137.70186769963712,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1341143607297013,
+     "tps": 156.16966565745986,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "If a train travels 300 km in 4 hours, what is its average speed?",
+   "n_tokens": 127,
+   "prompt_tokens": 49,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9272852999856696,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 127,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.6525741999503225,
+       "tokens": 127,
+       "sha256": "77b54114fcecbe2c2ffb1f6aaf27d353883fd8ec8b301ed5b83e328f0e705bc3",
+       "level": "identical",
+       "target_calls": 32,
+       "draft_calls": 92,
+       "copy_steps": 6,
+       "drafted": 92,
+       "accepted": 96,
+       "proposed": 138
+      }
+     }
+    }
+   ],
+   "plain_tps": 136.9589273139159,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.4209653094717192,
+     "tps": 194.61388453553317,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "A shop gives a 20% discount on a 2500 rupee shirt. What is the final price?",
+   "n_tokens": 128,
+   "prompt_tokens": 55,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9349520000396296,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.6279208000050858,
+       "tokens": 128,
+       "sha256": "11e0843465b98362abf021c06f81bed06c0b83d3c1d4e8ff4632ad4787a8619e",
+       "level": "identical",
+       "target_calls": 37,
+       "draft_calls": 71,
+       "copy_steps": 10,
+       "drafted": 71,
+       "accepted": 91,
+       "proposed": 147
+      }
+     }
+    }
+   ],
+   "plain_tps": 136.90542401596497,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.4889648503952364,
+     "tps": 203.8473641882277,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "math",
+   "question": "What is 17 multiplied by 23? Show your steps.",
+   "n_tokens": 128,
+   "prompt_tokens": 44,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.9438646000344306,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.7808966999873519,
+       "tokens": 128,
+       "sha256": "5ba62e3d2832b8fb7638813eb0c69e0ae164025c2e11fbd68a08bfc6f3030db8",
+       "level": "identical",
+       "target_calls": 52,
+       "draft_calls": 74,
+       "copy_steps": 7,
+       "drafted": 74,
+       "accepted": 76,
+       "proposed": 130
+      }
+     }
+    }
+   ],
+   "plain_tps": 135.612671558326,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.2086932881771921,
+     "tps": 163.91412590432665,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "reason",
+   "question": "If all cats are animals and some animals are black, are all cats black?",
+   "n_tokens": 56,
+   "prompt_tokens": 45,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.5172576999757439,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 56,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.45216949994210154,
+       "tokens": 56,
+       "sha256": "e225c086dc03163f269f6ba45b61dee6073f0878629d82e5b1f3bc33e549ba7f",
+       "level": "identical",
+       "target_calls": 23,
+       "draft_calls": 35,
+       "copy_steps": 5,
+       "drafted": 35,
+       "accepted": 33,
+       "proposed": 75
+      }
+     }
+    }
+   ],
+   "plain_tps": 108.2632506053096,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.143946462647252,
+     "tps": 123.84736256463687,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "translate",
+   "question": "Translate 'Good morning, how are you?' into Hindi and French.",
+   "n_tokens": 48,
+   "prompt_tokens": 43,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.4742577999131754,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 48,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.4869464999064803,
+       "tokens": 48,
+       "sha256": "559cb3c3da8e92acf6ee3aac417602dd6b75e372d717420554e2047f0b56cc11",
+       "level": "identical",
+       "target_calls": 26,
+       "draft_calls": 41,
+       "copy_steps": 1,
+       "drafted": 41,
+       "accepted": 26,
+       "proposed": 49
+      }
+     }
+    }
+   ],
+   "plain_tps": 101.210776098543,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 0.9739423119465037,
+     "tps": 98.57345726731491,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "telugu",
+   "question": "తెలంగాణ రాజధాని ఏది? దాని గురించి కొంచెం చెప్పండి.",
+   "n_tokens": 128,
+   "prompt_tokens": 106,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0647857000585645,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.5139425999950618,
+       "tokens": 128,
+       "sha256": "273622f14710c8cb28ec0e7467ead2160e4f4550cc8d947d8f01757900ecf064",
+       "level": "identical",
+       "target_calls": 29,
+       "draft_calls": 11,
+       "copy_steps": 23,
+       "drafted": 7,
+       "accepted": 99,
+       "proposed": 189
+      }
+     }
+    }
+   ],
+   "plain_tps": 120.2119825547618,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 2.071798874171543,
+     "tps": 249.05505011888468,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "hindi",
+   "question": "भारत का राष्ट्रीय पशु कौन सा है?",
+   "n_tokens": 128,
+   "prompt_tokens": 57,
+   "trials": [
+    {
+     "order": [
+      "plain",
+      "adaptive tau=0.8 k<=4 +copy8"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 1.0285512999398634,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 128,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.6100906000938267,
+       "tokens": 128,
+       "sha256": "699a97d57042462cb3b377c11bd1ed07713ad4ae712b1c8a8b11b2b49d42ae2e",
+       "level": "identical",
+       "target_calls": 42,
+       "draft_calls": 45,
+       "copy_steps": 11,
+       "drafted": 45,
+       "accepted": 86,
+       "proposed": 133
+      }
+     }
+    }
+   ],
+   "plain_tps": 124.44687980802107,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.6858992742744785,
+     "tps": 209.80490435406594,
+     "level": "identical"
+    }
+   }
+  },
+  {
+   "kind": "chat",
+   "question": "Hi! What can you help me with today?",
+   "n_tokens": 37,
+   "prompt_tokens": 39,
+   "trials": [
+    {
+     "order": [
+      "adaptive tau=0.8 k<=4 +copy8",
+      "plain"
+     ],
+     "methods": {
+      "plain": {
+       "seconds": 0.29521859996020794,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 37,
+       "draft_calls": 0,
+       "copy_steps": 0,
+       "drafted": 0,
+       "accepted": 0,
+       "proposed": 0
+      },
+      "adaptive tau=0.8 k<=4 +copy8": {
+       "seconds": 0.258221699972637,
+       "tokens": 37,
+       "sha256": "3b1a359885909930c7f993abbf10608ee9a2e79f630cfcf9a54f85feb6a354de",
+       "level": "identical",
+       "target_calls": 14,
+       "draft_calls": 26,
+       "copy_steps": 0,
+       "drafted": 26,
+       "accepted": 23,
+       "proposed": 26
+      }
+     }
+    }
+   ],
+   "plain_tps": 125.33085654151593,
+   "arms": {
+    "adaptive tau=0.8 k<=4 +copy8": {
+     "speedup": 1.1432757200169135,
+     "tps": 143.2877252528381,
+     "level": "identical"
+    }
+   }
+  }
+ ],
+ "reference_check": {
+  "same": 30,
+  "questions": 30,
+  "different_indices": [],
+  "file": "december_controller.json"
+ }
+}

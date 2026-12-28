@@ -88,12 +88,19 @@ def positions_for(pair, ids, max_new_tokens, graphed=None):
 
 
 def save(out, rec, args):
+    import hashlib
     Path(out).parent.mkdir(parents=True, exist_ok=True)
+    digest = hashlib.sha256()
+    for prompt in rec["prompt_ids"]:
+        digest.update(len(prompt).to_bytes(8, "little"))
+        digest.update(np.asarray(prompt, dtype="<i8").tobytes())
     np.savez_compressed(
         out, prompt_id=np.array(rec["prompt_id"]), workload=np.array(rec["workload"]),
         prompt_len=np.array(rec["prompt_len"]),
         **{k: np.array(rec[k], dtype=object) for k in
            ("match", "confidence", "entropy", "margin", "tokens")},
+        prompt_ids=np.array(rec["prompt_ids"], dtype=object), seed=np.array(args.seed),
+        prompt_sha256=np.array(digest.hexdigest()),
         pair=np.array(args.pair), max_new_tokens=np.array(args.tokens))
 
 
@@ -121,7 +128,7 @@ def main():
         from specaudit.fast_engine import GraphModel
         # 640 covers the longest prompt (349 tokens) + 160 new; fewer buckets, less memory.
         graphed = GraphModel(pair.target, max_len=640, widths=(1,))
-    rec = {k: [] for k in ("prompt_id", "workload", "match", "confidence", "entropy",
+    rec = {k: [] for k in ("prompt_id", "prompt_ids", "workload", "match", "confidence", "entropy",
                            "margin", "tokens", "prompt_len")}
     t0 = time.time()
     for w in args.workloads:
@@ -141,6 +148,7 @@ def main():
             gc.collect()
             torch.cuda.empty_cache()
             rec["prompt_id"].append("%s:%d" % (w, p["index"]))
+            rec["prompt_ids"].append(ids[0].tolist())
             rec["workload"].append(w)
             rec["prompt_len"].append(int(ids.shape[1]))
             for key, val in (("match", match), ("confidence", conf), ("entropy", ent),

@@ -1,6 +1,8 @@
 # Handoff - current state
 
-**Read this, then [`plan/12-revised-plan-january.md`](plan/12-revised-plan-january.md).**
+**Start with the [17 December plan](plan/15-december-update.md)** for current priorities,
+the recalculated laptop comparisons and the proposed audit scope. The dated milestone
+record below retains the original 26-cell design and historical test counts.
 Everything is on disk; nothing important lives only in a chat transcript.
 
 `[OURS]` This file holds **what is true now, what is blocked, and what this project's
@@ -26,8 +28,8 @@ archived verbatim in [`docs/RESULTS-LOG.md`](docs/RESULTS-LOG.md).
 | M4 | Trace corpus | **G4: >= 50k records, full provenance** | **PARTIAL** - provenance complete and gated; **13,802 records = 28% of NFR-6** |
 | M5 | Signal audit (C1) - *the paper* | **G5: all 26 cells, incl. nulls** | **4 of 26 at reportable n.** One model pair of three. See below |
 | M6 | Hidden-state probe (C2) | - | **CUT** by [ADR-0001](docs/adr/0001-scope-cut-to-audit-plus-controller.md) |
-| M7 | Controller (C3) | Beats best-fixed-k | **MET on the laptop, 22 Oct.** Held-out (10 splits, 380 prompts): ConfidenceStop/CostAware **+7.0%** over best fixed k (k=2); with copy drafting **+13.9%**. 30 unseen questions: +7.0% sim, and **real wall-clock 1.14x vs 1.09x** (ours wins 24/30), 30/30 same answer. See `DEMO.md`. Owed for the paper: T4 wall-clock, second seed |
-| M8 | Dashboard, C4, integration, viva | 100% exact-match; live baselines | **BUILT 22 Oct.** `app/dashboard.py` on the CUDA-graph int4 engine (ADR-0006): live words/s for normal / fixed k / ours, unseen-question tab, 255 tests green. Headless check: 2 questions, word-for-word identical, ours +9% / +15% vs fixed k |
+| M7 | Controller (C3) | Beats best-fixed-k | **Met on the laptop.** See [EVALS.md](EVALS.md) for December timings and the seed 1 replay. Direct T4 timing remains open. |
+| M8 | Dashboard, C4, integration, viva | Exact matches and live baselines | [Dashboard](app/dashboard.py) shows tokens/s, checks both outputs and compares saved evaluations with lookup held constant. |
 | M9 | Writing | Submitted | Feb-Apr, per [ADR-0003](docs/adr/0003-degree-scope-by-january-paper-scope-after.md) |
 
 `[OURS]` Degree scope by January is **M7 + M8**; the paper scope is **M5**, and M5 is the

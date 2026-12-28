@@ -596,7 +596,8 @@ def ensure_backends(needed=None):
     before = {}
     for key, spec in backends.items():
         ok, detail = _probe(spec)
-        before[key] = ok
+        # Re-resolve an installed backend too if its Transformers version is wrong.
+        before[key] = ok and transformers.__version__ == TIER_L_TRANSFORMERS
         print("  %-14s %-9s %s" % (key, "OK" if ok else "MISSING", detail))
 
     wanted = [s for key in backends if not before[key] for s in _pip_for(key)]
